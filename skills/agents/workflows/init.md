@@ -38,9 +38,14 @@ When the signs are mixed, ask the user which state fits.
 ### Empty Project
 
 1. Skip profiling and the keep-or-restructure question: there is nothing to keep.
-2. Ask the user for the stack: language and framework, package manager, styling approach when there is a UI, and test tool. Ask in batches of up to 4 questions, recommended option first, and record each answer under "Decisions".
-3. Fill `.agents/project-rules.md` from the answers and the matching `coding/frameworks/<stack>/rules.md` files. Write "None yet" for sections with no facts, such as aliases, shared helpers, tokens, and verification commands.
-4. Never scaffold the project or install packages. Init writes only the rule and instruction files.
+2. Ask first what the user wants to build and for which device or platform, both in one batch:
+   - "What are you building?", e.g. web app, mobile app, desktop app, API or backend, CLI tool, library.
+   - "Which devices or platforms must it run on?", e.g. browser on desktop and phone, iOS, Android, iOS and Android, Windows, macOS or Linux desktop, server.
+   - Skip a question the user's request already answers, e.g. "build a todo app for iPhone" answers both.
+3. From those two answers, suggest the stack and ask the user to confirm it: language and framework, package manager, styling approach when there is a UI, and test tool. Put the recommended option first with a one-line reason tied to the goal and platform, e.g. "Expo (React Native) (Recommended): one codebase for iOS and Android". Prefer a stack with a `coding/frameworks/<stack>/rules.md` file when it fits the goal and platform. Ask in batches of up to 4 questions.
+4. Record the goal, the platforms, and each stack answer under "Decisions".
+5. Fill `.agents/project-rules.md` from the answers and the matching `coding/frameworks/<stack>/rules.md` files. Write "None yet" for sections with no facts, such as aliases, shared helpers, tokens, and verification commands.
+6. Never scaffold the project or install packages. Init writes only the rule and instruction files.
 
 For both new states, start `.agents/project-rules.md` with `> Provisional: generated for a new project. Re-run `/everyday-agent:agents init` once the first features exist.` When init runs on a provisional file, profile the project as Established and remove the note.
 
@@ -130,6 +135,8 @@ Generate `.agents/project-rules.md` using this standard structure, populated wit
 # Project Rules
 
 ## Tech Stack
+- Goal: <what the project builds>
+- Target Platforms: <browser | iOS | Android | desktop OS | server | CLI>
 - Language & Framework: <Language> (<Framework> <Version>)
 - Package Manager: <npm | pnpm | yarn | bun | cargo | etc.>
 
