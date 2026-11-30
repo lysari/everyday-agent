@@ -4,7 +4,7 @@ Brief summary of the changes introduced in this pull request.
 
 ## Type of Change
 
-- [ ] 💡 New skill or workflow
+- [ ] 💡 New workflow, rule, or framework file
 - [ ] 🔧 Skill update or enhancement
 - [ ] 🐛 Bug fix or correction
 - [ ] 📚 Documentation update
@@ -12,8 +12,8 @@ Brief summary of the changes introduced in this pull request.
 
 ## Checklist
 
-- [ ] Follows `everyday-coding` standards (minimal, clean changes without bloat)
-- [ ] Frontmatter in `SKILL.md` is valid YAML (`name`, `description`)
+- [ ] Follows `skills/everyday-agent/coding/rules.md` (minimal, clean changes without bloat)
+- [ ] Router `skills/everyday-agent/SKILL.md` frontmatter is valid YAML (`name`, `description`); workflow and coding files have no frontmatter
 - [ ] Tested locally with appropriate AI runner / skill tester
 - [ ] [README.md](README.md) updated if applicable
 - [ ] No temporary files, logs, or secrets included

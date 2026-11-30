@@ -1,15 +1,8 @@
----
-name: everyday-init
-description: Use when onboarding an existing or new project to the everyday-agent plugin, to inspect repository architecture, code styles, path aliases, shared helpers, and test tooling, generate a tailored .agents/project-rules.md, and configure AGENTS.md to enforce /everyday-workflow across all AI tools
-metadata:
-  version: "0.0.1-20261022.2"
----
-
 # Everyday Init
 
 ## Overview
 
-Profile an existing or new repository and generate a tailored `.agents/project-rules.md` file. In addition, configure the root `AGENTS.md` to enforce the `/everyday-workflow` skill for all coding tasks, and safely point auxiliary client files (`CLAUDE.md`, `GEMINI.md`) to `AGENTS.md`. This establishes a unified, project-specific contract that all AI tools follow. For every place the project differs from the everyday-agent rules, the contract records the user's answer: keep the project's current way, or change it to follow the rule.
+Profile an existing or new repository and generate a tailored `.agents/project-rules.md` file. In addition, configure the root `AGENTS.md` to enforce the `everyday-agent` skill for all coding tasks, and safely point auxiliary client files (`CLAUDE.md`, `GEMINI.md`) to `AGENTS.md`. This establishes a unified, project-specific contract that all AI tools follow. For every place the project differs from the everyday-agent rules, the contract records the user's answer: keep the project's current way, or change it to follow the rule.
 
 everyday-agent skills treat `.agents/project-rules.md` and `AGENTS.md` as higher precedence than all generic and framework rules. Generating these files upfront is the primary safeguard when introducing everyday-agent to legacy or established repositories.
 
@@ -18,8 +11,8 @@ everyday-agent skills treat `.agents/project-rules.md` and `AGENTS.md` as higher
 ## When to use
 
 - **First-time repository onboarding**: Whenever working on a project that does not yet have `.agents/project-rules.md`.
-- **Pre-flight in `everyday-use`**: Triggered automatically during Stage 1 (Preparation & Rule Discovery) if no project rules or agent instructions are found.
-- **On-demand initialization (`/everyday-init`)**: When the user explicitly asks to profile, initialize, or adapt everyday-agent to the current project.
+- **Pre-flight in `workflows/use.md`**: Triggered automatically during Stage 1 (Preparation & Rule Discovery) if no project rules or agent instructions are found.
+- **On-demand initialization (`workflows/init.md`)**: When the user explicitly asks to profile, initialize, or adapt everyday-agent to the current project.
 - **After major refactors**: When directory structures, core utilities, or path aliases have changed and project rules need recalibration.
 
 ---
@@ -39,17 +32,17 @@ When the signs are mixed, ask the user which state fits.
 ### Scaffolded Project
 
 1. Run the "Profiling Procedure" for the stack, aliases, styling, and verification commands. Never record the template's folders, demo files, or naming as project conventions.
-2. Ask the first question with "Restructure to follow everyday-agent (Recommended)" first. On "Restructure", take the structure and conventions from the matching `everyday-coding/frameworks/<stack>/rules.md` files (see the "Framework rules" table in `everyday-coding/SKILL.md`) without asking about each template difference, and ask only where those rules are silent, e.g. a folder name they do not set.
+2. Ask the first question with "Restructure to follow everyday-agent (Recommended)" first. On "Restructure", take the structure and conventions from the matching `coding/frameworks/<stack>/rules.md` files (see the "Framework rules" table in `coding/rules.md`) without asking about each template difference, and ask only where those rules are silent, e.g. a folder name they do not set.
 3. List the starter boilerplate to remove or move (demo components, placeholder markup, co-located sample tests) under "Pending Restructure".
 
 ### Empty Project
 
 1. Skip profiling and the keep-or-restructure question: there is nothing to keep.
 2. Ask the user for the stack: language and framework, package manager, styling approach when there is a UI, and test tool. Ask in batches of up to 4 questions, recommended option first, and record each answer under "Decisions".
-3. Fill `.agents/project-rules.md` from the answers and the matching `everyday-coding/frameworks/<stack>/rules.md` files. Write "None yet" for sections with no facts, such as aliases, shared helpers, tokens, and verification commands.
+3. Fill `.agents/project-rules.md` from the answers and the matching `coding/frameworks/<stack>/rules.md` files. Write "None yet" for sections with no facts, such as aliases, shared helpers, tokens, and verification commands.
 4. Never scaffold the project or install packages. Init writes only the rule and instruction files.
 
-For both new states, start `.agents/project-rules.md` with `> Provisional: generated for a new project. Re-run /everyday-init once the first features exist.` When init runs on a provisional file, profile the project as Established and remove the note.
+For both new states, start `.agents/project-rules.md` with `> Provisional: generated for a new project. Re-run `/everyday-agent init` once the first features exist.` When init runs on a provisional file, profile the project as Established and remove the note.
 
 ---
 
@@ -118,7 +111,7 @@ After profiling, and before drafting anything:
 1. Ask the user one question first: "Keep this project's current structure and conventions, or restructure it to follow the everyday-agent rules?", with the options "Keep current (adapt the rules to this project)" and "Restructure to follow everyday-agent".
 2. **Keep current**: ask nothing more. Record each observed pattern as the project's rule, record the choice under "Decisions", and go on to drafting.
 3. **Restructure**: compare and ask about each difference.
-   - Read `everyday-coding/SKILL.md`, every file under `everyday-coding/references/`, and the framework files whose row matches the project.
+   - Read `coding/rules.md`, every file under `coding/references/`, and the framework files whose row matches the project.
    - List each place the project differs from a rule, e.g. folder structure, shared code layout, naming, where tests, types or docs live. For each difference, record the rule (`file:line`) and what the project does (real paths).
    - Also list each place where the rules are silent and the project made its own choice, e.g. a folder name the rules do not set.
    - Ask the user about every item, e.g. "Tests live beside the source files: keep them there, or move them to a mirrored test folder?". Ask in batches of up to 4 questions until every item has an answer.
@@ -200,15 +193,15 @@ Write every section above from the user's answers and observed facts. Remove "Pe
 After profiling the codebase and drafting `.agents/project-rules.md`, configure the unified agent instruction files so all coding tools adhere to the same workflow:
 
 ### 8. Configure `AGENTS.md` (Unified Directive)
-Ensure `AGENTS.md` at the project root contains the top-level directive to use `everyday-workflow`:
+Ensure `AGENTS.md` at the project root contains the top-level directive to use the `everyday-agent` skill:
 - **Required Directives**:
   ```markdown
   # Agent Instructions
 
-  - Always use skill `/everyday-workflow` to write code in this project.
+  - Always use the `everyday-agent` skill to write code in this project.
   - Follow project architecture, aliases, and conventions documented in `.agents/project-rules.md`.
   ```
-- **Preservation Rule**: If `AGENTS.md` already exists, append or merge the `/everyday-workflow` directive without overwriting or deleting any existing owner notes or rules. If it does not exist, create it with the standard directives.
+- **Preservation Rule**: If `AGENTS.md` already exists, append or merge the `everyday-agent` directive without overwriting or deleting any existing owner notes or rules. If it does not exist, create it with the standard directives.
 
 ### 9. Point Auxiliary Agent Files (`CLAUDE.md`, `GEMINI.md`)
 Different AI tools look for specific root instruction files. Unify them by referencing `@AGENTS.md`:
@@ -230,7 +223,7 @@ Different AI tools look for specific root instruction files. Unify them by refer
 3. **Draft project rules**: Populate the template from observed repository patterns and the user's answers.
 4. **Present to the user**: Show the detected profile, proposed `.agents/project-rules.md`, and planned `AGENTS.md` directives to the user for review.
 5. **Write `.agents/project-rules.md`**: Create `.agents/` if needed and write the project rules.
-6. **Update or create `AGENTS.md`**: Add the `/everyday-workflow` directive.
+6. **Update or create `AGENTS.md`**: Add the `everyday-agent` directive.
 7. **Link auxiliary files (`CLAUDE.md`, `GEMINI.md`)**: Safely reference `@AGENTS.md` without clobbering existing content.
 8. **Verify with Git**: Run `git status -s` to confirm only the intended instruction and rule files were touched. When the project is not a git repository, list the files written instead and offer to run `git init`.
 9. **Offer the restructure**: When "Pending Restructure" lists moves, offer to run them as a separate task.

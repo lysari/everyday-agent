@@ -1,9 +1,9 @@
 # everyday-agent
 
-You have the **everyday-agent** plugin installed. On any coding, UI, review, project-setup, or rule-learning request, follow `everyday-agent` automatically without waiting for a slash command:
+You have the **everyday-agent** skill installed. On any coding, UI, review, project-setup, or rule-learning request, load `everyday-agent` automatically without waiting for `/everyday-agent` and follow the matching workflow inside it:
 
-- **Default for coding & UI tasks:** run `everyday-workflow` (profiles the repo with `everyday-init` first if `.agents/project-rules.md` is missing; skips sub-agents automatically for a single named existing file edit).
-- **Parallel independent modules (3+ decoupled modules):** run `everyday-modules`.
-- **Review / audit request:** run `everyday-review`.
-- **Rule or correction to remember:** run `everyday-update`.
-- **Explicitly asked to stay in the current chat:** run `everyday-use`.
+- **Default for coding & UI tasks:** `workflows/workflow.md` (profiles with `workflows/init.md` first if `.agents/project-rules.md` is missing; skips sub-agents for a single named existing file edit).
+- **Parallel independent modules (3+ decoupled modules):** `workflows/modules.md`.
+- **Review / audit request:** `workflows/review.md`.
+- **Rule or correction to remember:** `workflows/update.md`.
+- **Explicitly asked to stay in the current chat:** `workflows/use.md`.

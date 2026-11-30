@@ -1,17 +1,10 @@
----
-name: everyday-modules
-description: Orchestrates parallel multi-agent implementations across decoupled architectural boundaries without conflicts. Uses Git worktrees or branch workspaces, DAG wave scheduling, contract-first interfaces, and automated integration gates.
-metadata:
-  version: "0.1.0-20261029.2"
----
-
 # Everyday Modules
 
 ## Overview
 
 Execute complex, multi-module engineering tasks in **parallel** with **zero merge conflicts**.
 
-While `everyday-workflow` executes tasks sequentially to prevent race conditions on shared files, `everyday-modules` unlocks concurrent development across independent architectural modules, domains, packages, or components. It reduces total cycle time from $O(N)$ linear latency to $O(\text{waves})$ concurrent execution.
+While `workflows/workflow.md` executes tasks sequentially to prevent race conditions on shared files, `workflows/modules.md` unlocks concurrent development across independent architectural modules, domains, packages, or components. It reduces total cycle time from $O(N)$ linear latency to $O(\text{waves})$ concurrent execution.
 
 It prevents code collisions, dirty-tree clashes, lockfile divergence, and git index lockouts through five structural pillars:
 1. **Wave 0 (Contract Freeze)**: Shared types, API contracts, DTOs, and schemas are defined and frozen first.
@@ -27,7 +20,7 @@ flowchart TD
 
     subgraph Wave0 ["Wave 0: Shared Contract Freeze (Synchronous)"]
         W0_Worker["Sub-Agent: Implement Shared Types & Schemas"]
-        W0_Review["everyday-review on Shared Contracts"]
+        W0_Review["review.md on Shared Contracts"]
         W0_Worker --> W0_Review
     end
 
@@ -35,24 +28,24 @@ flowchart TD
         direction LR
         subgraph WorkerA ["Worker A: Module 1"]
             WA_Worktree["Worktree / Branch A"]
-            WA_Impl["everyday-use on Module 1"]
-            WA_Audit["everyday-review [PASS]"]
+            WA_Impl["use.md on Module 1"]
+            WA_Audit["review.md [PASS]"]
             WA_Merge["Merge Branch A into Integration"]
             WA_Worktree --> WA_Impl --> WA_Audit --> WA_Merge
         end
 
         subgraph WorkerB ["Worker B: Module 2"]
             WB_Worktree["Worktree / Branch B"]
-            WB_Impl["everyday-use on Module 2"]
-            WB_Audit["everyday-review [PASS]"]
+            WB_Impl["use.md on Module 2"]
+            WB_Audit["review.md [PASS]"]
             WB_Merge["Merge Branch B into Integration"]
             WB_Worktree --> WB_Impl --> WB_Audit --> WB_Merge
         end
 
         subgraph WorkerC ["Worker C: Module 3"]
             WC_Worktree["Worktree / Branch C"]
-            WC_Impl["everyday-use on Module 3"]
-            WC_Audit["everyday-review [PASS]"]
+            WC_Impl["use.md on Module 3"]
+            WC_Audit["review.md [PASS]"]
             WC_Merge["Merge Branch C into Integration"]
             WC_Worktree --> WC_Impl --> WC_Audit --> WC_Merge
         end
@@ -83,7 +76,7 @@ flowchart TD
 - **Multiple Independent UI Screens or Widgets**: Adding 2 or more standalone components, dashboard cards, or settings tabs.
 - **Batch Independent Refactors / Conversions**: Migrating multiple independent modules to TypeScript or updating tests across disparate directories.
 
-### When to Skip (Use `/everyday-workflow` instead)
+### When to Skip (Use `workflows/workflow.md` instead)
 - The task is small (< 3 files) or confined to a single directory.
 - The changes have tight, interdependent step-by-step logic that cannot be decoupled.
 - The repository has an entangled monolithic file structure where all logic resides in 1 or 2 central files.
@@ -101,7 +94,7 @@ flowchart TD
 ### 2. Ephemeral Module Worker (Sub-Agent)
 - **Runs in Workspace Isolation**: Operates exclusively inside its assigned Git worktree or branch workspace.
 - **Respects Assigned Boundary**: Writes and edits code **only** within its designated file glob. Never modifies files outside its boundary or files created by Wave 0.
-- **Runs the Full everyday-agent Lifecycle**: Reads `everyday-use/SKILL.md` first, executes implementation, and achieves a `[PASS]` verdict from `everyday-review` inside its own worktree before reporting back.
+- **Runs the Full everyday-agent Lifecycle**: Reads `workflows/use.md` first, executes implementation, and achieves a `[PASS]` verdict from `workflows/review.md` inside its own worktree before reporting back.
 
 ---
 
@@ -110,13 +103,13 @@ flowchart TD
 `maxConcurrentWorkers` is the number of module workers that may run at the same time. Resolve it once in Stage 1, in this order:
 
 1. **User request**: a number stated in the current request (e.g. "run 5 workers at a time").
-2. **Config file**: the `maxConcurrentWorkers` field in `config.json`, in the same folder as this `SKILL.md`:
+2. **Config file**: the `maxConcurrentWorkers` field in `modules-config.json`, in the same folder as this file:
    ```json
    {
      "maxConcurrentWorkers": 3
    }
    ```
-3. **Default**: `3`, when `config.json` is missing, unreadable, or has no `maxConcurrentWorkers` field.
+3. **Default**: `3`, when `modules-config.json` is missing, unreadable, or has no `maxConcurrentWorkers` field.
 
 The value must be a whole number of 1 or more; if it is not, use the default and tell the user. A value of `1` runs modules one at a time while keeping worktree isolation. When a wave has more modules than `maxConcurrentWorkers`, start the next queued module as soon as a slot frees: when a running worker's branch is merged, so the new worktree branches from the updated integration branch, or when a worker is blocked (see [Parallel Execution & Monitoring](#3-parallel-execution--monitoring)). Skip any queued module whose dependencies are not merged yet.
 
@@ -235,7 +228,7 @@ Use the [Parallel Module Worker Brief Template](#parallel-module-worker-brief-te
 
 #### 3. Parallel Execution & Monitoring
 - Sub-agents run concurrently in their separate file paths.
-- Each sub-agent executes `everyday-use`, writes code only within its scope, runs `everyday-review`, and returns its `[PASS]` report.
+- Each sub-agent executes `workflows/use.md`, writes code only within its scope, runs `workflows/review.md`, and returns its `[PASS]` report.
 
 If a worker returns without `[PASS]`, send it back once with the review findings. If it still fails, set its progress row to `blocked` with the reason, tell the user, and start the next queued module in its slot. Modules that depend on a blocked module stay queued.
 
@@ -293,18 +286,18 @@ Report `feat/<epic-name>` and its verification results to the user, then ask whe
 
 ## Parallel Module Worker Brief Template
 
-When dispatching parallel workers, use this strict boundary brief:
+When dispatching parallel workers, use this strict boundary brief. Replace `<EVERYDAY_AGENT_DIR>` with the absolute path of the installed everyday-agent skill folder, the folder holding its router `SKILL.md`:
 
 ```text
-You are an ephemeral module worker running under the everyday-modules lifecycle.
+You are an ephemeral module worker running under the everyday-agent modules workflow.
 Assigned Module: <MODULE_NAME>
 Allowed File Boundaries: <DISJOINT_FILE_GLOBS, e.g., src/features/auth/**>
 Forbidden Files: ALL files outside your allowed boundaries. DO NOT edit shared contracts, routes.ts, or root configs.
 
 === MANDATORY FIRST ACTION ===
 Before planning or writing code, you MUST:
-1. Call read_file on `everyday-use/SKILL.md`.
-2. Confirm in your first message: "SKILL LOADED: everyday-use (Module: <MODULE_NAME>)".
+1. Call read_file on <EVERYDAY_AGENT_DIR>/workflows/use.md.
+2. Confirm in your first message: "SKILL LOADED: everyday-agent use.md (Module: <MODULE_NAME>)".
 
 === IMPLEMENTATION RULES ===
 1. Only create or modify files inside your allowed directory boundary.
@@ -312,7 +305,7 @@ Before planning or writing code, you MUST:
 3. Follow all everyday-agent rules: minimal in-place edits, no _v2 files, reuse design tokens.
 4. Run tests for your module.
 
-=== AUDIT GATE (Stage 3 - everyday-review) ===
+=== AUDIT GATE (Stage 3 - workflows/review.md) ===
 1. Re-read skill files from disk.
 2. Run `git status` and `git diff` inside your worktree.
 3. Fix every violation until `[PASS]`.
@@ -328,7 +321,7 @@ Report Status: [PASS], changed files, verification results, and review checklist
 When Git reports a merge conflict on a shared file while merging a passed branch, dispatch an AI Merge Resolver sub-agent using this brief:
 
 ```text
-You are an AI Merge Resolver running under the everyday-modules lifecycle.
+You are an AI Merge Resolver running under the everyday-agent modules workflow.
 Target Conflicted Files: <LIST_OF_CONFLICTED_FILES>
 Incoming Branch: <INCOMING_BRANCH>
 Base Branch: <BASE_BRANCH>

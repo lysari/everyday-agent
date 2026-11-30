@@ -25,15 +25,15 @@ The examples are short and simplified so they fit on one screen, but each one sh
 
 ## At a glance
 
-| | Without everyday-agent | With everyday-agent | Skill |
+| | Without everyday-agent | With everyday-agent | Part |
 | --- | --- | --- | --- |
-| ✂️ **Changing code** | Adds `handleLoginV2` beside the old function and comments the old one out. | Edits the function in place and deletes what it replaces. | `everyday-coding` |
-| 💬 **Comments** | Banners like `// ===== HANDLERS =====` and comments that repeat the code. | No banners. Comments only where a shared helper needs one. | `everyday-coding` |
-| 🎨 **UI values** | `#0369a1`, `margin-top: 13px`, a clickable `div`. | The project's tokens and spacing scale, a real `button`, a label and a focus ring. | `everyday-coding` |
-| 🧹 **Long sessions** | By turn 15 it has forgotten the turn 1 conventions and duplicates a client. | Each task gets a new sub-agent that reads the rules again. | `everyday-workflow` |
-| 🩹 **Errors** | `@ts-ignore`, an empty `catch`, or a disabled check to make it pass. | Fixes the cause. Never turns off a guard, type or test. | `everyday-coding` |
-| ✅ **Saying "done"** | "Everything follows best practices!" without looking at the diff. | A rule-by-rule report built from the real `git diff`. | `everyday-review` |
-| 🧠 **Corrections** | You repeat the same correction every session. | The correction becomes a rule that later reviews check. | `everyday-update` |
+| ✂️ **Changing code** | Adds `handleLoginV2` beside the old function and comments the old one out. | Edits the function in place and deletes what it replaces. | `coding` |
+| 💬 **Comments** | Banners like `// ===== HANDLERS =====` and comments that repeat the code. | No banners. Comments only where a shared helper needs one. | `coding` |
+| 🎨 **UI values** | `#0369a1`, `margin-top: 13px`, a clickable `div`. | The project's tokens and spacing scale, a real `button`, a label and a focus ring. | `coding` |
+| 🧹 **Long sessions** | By turn 15 it has forgotten the turn 1 conventions and duplicates a client. | Each task gets a new sub-agent that reads the rules again. | `workflow` |
+| 🩹 **Errors** | `@ts-ignore`, an empty `catch`, or a disabled check to make it pass. | Fixes the cause. Never turns off a guard, type or test. | `coding` |
+| ✅ **Saying "done"** | "Everything follows best practices!" without looking at the diff. | A rule-by-rule report built from the real `git diff`. | `review` |
+| 🧠 **Corrections** | You repeat the same correction every session. | The correction becomes a rule that later reviews check. | `update` |
 
 ```mermaid
 flowchart LR
@@ -303,7 +303,7 @@ rule. Fixing before marking done.
 </tr>
 </table>
 
-`everyday-review` re-reads every rule file from disk, not from memory, and checks the real `git diff`. Inside the workflow, a failed or skipped rule sends the sub-agent back to fix it, and it reports only once the verdict is `[PASS]`.
+The review workflow re-reads every rule file from disk, not from memory, and checks the real `git diff`. Inside the workflow, a failed or skipped rule sends the sub-agent back to fix it, and it reports only once the verdict is `[PASS]`.
 
 ---
 
@@ -333,7 +333,7 @@ Session 3  New file with export default.
 <td valign="top">
 
 ```text
-/everyday-update always use named exports
+/everyday-agent from now on always use named exports
 ```
 
 ```diff
@@ -352,7 +352,7 @@ Dry run: with everyday-agent → named export ✔
 </tr>
 </table>
 
-`everyday-update` writes the habit as one checkable line in the right rule file, checks that it doesn't duplicate or contradict an existing rule, and tests it with two dry-run agents. From then on, `everyday-review` checks it in every session. UI corrections work the same way and land in `everyday-coding`'s design rules.
+The update workflow writes the habit as one checkable line in the right rule file, checks that it doesn't duplicate or contradict an existing rule, and tests it with two dry-run agents. From then on, the review workflow checks it in every session. UI corrections work the same way and land in the design rules.
 
 ---
 
@@ -361,10 +361,10 @@ Dry run: with everyday-agent → named export ✔
 | To… | Run |
 | --- | --- |
 | Anything (picks the right workflow for you) | `/everyday-agent add a user authentication modal` |
-| Build a feature with several steps | `/everyday-workflow add a profile card that supports dark mode` |
-| Do one task in this chat | `/everyday-use refactor the payment total and add unit tests` |
-| Check code that is already written | `/everyday-review` |
-| Keep a correction | `/everyday-update <rule>` |
+| Build a feature with several steps | `/everyday-agent add a profile card that supports dark mode` |
+| Do one task in this chat | `/everyday-agent in this chat, refactor the payment total and add unit tests` |
+| Check code that is already written | `/everyday-agent review my diff` |
+| Keep a correction | `/everyday-agent from now on <rule>` |
 
 Setup takes a minute: see [Quick start](README.md#quick-start).
 

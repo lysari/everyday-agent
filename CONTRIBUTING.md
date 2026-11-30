@@ -10,34 +10,30 @@ Because the `main` branch is locked and protected, all contributions must go thr
 
 1. **Fork** or create a feature branch from `main`:
    ```bash
-   git checkout -b feat/your-skill-name
+   git checkout -b feat/your-change
    ```
-2. **Make your changes** following the skill structure guidelines below.
-3. **Audit compliance** using the `everyday-review` skill.
+2. **Make your changes** following the structure guidelines below.
+3. **Audit compliance** with `/everyday-agent review my diff`.
 4. **Submit a Pull Request** against `main`.
 
 ---
 
-## 📁 Skill Structure Guidelines
+## 📁 Structure Guidelines
 
-Every skill must be located in `skills/<skill-name>/` and contain at least:
+The plugin ships **one** skill, `skills/everyday-agent/`. Do not add new skill folders; extend it instead:
 
-- **`SKILL.md`**: Must begin with standard YAML frontmatter:
-  ```markdown
-  ---
-  name: your-skill-name
-  description: Clear, action-oriented description of when and why to activate this skill
-  ---
-  ```
-- **Instructions**: Clean, concise, and structured instructions. Avoid redundant wrapper files or boilerplate code.
-- **Rules & References**: Place framework rules in `frameworks/<name>/rules.md` and reference materials in `references/`.
+- **`SKILL.md`**: The router. The only file with YAML frontmatter (`name`, `description`, `metadata.version`). Add a routing rule here when you add a workflow.
+- **`workflows/<name>.md`**: One file per workflow (init, review, update, use, workflow, modules). No frontmatter.
+- **`coding/rules.md`**: Core, language-neutral rules. Topic files go in `coding/references/`, technology rules in `coding/frameworks/<name>/rules.md` with a row in the "Framework rules" table.
+- **Self-contained**: Link only to files inside `skills/everyday-agent/` with relative paths. Never point at another skill, plugin or local checkout.
+- **Version**: Keep `metadata.version` in `SKILL.md`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and `plugin.json` in sync.
 
 ---
 
 ## 🔍 Code & Quality Standards
 
-- Adhere to the core philosophies defined in `everyday-coding`: minimal, surgical changes that address root causes without code bloat.
-- Keep documentation up to date. If adding or updating skills, ensure [README.md](README.md) reflects the additions.
+- Adhere to the core philosophies defined in `skills/everyday-agent/coding/rules.md`: minimal, surgical changes that address root causes without code bloat.
+- Keep documentation up to date. If adding or updating workflows or rules, ensure [README.md](README.md) reflects the additions.
 - Ensure no sensitive credentials, secrets, or temporary logs are committed.
 - When committing changes co-authored by AI assistants (such as Claude or Gemini), include standard `Co-authored-by:` trailers in the commit message to maintain contributor attribution.
 

@@ -1,17 +1,10 @@
----
-name: everyday-workflow
-description: Orchestrates multi-task development using dedicated, ephemeral sub-agents per task. Each sub-agent starts fresh by reading everyday-use, executes clean implementation and compliance audit via everyday-review, returns its report to the main agent, and terminates to prevent context dilution and skill forgetting.
-metadata:
-  version: "0.0.1-20261108.1"
----
-
 # Everyday Workflow
 
 ## Overview
 
 Execute complex or multi-step engineering tasks using an **ephemeral worker architecture**. Instead of running an entire project in a single, decaying conversation thread where skills and rules get forgotten over time, the **Orchestrator (Main Agent)** breaks the project down into discrete tasks and delegates each to an isolated **Sub-Agent**.
 
-Every sub-agent begins with a clean context, immediately reads and activates `everyday-use`, implements the task, runs the mandatory `everyday-review` gate, reports its results back to the main agent, and terminates.
+Every sub-agent begins with a clean context, immediately reads and activates `workflows/use.md`, implements the task, runs the mandatory `workflows/review.md` gate, reports its results back to the main agent, and terminates.
 
 ```mermaid
 flowchart TD
@@ -22,8 +15,8 @@ flowchart TD
         Plan --> Spawn["1. Spawn Ephemeral Sub-Agent"]
         
         subgraph SubAgent ["Ephemeral Sub-Agent (Fresh Context)"]
-            Init["2. Read everyday-use & Project Rules"] --> Impl["3. Stage 2: Implementation (everyday-agent)"]
-            Impl --> Audit["4. Stage 3: Audit Gate (everyday-review from disk)"]
+            Init["2. Read workflows/use.md & Project Rules"] --> Impl["3. Stage 2: Implementation (everyday-agent)"]
+            Impl --> Audit["4. Stage 3: Audit Gate (workflows/review.md from disk)"]
             Audit --> Fix{"Verdict == PASS?"}
             Fix -- No --> Remediate["Fix Violations In-Place"] --> Audit
             Fix -- Yes --> Report["5. Compile Report & Diffs"]
@@ -44,11 +37,11 @@ flowchart TD
 
 In multi-turn conversations, agents suffer from **context dilution and recency decay**:
 - **Problem**: When a skill is loaded on turn 1, its instructions get pushed thousands of tokens back as tool logs, file edits, and chat messages accumulate. By turns 3–5, the model frequently forgets constraints, skips review gates, or introduces sloppy code.
-- **Solution**: Sub-agents run in fresh, isolated contexts. Spawning a sub-agent per task ensures that `everyday-use` is loaded at the top of its attention window. When the task finishes with a passing review, the sub-agent terminates, keeping the main agent's context clean and lightweight.
+- **Solution**: Sub-agents run in fresh, isolated contexts. Spawning a sub-agent per task ensures that `workflows/use.md` is loaded at the top of its attention window. When the task finishes with a passing review, the sub-agent terminates, keeping the main agent's context clean and lightweight.
 
 ## When to skip this workflow
 
-When the user's request names one existing file to change and needs no new file, run no sub-agent and no progress dashboard. Make the edit directly under `everyday-use` and finish with the short review in `everyday-review`, e.g. "fix the typo in the README heading". When the request does not name the file, dispatch a sub-agent as below.
+When the user's request names one existing file to change and needs no new file, run no sub-agent and no progress dashboard. Make the edit directly under `workflows/use.md` and finish with the short review in `workflows/review.md`, e.g. "fix the typo in the README heading". When the request does not name the file, dispatch a sub-agent as below.
 
 ---
 
@@ -64,14 +57,14 @@ When the user's request names one existing file to change and needs no new file,
 
 ### 2. Ephemeral Sub-Agent (Worker)
 - **Starts Fresh**: Operates with a clean slate, free of unrelated conversation baggage.
-- **Reads Skills First**: Reads `everyday-use/SKILL.md` and referenced framework rules before taking any action.
+- **Reads Skills First**: Reads `workflows/use.md` and referenced framework rules before taking any action.
 - **Performs All Code Exploration & Investigation**:
   - Locates relevant source files, searches the codebase, and determines the root cause.
   - Follows everyday-agent Stage 1 (Preparation) to inspect existing patterns, utilities, and design tokens.
 - **Follows everyday-agent Lifecycle**:
   - **Stage 1 (Preparation & Discovery)**: Investigates code, locates target files, discovers existing utilities and design tokens.
-  - **Stage 2 (Implementation)**: Writes minimal, in-place edits adhering to `everyday-coding` (and `everyday-coding/references/design.md` if UI is touched).
-  - **Stage 3 (Verification Gate)**: Re-reads skills from disk, runs `everyday-review`, and fixes all violations until a `[PASS]` verdict is achieved.
+  - **Stage 2 (Implementation)**: Writes minimal, in-place edits adhering to `coding/rules.md` (and `coding/references/design.md` if UI is touched).
+  - **Stage 3 (Verification Gate)**: Re-reads skills from disk, runs `workflows/review.md`, and fixes all violations until a `[PASS]` verdict is achieved.
 - **Reports and Exits**: Transmits the structured final report back to the main agent and ends execution immediately.
 
 ---
@@ -99,19 +92,19 @@ Spawn a sub-agent using the platform's sub-agent tool (`invoke_subagent` in Anti
 
 #### Sub-Agent Brief Template
 
-When dispatching, use this standard brief:
+When dispatching, use this standard brief. Replace `<EVERYDAY_AGENT_DIR>` with the absolute path of the installed everyday-agent skill folder, the folder holding its router `SKILL.md` (e.g. `~/.claude/plugins/.../skills/everyday-agent`), so the sub-agent can read the files without searching:
 
 ```text
-You are an ephemeral task worker running under the everyday-workflow lifecycle.
+You are an ephemeral task worker running under the everyday-agent workflow lifecycle.
 Task: <EXPLICIT_DESCRIPTION_OF_THE_TASK>
 Done means: <EVERY_ACCEPTANCE_ITEM>. A part or phase boundary is not a stopping point unless this brief says so.
 
 === MANDATORY FIRST ACTION (DO NOT SKIP OR DELAY) ===
 Before any planning, searching, or writing code, you MUST:
 
-1. Call the read_file tool on `everyday-use/SKILL.md` (full absolute path if needed).
-2. Also read any matching framework skills that apply (TypeScript, Angular, CSS, etc.).
-3. Confirm in your first response: "SKILL LOADED: everyday-use + [other skills]"
+1. Call the read_file tool on <EVERYDAY_AGENT_DIR>/workflows/use.md.
+2. Also read <EVERYDAY_AGENT_DIR>/coding/rules.md and every matching <EVERYDAY_AGENT_DIR>/coding/frameworks/<fw>/rules.md (TypeScript, Angular, CSS, etc.).
+3. Confirm in your first response: "SKILL LOADED: everyday-agent use.md + [other files]"
 
 Only after the skill content is actually in context may you proceed.
 
@@ -119,9 +112,9 @@ Only after the skill content is actually in context may you proceed.
 2. IMPLEMENT (everyday-agent Stage 2):
    - Search for existing functions/types before adding new ones.
    - Edit existing code in place. Leave zero dead code, `_old`, or `V2` remnants.
-   - If UI or styles are touched, apply `everyday-coding/references/design.md` tokens and layout rules.
+   - If UI or styles are touched, apply `coding/references/design.md` tokens and layout rules.
 
-3. AUDIT GATE (Stage 3 – everyday-review):
+3. AUDIT GATE (Stage 3 – workflows/review.md):
    - Re-read the skill files from disk again.
    - Run `git status` and `git diff`.
    - Fix every [FAIL] or [SKIPPED] item in-place.
@@ -140,7 +133,7 @@ Only after the skill content is actually in context may you proceed.
 ### Stage 3: Sub-Agent Execution
 
 The sub-agent executes independently:
-1. **Reads Skills**: Calls file reading tools on `everyday-use/SKILL.md`, `everyday-coding/SKILL.md`, `references/*`, and any project rules (`AGENTS.md`, `CLAUDE.md`).
+1. **Reads Skills**: Calls file reading tools on `workflows/use.md`, `coding/rules.md`, `coding/references/*`, and any project rules (`AGENTS.md`, `CLAUDE.md`).
 2. **Implements**: Performs edits, checks build, runs tests.
 3. **Audits**: Re-reads skills from disk, conducts the compliance check, and resolves any deficiencies.
 4. **Sends Report**: Replies to the main agent with the delivery report and exits.
@@ -150,7 +143,7 @@ The sub-agent executes independently:
 ### Stage 4: Orchestrator Verification & Handoff (Main Agent)
 
 Upon receiving the message from the sub-agent:
-1. **Verify Verdict**: Ensure the sub-agent included a `[PASS]` verdict from `everyday-review`. If violations remain unfixed, message the sub-agent or spawn a remediation task.
+1. **Verify Verdict**: Ensure the sub-agent included a `[PASS]` verdict from `workflows/review.md`. If violations remain unfixed, message the sub-agent or spawn a remediation task.
 2. **Terminate Sub-Agent Immediately**: In Antigravity/agent environments, sub-agents cannot destroy their own session and stay in an `idle` state. The Main Agent must immediately terminate the sub-agent (e.g. `manage_subagents(Action: 'kill', ConversationIds: [subagent_id])`) so it does not linger or accept stray inputs.
 3. **Update Progress**: Mark the completed task off the overall task list.
 4. **Next Task**: If tasks remain, spawn the next sub-agent for the subsequent task.
@@ -198,7 +191,7 @@ The Main Agent invokes the sub-agent using `invoke_subagent`:
 
 ### In Claude Code
 The Main Agent uses the `Agent` tool:
-- Sets the prompt containing the task description and the mandatory `everyday-use` protocol.
+- Sets the prompt containing the task description and the mandatory `workflows/use.md` protocol.
 - Waits for the subagent run to conclude, receives output, and reviews diffs.
 
 ---
@@ -208,9 +201,9 @@ The Main Agent uses the `Agent` tool:
 | Mistake | Correction |
 |---|---|
 | Main agent investigating code before dispatching (reading source files, grepping codebase) | **Main agent must NOT analyze code.** Immediately dispatch the task to a sub-agent so code exploration happens in the fresh context. |
-| Main agent writes code directly while running `everyday-workflow` | Main agent must delegate code edits to sub-agents to preserve a clean orchestrator context |
-| Spawning sub-agent without explicitly instructing it to read `everyday-use` | Always use the standard brief template requiring `everyday-use` as step 1 |
-| Sub-agent finishes without running `everyday-review` | The sub-agent must run the full compliance audit gate and achieve `[PASS]` before exiting |
+| Main agent writes code directly while running `workflows/workflow.md` | Main agent must delegate code edits to sub-agents to preserve a clean orchestrator context |
+| Spawning sub-agent without explicitly instructing it to read `workflows/use.md` | Always use the standard brief template requiring `workflows/use.md` as step 1 |
+| Sub-agent finishes without running `workflows/review.md` | The sub-agent must run the full compliance audit gate and achieve `[PASS]` before exiting |
 | Sub-agent stops at a part or phase boundary, or reports done with acceptance items unchecked | The brief states what "done" means (every acceptance item); the report ends with an explicit "Not done / not verified" list |
 | Running multiple sub-agents in parallel on the same files | Run sub-agents sequentially to avoid race conditions and merge conflicts |
 | Adding a separate concern to the running sub-agent's brief, or holding it until that sub-agent finishes | Spawn a separate sub-agent immediately, with a file boundary in its brief (see "New Requests While a Sub-Agent Is Running") |
