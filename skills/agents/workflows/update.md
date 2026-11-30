@@ -12,7 +12,7 @@ This skill works in any project. When you change it, write no framework, project
 
 ## Modes
 
-- **With a rule** (`/everyday-agent from now on <rule>`): add or change that rule.
+- **With a rule** (`/everyday-agent:agents from now on <rule>`): add or change that rule.
 - **No rule** (`workflows/update.md`): take the rules from the current session only. Collect each correction, complaint or "why didn't you…" question the user gave in this conversation, e.g. "why docs not put all API that user can test?" → a docs playground rule, "why is this button a different blue from the others?" → a reuse-design-values rule in `coding/references/design.md`. Run step 1 on each one; only the ones that pass go on to step 2. Do not ask which to add. Never pull rules from `AGENTS.md`, `CLAUDE.md` or memory that the user did not raise in this session.
 
 ## Procedure

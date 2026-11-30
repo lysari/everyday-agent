@@ -92,7 +92,7 @@ Spawn a sub-agent using the platform's sub-agent tool (`invoke_subagent` in Anti
 
 #### Sub-Agent Brief Template
 
-When dispatching, use this standard brief. Replace `<EVERYDAY_AGENT_DIR>` with the absolute path of the installed everyday-agent skill folder, the folder holding its router `SKILL.md` (e.g. `~/.claude/plugins/.../skills/everyday-agent`), so the sub-agent can read the files without searching:
+When dispatching, use this standard brief. Replace `<EVERYDAY_AGENT_DIR>` with the absolute path of the installed everyday-agent skill folder, the folder holding its router `SKILL.md` (e.g. `~/.claude/plugins/.../skills/agents`), so the sub-agent can read the files without searching:
 
 ```text
 You are an ephemeral task worker running under the everyday-agent workflow lifecycle.

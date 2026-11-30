@@ -10,7 +10,7 @@ The reviewer never relies on memory, cached summaries, or assumptions. It must *
 
 - **Automatic post-implementation gate**: Run immediately after finishing a code or UI implementation task, before saying "Done" or asking the user to review.
 - **On-demand session audit** (`workflows/review.md`): When the user asks to review the session's work, verify compliance, or check if any rules were skipped.
-- **Targeted skill review** (`/everyday-agent review against <file>`): When auditing against a specific rule file (e.g. `coding/rules.md`, `workflows/use.md`).
+- **Targeted skill review** (`/everyday-agent:agents review against <file>`): When auditing against a specific rule file (e.g. `coding/rules.md`, `workflows/use.md`).
 
 ## Short review for a one-file change
 
@@ -88,9 +88,9 @@ Output the review formatted as a clear checklist:
 ## 1. Skills Re-read from Disk
 | Skill / File | Path | Status |
 |---|---|---|
-| everyday-agent | `skills/everyday-agent/coding/rules.md` | Re-read |
-| coding/change-scope | `skills/everyday-agent/coding/references/change-scope.md` | Re-read |
-| coding/cleanup | `skills/everyday-agent/coding/references/cleanup.md` | Re-read |
+| everyday-agent | `skills/agents/coding/rules.md` | Re-read |
+| coding/change-scope | `skills/agents/coding/references/change-scope.md` | Re-read |
+| coding/cleanup | `skills/agents/coding/references/cleanup.md` | Re-read |
 | ... | ... | ... |
 
 ## 2. Changes Inspected

@@ -13,26 +13,26 @@ Because the `main` branch is locked and protected, all contributions must go thr
    git checkout -b feat/your-change
    ```
 2. **Make your changes** following the structure guidelines below.
-3. **Audit compliance** with `/everyday-agent review my diff`.
+3. **Audit compliance** with `/everyday-agent:agents review my diff`.
 4. **Submit a Pull Request** against `main`.
 
 ---
 
 ## 📁 Structure Guidelines
 
-The plugin ships **one** skill, `skills/everyday-agent/`. Do not add new skill folders; extend it instead:
+The plugin ships **one** skill, `skills/agents/`. Do not add new skill folders; extend it instead:
 
 - **`SKILL.md`**: The router. The only file with YAML frontmatter (`name`, `description`, `metadata.version`). Add a routing rule here when you add a workflow.
 - **`workflows/<name>.md`**: One file per workflow (init, review, update, use, workflow, modules). No frontmatter.
 - **`coding/rules.md`**: Core, language-neutral rules. Topic files go in `coding/references/`, technology rules in `coding/frameworks/<name>/rules.md` with a row in the "Framework rules" table.
-- **Self-contained**: Link only to files inside `skills/everyday-agent/` with relative paths. Never point at another skill, plugin or local checkout.
+- **Self-contained**: Link only to files inside `skills/agents/` with relative paths. Never point at another skill, plugin or local checkout.
 - **Version**: Keep `metadata.version` in `SKILL.md`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and `plugin.json` in sync.
 
 ---
 
 ## 🔍 Code & Quality Standards
 
-- Adhere to the core philosophies defined in `skills/everyday-agent/coding/rules.md`: minimal, surgical changes that address root causes without code bloat.
+- Adhere to the core philosophies defined in `skills/agents/coding/rules.md`: minimal, surgical changes that address root causes without code bloat.
 - Keep documentation up to date. If adding or updating workflows or rules, ensure [README.md](README.md) reflects the additions.
 - Ensure no sensitive credentials, secrets, or temporary logs are committed.
 - When committing changes co-authored by AI assistants (such as Claude or Gemini), include standard `Co-authored-by:` trailers in the commit message to maintain contributor attribution.

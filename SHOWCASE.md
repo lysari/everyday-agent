@@ -333,7 +333,7 @@ Session 3  New file with export default.
 <td valign="top">
 
 ```text
-/everyday-agent from now on always use named exports
+/everyday-agent:agents from now on always use named exports
 ```
 
 ```diff
@@ -360,11 +360,11 @@ The update workflow writes the habit as one checkable line in the right rule fil
 
 | To… | Run |
 | --- | --- |
-| Anything (picks the right workflow for you) | `/everyday-agent add a user authentication modal` |
-| Build a feature with several steps | `/everyday-agent add a profile card that supports dark mode` |
-| Do one task in this chat | `/everyday-agent in this chat, refactor the payment total and add unit tests` |
-| Check code that is already written | `/everyday-agent review my diff` |
-| Keep a correction | `/everyday-agent from now on <rule>` |
+| Anything (picks the right workflow for you) | `/everyday-agent:agents add a user authentication modal` |
+| Build a feature with several steps | `/everyday-agent:agents add a profile card that supports dark mode` |
+| Do one task in this chat | `/everyday-agent:agents in this chat, refactor the payment total and add unit tests` |
+| Check code that is already written | `/everyday-agent:agents review my diff` |
+| Keep a correction | `/everyday-agent:agents from now on <rule>` |
 
 Setup takes a minute: see [Quick start](README.md#quick-start).
 

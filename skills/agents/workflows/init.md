@@ -42,7 +42,7 @@ When the signs are mixed, ask the user which state fits.
 3. Fill `.agents/project-rules.md` from the answers and the matching `coding/frameworks/<stack>/rules.md` files. Write "None yet" for sections with no facts, such as aliases, shared helpers, tokens, and verification commands.
 4. Never scaffold the project or install packages. Init writes only the rule and instruction files.
 
-For both new states, start `.agents/project-rules.md` with `> Provisional: generated for a new project. Re-run `/everyday-agent init` once the first features exist.` When init runs on a provisional file, profile the project as Established and remove the note.
+For both new states, start `.agents/project-rules.md` with `> Provisional: generated for a new project. Re-run `/everyday-agent:agents init` once the first features exist.` When init runs on a provisional file, profile the project as Established and remove the note.
 
 ---
 
