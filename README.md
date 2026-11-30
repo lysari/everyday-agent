@@ -96,6 +96,21 @@ Install or update the everyday-agent plugin from https://github.com/lysari/every
 </details>
 
 <details>
+<summary>Update</summary>
+
+Installed plugins do not update on their own. To get the latest version:
+
+- **Claude Code:**
+  ```bash
+  claude plugin update everyday-agent@everyday-agent
+  ```
+  Then run `/reload-plugins` in any open session, or start a new one. To update automatically, open `/plugin` → **Marketplaces** → **everyday-agent** and turn on auto-update.
+- **Google Antigravity:** `git -C ~/everyday-agent pull`. The symlink picks up the change on the next session.
+- **Cursor / Skills CLI:** run `npx skills add lysari/everyday-agent` again. If you linked a clone instead, `git -C ~/everyday-agent pull`.
+
+</details>
+
+<details>
 <summary>Uninstall</summary>
 
 - **Claude Code:** `/plugin uninstall everyday-agent@everyday-agent` and `/plugin marketplace remove everyday-agent`

@@ -26,7 +26,8 @@ The plugin ships **one** skill, `skills/agents/`. Do not add new skill folders; 
 - **`workflows/<name>.md`**: One file per workflow (init, review, update, use, workflow, modules). No frontmatter.
 - **`coding/rules.md`**: Core, language-neutral rules. Topic files go in `coding/references/`, technology rules in `coding/frameworks/<name>/rules.md` with a row in the "Framework rules" table.
 - **Self-contained**: Link only to files inside `skills/agents/` with relative paths. Never point at another skill, plugin or local checkout.
-- **Version**: Keep `metadata.version` in `SKILL.md`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and `plugin.json` in sync.
+- **Version**: Keep `metadata.version` in `SKILL.md`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and `plugin.json` in sync. Bump it in every release: Claude Code installs only see an update when the version changes.
+- **Local testing**: Add this folder as a marketplace (`/plugin marketplace add <path-to-clone>`) or start with `claude --plugin-dir <path-to-clone>`. Both load the plugin in place, so `/reload-plugins` applies your edits without a version bump.
 
 ---
 
