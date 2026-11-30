@@ -17,9 +17,7 @@
       "description": "Maintainable coding rules for real, long-lived projects — project profiling, fresh-context workflows, parallel modules, automated diff reviews, and learned rules.",
       "version": "2.0.0",
       "source": "./",
-      "strict": false,
-      "skills": "./skills/",
-      "hooks": "./hooks/hooks.json",
+      "strict": true,
       "keywords": [
         "everyday-agent",
         "coding-rules",
