@@ -1,0 +1,19 @@
+{
+  "name": "everyday-agent",
+  "version": "1.0.0",
+  "description": "Maintainable coding rules for real, long-lived projects — project profiling, fresh-context workflows, parallel modules, automated diff reviews, and learned rules.",
+  "author": {
+    "name": "lysari",
+    "url": "https://github.com/lysari/everyday-agent"
+  },
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "keywords": [
+    "everyday-agent",
+    "coding-rules",
+    "code-review",
+    "workflow",
+    "subagents",
+    "maintainable-code"
+  ]
+}

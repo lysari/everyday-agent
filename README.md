@@ -1,0 +1,192 @@
+<h1 align="center">everyday-agent</h1>
+
+<p align="center">
+  <b>Maintainable coding rules for real, long-lived projects</b>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=claude&logoColor=white" alt="Claude Code">
+  <img src="https://img.shields.io/badge/Antigravity-plugin-4285F4?logo=google&logoColor=white" alt="Google Antigravity">
+  <img src="https://img.shields.io/badge/Cursor-skills-000000?logo=cursor&logoColor=white" alt="Cursor">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <img src="assets/demo.gif" width="820" alt="everyday-agent demo: auto-routed workflow, fresh sub-agent, in-place diff, and automated review gate">
+</p>
+
+---
+
+**everyday-agent** is a single, install-and-forget plugin for **Claude Code**, **Google Antigravity**, and **Cursor**, built for the projects you work on every day: the ones that ship, grow, and get maintained for years.
+
+It makes your agent write code that the rest of your team can read, review, and edit by hand, including teammates who never touch an AI tool. Works in any language, on any stack.
+
+## Why
+
+On a real project, agent-written code usually goes wrong in one of two ways:
+
+- **Sloppy shortcuts.** Duplicate `_v2` functions, commented-out old code, type checks switched off, colours picked by eye.
+- **Over-engineering.** Wrappers, factories, and layers nobody asked for, so a person can no longer follow the code.
+
+Either way, the next person to open the file pays for it, and on a long-lived project that's usually a human. everyday-agent aims for the middle: **code that reads as if a careful developer wrote it by hand.** Anyone should be able to open a file, understand it in a few seconds, and change it without fear, whether or not they use an agent.
+
+## How it fits into your day
+
+You don't change how you work. Open your agent and ask for what you need; everyday-agent is already active:
+
+- **First time in a repo**, it learns your folders, naming, helpers, and tools once and saves them to `.agents/project-rules.md`.
+- **Small fixes** are edited in place, following those conventions, with a quick check of the diff.
+- **Bigger features** are split into tasks, each run in a fresh context so rules aren't forgotten as the chat grows.
+- **Before saying "done"**, it reviews its own `git diff` against the rules.
+- **When you correct it**, the correction becomes a permanent rule, so you don't repeat it tomorrow.
+
+## Quick start
+
+### 1. Install
+
+**Easiest way:** paste this into **Claude Code**, **Antigravity**, or **Cursor**:
+
+```text
+Install the everyday-agent plugin from https://github.com/lysari/everyday-agent for me, following the Install section of its README.
+```
+
+Or install directly:
+
+- **Claude Code:**
+  ```text
+  /plugin marketplace add lysari/everyday-agent
+  /plugin install everyday-agent@everyday-agent
+  ```
+- **Google Antigravity:**
+  ```bash
+  git clone https://github.com/lysari/everyday-agent.git ~/everyday-agent
+  mkdir -p ~/.gemini/config/plugins
+  ln -sfn ~/everyday-agent ~/.gemini/config/plugins/everyday-agent
+  ```
+- **Cursor / Skills CLI:**
+  ```bash
+  npx skills add lysari/everyday-agent
+  ```
+
+Requires `git`, and for Antigravity a shell with `ln -s` (macOS, Linux, or WSL).
+
+<details>
+<summary>Full step-by-step install prompt (detects your agents, also updates)</summary>
+
+Use this if the short prompt doesn't pick the right agent, or to update an existing install:
+
+```text
+Install or update the everyday-agent plugin from https://github.com/lysari/everyday-agent for me.
+
+1. Check which agents I have installed:
+   Claude Code (~/.claude), Google Antigravity (~/.gemini), Cursor (~/.cursor).
+2. Ask me which detected agents to install into (recommend the one running this prompt),
+   and wait for my answer.
+3. Install as a single unit:
+   - Claude Code: run `/plugin marketplace add lysari/everyday-agent` and
+     `/plugin install everyday-agent@everyday-agent`.
+   - Google Antigravity: clone (or `git pull`) https://github.com/lysari/everyday-agent
+     into ~/everyday-agent, then link it as one plugin:
+     `mkdir -p ~/.gemini/config/plugins && ln -sfn ~/everyday-agent ~/.gemini/config/plugins/everyday-agent`.
+   - Cursor: clone (or `git pull`) ~/everyday-agent and symlink each folder in
+     ~/everyday-agent/skills/ into ~/.cursor/skills/ (never ~/.cursor/skills-cursor/).
+4. Confirm what was installed and ask whether to profile the current project now with `everyday-init`.
+```
+
+</details>
+
+<details>
+<summary>Uninstall</summary>
+
+- **Claude Code:** `/plugin uninstall everyday-agent@everyday-agent` and `/plugin marketplace remove everyday-agent`
+- **Google Antigravity:** toggle off or uninstall **everyday-agent** in Customizations, or `rm ~/.gemini/config/plugins/everyday-agent`
+- **Cursor:** remove the linked skill folders from `~/.cursor/skills/`
+
+</details>
+
+### 2. Just start coding
+
+everyday-agent activates automatically in every session. To steer it explicitly, use one command:
+
+```text
+/everyday-agent add a user authentication modal
+```
+
+It picks the right workflow for the request (`everyday-init`, `everyday-use`, `everyday-workflow`, `everyday-modules`, or `everyday-update`). You can also call any of those skills directly when you want manual control.
+
+## How it works
+
+Rules are organized into three layers, each extending the one above it:
+
+| Layer | Scope | Location |
+| --- | --- | --- |
+| **Core rules** | Every project, any language | [`skills/everyday-coding`](skills/everyday-coding) — scope, naming, structure, cleanup, security, database, UI |
+| **Framework packs** | Loaded only when detected | [`skills/everyday-coding/frameworks`](skills/everyday-coding/frameworks) — Angular, React, Next.js, Vue/Nuxt, CSS/SCSS/Less, Node.js, NestJS, Go, Python, Laravel, TypeScript, Bun, Firebase |
+| **Project rules** | Your repository | `.agents/project-rules.md` — generated by `everyday-init`, overrides defaults |
+
+## Skills
+
+| Skill | Purpose |
+| --- | --- |
+| `everyday-agent` | **Main entry point** — automatically routes any request to the right workflow |
+| `everyday-workflow` | Splits a goal into tasks and executes each in a fresh sub-agent with built-in review |
+| `everyday-modules` | Runs parallel sub-agents in separate Git worktrees with an integration check |
+| `everyday-use` | Runs a single task in the current chat: prepare, implement, and review |
+| `everyday-init` | Profiles a repository and creates `.agents/project-rules.md` and `AGENTS.md` |
+| `everyday-coding` | Core coding and UI rules plus matching framework packs |
+| `everyday-review` | Re-reads rules from disk and audits the `git diff` item by item |
+| `everyday-update` | Turns a correction from your session into a permanent rule |
+
+## Example
+
+Asked to add a role check to an existing login handler:
+
+<table>
+<tr>
+<th width="50%">Without everyday-agent</th>
+<th width="50%">With everyday-agent</th>
+</tr>
+<tr>
+<td valign="top">
+
+```python
+# Old version, kept just in case
+# def handle_login(request): ...
+
+def handle_login_v2(request):
+    user = auth_service.login(request.data)
+    if user and user.role:  # type: ignore
+        user.has_access = check_role(user.role)
+    return user
+```
+
+</td>
+<td valign="top">
+
+```python
+def handle_login(request: LoginRequest) -> AuthenticatedUser:
+    user = auth_service.login(request.data)
+
+    return replace(
+        user,
+        has_access=user.role in ALLOWED_ROLES,
+    )
+```
+
+</td>
+</tr>
+<tr>
+<td valign="top">Creates a duplicate handler, leaves dead code, and silences type checking.</td>
+<td valign="top">Edits the existing handler in place using the project's types and constants.</td>
+</tr>
+</table>
+
+See [SHOWCASE.md](SHOWCASE.md) for more examples (UI tokens, long sessions, review reports, and learned rules).
+
+## Contributing
+
+New rules, framework packs, and fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE) © 2026 SARI

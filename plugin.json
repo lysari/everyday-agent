@@ -1,0 +1,17 @@
+{
+  "name": "everyday-agent",
+  "displayName": "everyday-agent",
+  "version": "1.0.0",
+  "description": "Maintainable coding rules for real, long-lived projects — project profiling, fresh-context workflows, automated diff reviews, and learned rules.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "lysari",
+    "url": "https://github.com/lysari/everyday-agent"
+  },
+  "repository": "https://github.com/lysari/everyday-agent",
+  "suggestedPrompts": [
+    "Profile this project and generate .agents/project-rules.md",
+    "Implement a feature with fresh-context tasks and automated diff review",
+    "Review my current git diff against everyday-agent rules"
+  ]
+}
