@@ -31,5 +31,6 @@ Follow the first rule that matches:
 
 - Never announce the routing table to the user; pick the best path and execute it.
 - Always read [`coding/rules.md`](coding/rules.md) — plus every matching `coding/frameworks/<fw>/rules.md` row, relevant `coding/references/*.md` topic files, and [`coding/references/design.md`](coding/references/design.md) whenever UI or styles are touched — before writing or editing code.
+- When a request asks to build a page, screen, feature, or module without listing its parts, propose a numbered feature list and build only the items the user picks, as [`coding/references/change-scope.md`](coding/references/change-scope.md) → "Confirm the feature list first" says.
 - If a request combines a coding task with a rule correction, finish the coding task first, then follow [`workflows/update.md`](workflows/update.md).
 - Always finish code or UI changes with [`workflows/review.md`](workflows/review.md) before reporting done.

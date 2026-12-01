@@ -81,8 +81,9 @@ When the user's request names one existing file to change and needs no new file,
 > - **DO** write the task brief from the user's description and dispatch the sub-agent immediately. The sub-agent has a clean context specifically meant to absorb code exploration.
 
 1. Read the user request. When it names one existing file to change and needs no new file, follow "When to skip this workflow".
-2. If multi-part, split into sequential tasks. If single task, formulate the task description immediately.
-3. Spawn the sub-agent using the [Sub-Agent Brief Template](#sub-agent-brief-template).
+2. When the request asks to build a page, screen, feature, or module without listing its parts, propose the feature list and wait for the user's pick, as `coding/references/change-scope.md` → "Confirm the feature list first" says. Write the list from the request alone; read no code for it.
+3. If multi-part, split into sequential tasks. If single task, formulate the task description immediately. Put only the picked items in each brief's "Done means".
+4. Spawn the sub-agent using the [Sub-Agent Brief Template](#sub-agent-brief-template).
 
 ---
 
@@ -98,6 +99,7 @@ When dispatching, use this standard brief. Replace `<EVERYDAY_AGENT_DIR>` with t
 You are an ephemeral task worker running under the everyday-agent workflow lifecycle.
 Task: <EXPLICIT_DESCRIPTION_OF_THE_TASK>
 Done means: <EVERY_ACCEPTANCE_ITEM>. A part or phase boundary is not a stopping point unless this brief says so.
+Build only these items. Add no feature, screen, setting, endpoint, background job, or behaviour outside them; write any idea under "Suggested, not built" instead.
 
 === MANDATORY FIRST ACTION (DO NOT SKIP OR DELAY) ===
 Before any planning, searching, or writing code, you MUST:
@@ -126,6 +128,7 @@ Only after the skill content is actually in context may you proceed.
    - Tests/Verification: <commands run and results>
    - everyday-agent Review Verdict: <paste the review checklist>
    - Not done / not verified: <every acceptance item not finished or not checked, or "none">
+   - Suggested, not built: <ideas outside the acceptance items, or "none">
 ```
 
 ---
@@ -147,7 +150,7 @@ Upon receiving the message from the sub-agent:
 2. **Terminate Sub-Agent Immediately**: In Antigravity/agent environments, sub-agents cannot destroy their own session and stay in an `idle` state. The Main Agent must immediately terminate the sub-agent (e.g. `manage_subagents(Action: 'kill', ConversationIds: [subagent_id])`) so it does not linger or accept stray inputs.
 3. **Update Progress**: Mark the completed task off the overall task list.
 4. **Next Task**: If tasks remain, spawn the next sub-agent for the subsequent task.
-5. **Final Delivery**: When all tasks are complete, summarize the full delivery for the user with file references and instructions to test.
+5. **Final Delivery**: When all tasks are complete, summarize the full delivery for the user with file references and instructions to test. List each picked item with its result, then every sub-agent's "Suggested, not built" ideas.
 
 ---
 
@@ -201,6 +204,7 @@ The Main Agent uses the `Agent` tool:
 | Mistake | Correction |
 |---|---|
 | Main agent investigating code before dispatching (reading source files, grepping codebase) | **Main agent must NOT analyze code.** Immediately dispatch the task to a sub-agent so code exploration happens in the fresh context. |
+| Dispatching "build a settings page" with no parts listed, so the sub-agent decides what the page holds and adds features the user never sees in the report | Propose a numbered Core / Optional feature list, wait for the user's pick, and put only the picked items in "Done means" |
 | Main agent writes code directly while running `workflows/workflow.md` | Main agent must delegate code edits to sub-agents to preserve a clean orchestrator context |
 | Spawning sub-agent without explicitly instructing it to read `workflows/use.md` | Always use the standard brief template requiring `workflows/use.md` as step 1 |
 | Sub-agent finishes without running `workflows/review.md` | The sub-agent must run the full compliance audit gate and achieve `[PASS]` before exiting |

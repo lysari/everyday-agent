@@ -45,6 +45,7 @@ Before modifying or writing any file:
    - Is this logic/backend-only, UI/frontend-only, or fullstack?
    - Check if the project is a newly created, template-generated, or freshly scaffolded repository versus an established codebase. In a newly scaffolded project, never preserve CLI starter boilerplate, placeholder files, or co-located demo tests as legacy code; purge or restructure them immediately to conform to everyday-agent rules.
    - If UI is touched, `coding/references/design.md` applies.
+   - If the request asks to build a page, screen, feature, or module without listing its parts and no picked feature list came with it, propose the list and wait for the user's pick, as `coding/references/change-scope.md` → "Confirm the feature list first" says.
 2. **Detect Matching Frameworks**:
    - Check the project root and every file type to be touched against the "Framework rules" table in `coding/rules.md`, and read every matching row. A project routinely matches several rows; never stop at the first match.
 3. **Read Project Overrides & Onboarding**:
@@ -77,6 +78,7 @@ Do **not** present the task as done or ask the user to test until `workflows/rev
 Before declaring any coding or UI task complete, confirm:
 
 - [ ] Identified all applicable rules (`coding/rules.md`, frameworks, references, `coding/references/design.md` if UI).
+- [ ] Built only the picked feature items, and listed other ideas under "Suggested, not built".
 - [ ] Searched for existing code/utilities before adding new files or helpers.
 - [ ] Edited existing code in place without leaving `_old`, `New`, `V2`, or commented-out remnants.
 - [ ] Kept code clean of section banners and restating comments.

@@ -114,6 +114,7 @@ Output the review formatted as a clear checklist:
 
 ### Topic & Framework Rules
 - [x] Scope: Kept diff minimal to solve only the request ([change-scope.md](file:///...))
+- [x] Feature list: Built only the items the user picked; no unlisted screen, setting, endpoint, or background behaviour (change-scope.md)
 - [ ] Code structure: Function `calculateStats` exceeds 50 lines without sub-helpers ([file.ts:104](file:///...))
 - [-] CSS / Styling: N/A (no styles changed)
 

@@ -3,6 +3,19 @@
 ## Core rule
 Make the smallest change that fully solves the request. Every changed line should trace back to what the user asked for.
 
+## Confirm the feature list first
+When the user asks to build a page, screen, feature, or module and does not list what it must contain (e.g. "build a settings page", "add a dashboard"), do not start building. First reply with the proposed feature list and let the user pick:
+
+- Number every item, and write each one as a single line the user can check after the build, e.g. "3. Change password form".
+- Split the list into **Core** (what the request needs to work at all) and **Optional** (extras you suggest).
+- List the parts the user would not see on screen as items too: background jobs, auto-save, tracking or analytics, caching, new permissions or roles, new settings, new endpoints, keyboard shortcuts, emails or notifications.
+- Ask the user to reply `all`, `core`, or the item numbers, e.g. `1, 2, 5`. Use the platform's multi-select question tool when it has one.
+- Build only the picked items. The picked list is the acceptance list.
+- Add nothing outside it. When an idea comes up while building, write it under "Suggested, not built" in the final report instead of building it.
+- End the final report with each picked item and its result, so the user sees everything that was built.
+
+Skip the list when the request already names every part, fixes a bug, or changes one named behaviour. When the user says to skip it (e.g. "just build it"), build the Core items only and list the Optional ones under "Suggested, not built".
+
 ## Before editing
 - Read the file and its neighbours first, then match their style, formatting, and idiom.
 - Identify the exact lines that need to change.

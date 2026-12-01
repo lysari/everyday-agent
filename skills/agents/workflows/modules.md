@@ -178,7 +178,7 @@ Use when two tasks **must** modify distinct functions or sections of the exact s
 
 ### Stage 1: Fast Scoping & Dependency Partitioning
 
-1. Analyze the user's request and map out target modules and file boundaries.
+1. Analyze the user's request and map out target modules and file boundaries. When the request does not list the parts to build, confirm the feature list first, as `coding/references/change-scope.md` → "Confirm the feature list first" says, and map only the picked items to modules.
 2. List each module's dependencies (the other modules whose code it imports or calls) and state them in the plan. A module with no dependencies is ready to start; the rest wait in the queue until every module they depend on is merged. If two modules depend on each other, combine them into one module or move the shared part into Wave 0.
 3. Check if shared contracts (types, schemas, database models) or shared dependencies (npm packages) are required:
    - If **yes**: Schedule **Wave 0 (Contract Freeze)**.
@@ -291,6 +291,7 @@ When dispatching parallel workers, use this strict boundary brief. Replace `<EVE
 ```text
 You are an ephemeral module worker running under the everyday-agent modules workflow.
 Assigned Module: <MODULE_NAME>
+Build only: <PICKED_ITEMS_FOR_THIS_MODULE>. Add no feature outside them; report any idea under "Suggested, not built".
 Allowed File Boundaries: <DISJOINT_FILE_GLOBS, e.g., src/features/auth/**>
 Forbidden Files: ALL files outside your allowed boundaries. DO NOT edit shared contracts, routes.ts, or root configs.
 
