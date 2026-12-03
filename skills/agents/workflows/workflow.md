@@ -2,94 +2,30 @@
 
 ## Overview
 
-Execute complex or multi-step engineering tasks using an **ephemeral worker architecture**. Instead of running an entire project in a single, decaying conversation thread where skills and rules get forgotten over time, the **Orchestrator (Main Agent)** breaks the project down into discrete tasks and delegates each to an isolated **Sub-Agent**.
+The **main agent** splits the work into tasks and gives each one to a fresh **sub-agent**, so the rules are read at the start of a clean context and are not lost in a long conversation. Each sub-agent reads `workflows/use.md`, implements its task, passes `workflows/review.md`, reports, and ends.
 
-Every sub-agent begins with a clean context, immediately reads and activates `workflows/use.md`, implements the task, runs the mandatory `workflows/review.md` gate, reports its results back to the main agent, and terminates.
+When the request names one existing file to change and needs no new file, follow `workflows/use.md` instead of this workflow.
 
-```mermaid
-flowchart TD
-    User([User Request]) --> Main[Main Agent: Orchestrator]
-    Main --> Plan[Decompose into Modular Tasks]
+## Main agent rules
 
-    subgraph TaskLoop ["Per-Task Execution Loop (Sequential)"]
-        Plan --> Spawn["1. Spawn Ephemeral Sub-Agent"]
-        
-        subgraph SubAgent ["Ephemeral Sub-Agent (Fresh Context)"]
-            Init["2. Read workflows/use.md & Project Rules"] --> Impl["3. Stage 2: Implementation (everyday-agent)"]
-            Impl --> Audit["4. Stage 3: Audit Gate (workflows/review.md from disk)"]
-            Audit --> Fix{"Verdict == PASS?"}
-            Fix -- No --> Remediate["Fix Violations In-Place"] --> Audit
-            Fix -- Yes --> Report["5. Compile Report & Diffs"]
-        end
-
-        Spawn --> SubAgent
-        Report --> Return["6. Send Output to Main Agent & Terminate"]
-    end
-
-    Return --> Validate{"More Tasks?"}
-    Validate -- Yes --> Plan
-    Validate -- No --> Complete["Main Agent Reports Final Delivery to User"]
-```
+- Never read project source code, search the codebase, or investigate a bug. All exploration and root cause analysis happen in the sub-agent.
+- Never edit files directly. All implementation happens in sub-agents.
+- Dispatch as soon as the task is understood.
+- Keep a live progress artifact (`task-progress.md`) in the IDE's artifact panel with task milestones, touched files and audit gates.
+- Run sub-agents one at a time, except where "New Requests While a Sub-Agent Is Running" says to spawn in parallel. Never let two sub-agents edit the same files.
 
 ---
 
-## Why Use This Workflow?
+## Procedure
 
-In multi-turn conversations, agents suffer from **context dilution and recency decay**:
-- **Problem**: When a skill is loaded on turn 1, its instructions get pushed thousands of tokens back as tool logs, file edits, and chat messages accumulate. By turns 3–5, the model frequently forgets constraints, skips review gates, or introduces sloppy code.
-- **Solution**: Sub-agents run in fresh, isolated contexts. Spawning a sub-agent per task ensures that `workflows/use.md` is loaded at the top of its attention window. When the task finishes with a passing review, the sub-agent terminates, keeping the main agent's context clean and lightweight.
+### Stage 1: Scope
 
-## When to skip this workflow
+1. When the request asks to build a page, screen, feature, or module without listing its parts, propose the feature list and wait for the user's pick, as `coding/references/change-scope.md` → "Confirm the feature list first" says. Write the list from the request alone; read no code for it.
+2. Split a multi-part request into sequential tasks. Put only the picked items in each brief's "Done means".
 
-When the user's request names one existing file to change and needs no new file, run no sub-agent and no progress dashboard. Make the edit directly under `workflows/use.md` and finish with the short review in `workflows/review.md`, e.g. "fix the typo in the README heading". When the request does not name the file, dispatch a sub-agent as below.
+### Stage 2: Dispatch
 
----
-
-## Roles and Responsibilities
-
-### 1. Main Agent (Orchestrator)
-- **Analyzes User Intent**: Interprets the user's high-level request, determines the scope, and splits work into modular tasks if needed.
-- **NEVER Reads Source Code or Investigates Bugs**: **Strictly forbidden from reading project source code, implementation files, or grepping the codebase.** Code exploration, debugging, locating files, and root cause analysis belong entirely inside the Sub-Agent.
-- **Maintains Live Progress Dashboard**: Creates and updates a rendered markdown artifact (`task-progress.md`) in the IDE's artifact panel so the user can observe live task milestones, touched files, and audit gates without conversation noise.
-- **Dispatches Immediately**: As soon as the task is understood from the user's prompt, dispatches a sub-agent with the brief. Do NOT investigate first.
-- **Does Not Write Code Directly**: Refrains from making file edits directly. All implementation happens inside sub-agents.
-- **Validates Deliverables & Terminates Workers**: Reviews the sub-agent's output report, verifies the `[PASS]` review verdict, explicitly terminates the completed sub-agent (via `manage_subagents`), and handles the transition to the next task.
-
-### 2. Ephemeral Sub-Agent (Worker)
-- **Starts Fresh**: Operates with a clean slate, free of unrelated conversation baggage.
-- **Reads Skills First**: Reads `workflows/use.md` and referenced framework rules before taking any action.
-- **Performs All Code Exploration & Investigation**:
-  - Locates relevant source files, searches the codebase, and determines the root cause.
-  - Follows everyday-agent Stage 1 (Preparation) to inspect existing patterns, utilities, and design tokens.
-- **Follows everyday-agent Lifecycle**:
-  - **Stage 1 (Preparation & Discovery)**: Investigates code, locates target files, discovers existing utilities and design tokens.
-  - **Stage 2 (Implementation)**: Writes minimal, in-place edits adhering to `coding/rules.md` (and `coding/references/design.md` if UI is touched).
-  - **Stage 3 (Verification Gate)**: Re-reads skills from disk, runs `workflows/review.md`, and fixes all violations until a `[PASS]` verdict is achieved.
-- **Reports and Exits**: Transmits the structured final report back to the main agent and ends execution immediately.
-
----
-
-## Step-by-Step Procedure
-
-### Stage 1: Fast Scoping & Immediate Dispatch (Main Agent)
-
-> [!IMPORTANT]
-> **Zero code investigation in the Main Agent.**
-> When a user requests a feature, bug fix, or refactor:
-> - **DO NOT** read source/implementation files.
-> - **DO NOT** grep or search the codebase for symbols, styles, or logic.
-> - **DO** write the task brief from the user's description and dispatch the sub-agent immediately. The sub-agent has a clean context specifically meant to absorb code exploration.
-
-1. Read the user request. When it names one existing file to change and needs no new file, follow "When to skip this workflow".
-2. When the request asks to build a page, screen, feature, or module without listing its parts, propose the feature list and wait for the user's pick, as `coding/references/change-scope.md` → "Confirm the feature list first" says. Write the list from the request alone; read no code for it.
-3. If multi-part, split into sequential tasks. If single task, formulate the task description immediately. Put only the picked items in each brief's "Done means".
-4. Spawn the sub-agent using the [Sub-Agent Brief Template](#sub-agent-brief-template).
-
----
-
-### Stage 2: Sub-Agent Dispatch (Main Agent)
-
-Spawn a sub-agent using the platform's sub-agent tool (`invoke_subagent` in Antigravity, `Agent` in Claude Code):
+Spawn a sub-agent using the platform's sub-agent tool (`invoke_subagent` in Antigravity, `Agent` in Claude Code), always with this brief:
 
 #### Sub-Agent Brief Template
 
@@ -117,8 +53,8 @@ Only after the skill content is actually in context may you proceed.
    - If UI or styles are touched, apply `coding/references/design.md` tokens and layout rules.
 
 3. AUDIT GATE (Stage 3 – workflows/review.md):
-   - Re-read the skill files from disk again.
-   - Run `git status` and `git diff`.
+   - Read workflows/review.md and follow it. Re-read a rule file only when its step 2 says to.
+   - Run `git status` and `git diff`, and check the diff against every rule.
    - Fix every [FAIL] or [SKIPPED] item in-place.
 
 4. REPORT & TERMINATE – output ONLY this format, then stop:
@@ -131,26 +67,12 @@ Only after the skill content is actually in context may you proceed.
    - Suggested, not built: <ideas outside the acceptance items, or "none">
 ```
 
----
+### Stage 3: Verify and hand off
 
-### Stage 3: Sub-Agent Execution
-
-The sub-agent executes independently:
-1. **Reads Skills**: Calls file reading tools on `workflows/use.md`, `coding/rules.md`, `coding/references/*`, and any project rules (`AGENTS.md`, `CLAUDE.md`).
-2. **Implements**: Performs edits, checks build, runs tests.
-3. **Audits**: Re-reads skills from disk, conducts the compliance check, and resolves any deficiencies.
-4. **Sends Report**: Replies to the main agent with the delivery report and exits.
-
----
-
-### Stage 4: Orchestrator Verification & Handoff (Main Agent)
-
-Upon receiving the message from the sub-agent:
-1. **Verify Verdict**: Ensure the sub-agent included a `[PASS]` verdict from `workflows/review.md`. If violations remain unfixed, message the sub-agent or spawn a remediation task.
-2. **Terminate Sub-Agent Immediately**: In Antigravity/agent environments, sub-agents cannot destroy their own session and stay in an `idle` state. The Main Agent must immediately terminate the sub-agent (e.g. `manage_subagents(Action: 'kill', ConversationIds: [subagent_id])`) so it does not linger or accept stray inputs.
-3. **Update Progress**: Mark the completed task off the overall task list.
-4. **Next Task**: If tasks remain, spawn the next sub-agent for the subsequent task.
-5. **Final Delivery**: When all tasks are complete, summarize the full delivery for the user with file references and instructions to test. List each picked item with its result, then every sub-agent's "Suggested, not built" ideas.
+1. **Verify the verdict**: The report must include a `[PASS]` verdict from `workflows/review.md` and a "Not done / not verified" list. If violations or unfinished acceptance items remain, message the sub-agent or spawn a remediation task.
+2. **Terminate the sub-agent**: In Antigravity, sub-agents cannot end their own session and stay `idle`. Terminate it immediately (e.g. `manage_subagents(Action: 'kill', ConversationIds: [subagent_id])`).
+3. **Continue**: Mark the task done in the progress artifact, then spawn the next sub-agent if tasks remain.
+4. **Deliver**: When all tasks are complete, summarize the delivery for the user with file references and instructions to test. List each picked item with its result, then every sub-agent's "Suggested, not built" ideas.
 
 ---
 
@@ -193,24 +115,4 @@ The Main Agent invokes the sub-agent using `invoke_subagent`:
 *Note: The main agent does not need to poll. Antigravity notifies the main agent automatically when the sub-agent sends its message.*
 
 ### In Claude Code
-The Main Agent uses the `Agent` tool:
-- Sets the prompt containing the task description and the mandatory `workflows/use.md` protocol.
-- Waits for the subagent run to conclude, receives output, and reviews diffs.
-
----
-
-## Common Mistakes
-
-| Mistake | Correction |
-|---|---|
-| Main agent investigating code before dispatching (reading source files, grepping codebase) | **Main agent must NOT analyze code.** Immediately dispatch the task to a sub-agent so code exploration happens in the fresh context. |
-| Dispatching "build a settings page" with no parts listed, so the sub-agent decides what the page holds and adds features the user never sees in the report | Propose a numbered Core / Optional feature list, wait for the user's pick, and put only the picked items in "Done means" |
-| Main agent writes code directly while running `workflows/workflow.md` | Main agent must delegate code edits to sub-agents to preserve a clean orchestrator context |
-| Spawning sub-agent without explicitly instructing it to read `workflows/use.md` | Always use the standard brief template requiring `workflows/use.md` as step 1 |
-| Sub-agent finishes without running `workflows/review.md` | The sub-agent must run the full compliance audit gate and achieve `[PASS]` before exiting |
-| Sub-agent stops at a part or phase boundary, or reports done with acceptance items unchecked | The brief states what "done" means (every acceptance item); the report ends with an explicit "Not done / not verified" list |
-| Running multiple sub-agents in parallel on the same files | Run sub-agents sequentially to avoid race conditions and merge conflicts |
-| Adding a separate concern to the running sub-agent's brief, or holding it until that sub-agent finishes | Spawn a separate sub-agent immediately, with a file boundary in its brief (see "New Requests While a Sub-Agent Is Running") |
-| Spawning a parallel sub-agent for a problem that needs the running task's output or files inside its boundary | Hold it and dispatch it after the running sub-agent reports `[PASS]` |
-| Sub-agent stays alive waiting for new instructions | Sub-agents in this workflow are ephemeral: the Main Agent must explicitly terminate/kill the sub-agent (`manage_subagents`) once the `[PASS]` report is received |
-
+Use the `Agent` tool with the brief as the prompt, wait for its report, and verify it as Stage 3 says.

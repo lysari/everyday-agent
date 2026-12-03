@@ -4,7 +4,7 @@
 
 Perform a post-implementation compliance review on the current session's work. Call this skill immediately after an agent completes writing, editing, or refactoring code or UI, before presenting the task as complete to the user.
 
-The reviewer never relies on memory, cached summaries, or assumptions. It must **re-read the full skill files directly from disk** for every skill used or applicable in the session, extract every checkable rule, inspect the actual session changes (`git diff`, modified/created files, commands executed, scratch files), and evaluate compliance rule by rule as a structured checklist.
+The reviewer never works from a summary or from assumptions. It must have **the full text of every applicable rule file in context** (see step 2), extract every checkable rule, inspect the actual session changes (`git diff`, modified/created files, commands executed, scratch files), and evaluate compliance rule by rule as a structured checklist.
 
 ## When to use
 
@@ -16,9 +16,10 @@ The reviewer never relies on memory, cached summaries, or assumptions. It must *
 
 When the change edits one existing file and creates no file, run this instead of the full procedure:
 
-- Re-read `coding/rules.md` and the framework files whose row matches that file, and check the diff against them.
+- Check the diff against `coding/rules.md` and the framework files whose row matches that file, loading them as step 2 says.
 - Run `git status -s` to confirm no other file changed, and check the diff for debug output and commented-out code.
-- Report only the `[ ] FAIL` and `[!] SKIPPED` items and the verdict. Never output the full checklist for it.
+- Write the new code list from step 3 and check each item.
+- Report only the new code list, the `[ ] FAIL` and `[!] SKIPPED` items and the verdict. Never output the full checklist for it.
 - When the change handles input, files, permissions, auth, outbound requests, logs, or dependencies, run the full procedure.
 
 ---
@@ -31,22 +32,28 @@ Scan the session context, project root, and modified files to list every skill t
 
 1. **Active session skills**: Any skill loaded, mentioned, or invoked during the session (e.g. `coding/rules.md`, `workflows/use.md`).
 2. **Project- and diff-matching framework rules**: Check both project root files AND all file extensions created or modified in `git status -s` against the table in `coding/rules.md`. Projects routinely match multiple rows:
-   - If any `.css`, `.scss`, `.sass`, or `.less` file was created or modified, `coding/frameworks/css/rules.md` is **mandatory** in the re-read list.
+   - If any `.css`, `.scss`, `.sass`, or `.less` file was created or modified, `coding/frameworks/css/rules.md` is **mandatory** in the review list.
    - If `tsconfig.json` or any `.ts`/`.tsx` file was modified, `coding/frameworks/typescript/rules.md` is **mandatory**.
    - If `angular.json` is present or any Angular component/service was touched, `coding/frameworks/angular/rules.md` is **mandatory**.
    - Never stop after the first framework match. Every matching row must be included.
 3. **Reference files**: Any topic reference files relevant to the changes made (e.g., `file-organization.md`, `naming.md`, `code-structure.md`, `change-scope.md`, `cleanup.md`, `project-hygiene.md`, `security.md`, `database.md`). If any screen, component, layout, or stylesheet was created or modified, `coding/references/design.md` is **mandatory**. If any migration or schema file was created or modified, `coding/references/database.md` is **mandatory**.
 4. **Project rules & instructions**: `.agents/project-rules.md`, `AGENTS.md`, and `CLAUDE.md`.
 
-### 2. Re-read the full skill files from disk
+### 2. Load the full rule files
 
-**Do not rely on memory, abbreviated context, or previous turns.**
+Every file below must be in context in full. Skip reading a file that already is. Read it from disk, start to finish, when any of these is true:
 
-Use file-reading tools to read the raw files from start to finish:
-- Read `coding/rules.md` and every workflow file used in the session (e.g. `workflows/use.md`), plus `SKILL.md` for any other skill identified above.
-- Read every relevant file under `coding/references/` and `coding/frameworks/`.
-- Read `.agents/project-rules.md` if present.
-- Extract every explicit rule, directive, "Always", and "Never" instruction into a list of verification criteria.
+- You have not read it in this context, or read only part of it.
+- The conversation was compacted or summarised after you read it.
+- The file changed on disk after you read it.
+- You are not sure its full text is still in context.
+
+Files to have in context:
+- `coding/rules.md` and every workflow file used in the session (e.g. `workflows/use.md`), plus `SKILL.md` for any other skill identified above.
+- Every relevant file under `coding/references/` and `coding/frameworks/`.
+- `.agents/project-rules.md` if present.
+
+Extract every explicit rule, directive, "Always", and "Never" instruction into a list of verification criteria.
 
 > [!IMPORTANT]
 > If `AGENTS.md` or `CLAUDE.md` sets a rule that contradicts a skill, follow the project's rule.
@@ -68,10 +75,13 @@ Gather the exact footprint of what the agent did in the session:
    - Check for temporary/scratch files, test artifacts, or leftover scripts.
    - Check for hardcoded secrets, environment variables, or bypasses of validations/guards/tests.
    - When the change handles input, files, permissions, auth, outbound requests, logs, or dependencies, check it against every rule in `coding/references/security.md`.
+4. **New code list**: From the diff and every untracked file, tests included, write down each item below. Search the project for the counts; never estimate them.
+   - Each new named function or method: its name, and how many places call it. Mark `[ ] FAIL` when the name is not a verb phrase, e.g. `monthlyStats` instead of `sumMonthlyStats`. Mark `[ ] FAIL` when fewer than 3 places call it, and move its code into its caller. A function the request names, an entry point the framework calls, and a renamed or rewritten existing function are not new helpers; check only their names.
+   - Each new loop, or call that runs a function over a list: what it goes through. Mark `[ ] FAIL` when that is a fixed list written in the code, and write each item out. Data whose count changes at runtime passes.
 
 ### 4. Evaluate each rule as a checklist
 
-Compare the actual changes against every extracted rule from the re-read skills. Mark every rule with one of four statuses:
+Compare the actual changes against every extracted rule, reading the rule's own text each time. Mark every rule with one of four statuses:
 
 - `[x] PASS`: The rule was strictly followed. Provide concise evidence (file and line numbers).
 - `[ ] FAIL`: The rule was violated. Provide file path, line number, offending snippet, and the specific rule text broken.
@@ -85,12 +95,12 @@ Output the review formatted as a clear checklist:
 ```markdown
 # everyday-agent Review: <Task Name / Description>
 
-## 1. Skills Re-read from Disk
+## 1. Rule Files Checked
 | Skill / File | Path | Status |
 |---|---|---|
-| everyday-agent | `skills/agents/coding/rules.md` | Re-read |
-| coding/change-scope | `skills/agents/coding/references/change-scope.md` | Re-read |
-| coding/cleanup | `skills/agents/coding/references/cleanup.md` | Re-read |
+| everyday-agent | `skills/agents/coding/rules.md` | In context |
+| coding/change-scope | `skills/agents/coding/references/change-scope.md` | In context |
+| coding/cleanup | `skills/agents/coding/references/cleanup.md` | Read from disk |
 | ... | ... | ... |
 
 ## 2. Changes Inspected
@@ -98,7 +108,14 @@ Output the review formatted as a clear checklist:
 - Created: `path/to/file2.ts` (+35)
 - Untracked / Scratch: none
 
-## 3. Compliance Checklist
+## 3. New Code
+| New item | File:Line | Callers / goes through | Status |
+|---|---|---|---|
+| function `formatTotal` | `src/stats.ts:12` | 4 callers | `[x] PASS` |
+| function `monthlyStats` | `src/stats.ts:30` | 1 caller, not a verb | `[ ] FAIL` |
+| loop | `src/stats.ts:41` | records from the server | `[x] PASS` |
+
+## 4. Compliance Checklist
 
 ### Core Rules (everyday-agent)
 - [x] Search before creating: Verified no existing helper for X existed ([file.ts:20](file:///...))
@@ -121,13 +138,13 @@ Output the review formatted as a clear checklist:
 ### Design Rules (design.md) *(if UI touched)*
 - [!] Design tokens: Hardcoded `color: #1a73e8` instead of using the project's colour token ([card.component.html:15](file:///...))
 
-## 4. Discrepancies & Violations
+## 5. Discrepancies & Violations
 | Status | File:Line | Violated / Skipped Rule | Remediation |
 |---|---|---|---|
 | `[ ] FAIL` | `src/stats.ts:104` | Function size limit (code-structure.md) | Break helper logic into smaller focused functions |
 | `[!] SKIPPED` | `src/card.html:15` | Never write a colour literal (design.md) | Replace `#1a73e8` with the `brand` colour token |
 
-## 5. Verdict
+## 6. Verdict
 - **[ACTION REQUIRED]**: 1 violation, 1 skipped rule. Fix discrepancies before marking done.
 *(or **[PASS]**: All skills satisfied. Work is clean and compliant.)*
 ```
@@ -145,8 +162,8 @@ Output the review formatted as a clear checklist:
 
 | Mistake | Fix |
 |---|---|
-| Assuming rules from memory without re-reading files | Always read the actual `SKILL.md`, `coding/references/`, and `coding/frameworks/` files from disk before checking |
-| Auditing only the primary framework (e.g., checking only Angular but skipping CSS rules when styles were touched) | Inspect `git status -s` file extensions against all rows in `coding/rules.md`; include every matching framework in the Step 1 re-read list |
+| Checking against remembered rules whose file text is not in context | Read the file from disk first, as step 2 says |
+| Auditing only the primary framework (e.g., checking only Angular but skipping CSS rules when styles were touched) | Inspect `git status -s` file extensions against all rows in `coding/rules.md`; include every matching framework in the Step 1 review list |
 | Giving a vague high-level "looks good" text | Output an explicit checklist with `[x]`, `[ ]`, `[!]`, and `[-]` for every rule |
 | Ignoring silent skips | If a rule applies to the work (e.g. check existing callers, remove debug code) and wasn't done, mark it `[!] SKIPPED` |
 | Overriding project instructions | `AGENTS.md` and `CLAUDE.md` always take precedence over skill rules |

@@ -5,7 +5,7 @@
 Execute software and UI engineering tasks through the complete, end-to-end everyday-agent lifecycle. It coordinates two interconnected disciplines into a single workflow:
 
 1. **`coding/rules.md`**: Write minimal, clean, maintainable code following strict hygiene and framework rules, and accessible UI with colour tokens and inline sizes through `coding/references/design.md` whenever user interfaces or styling are touched.
-2. **`workflows/review.md`**: Conduct a mandatory post-implementation compliance review directly against the skill files on disk before considering the task complete.
+2. **`workflows/review.md`**: Conduct a mandatory post-implementation compliance review against the full text of the rule files before considering the task complete.
 
 ```
        [ Stage 1: Preparation ]
@@ -84,7 +84,7 @@ Before declaring any coding or UI task complete, confirm:
 - [ ] Kept code clean of section banners and restating comments.
 - [ ] Read colours from colour tokens and wrote sizes inline if UI was built or changed.
 - [ ] Cleaned up all scratch files, debug logs, and unused imports.
-- [ ] Re-read skills from disk and executed `workflows/review.md`.
+- [ ] Executed `workflows/review.md` with every applicable rule file in context in full.
 - [ ] Fixed any violations discovered during review.
 - [ ] Output the review (the full checklist, or the short review for a one-file change) with verdict `[PASS]`.
 
@@ -99,6 +99,6 @@ Before declaring any coding or UI task complete, confirm:
 | Leaving `_old` files or commented-out backup code | Delete replaced code completely in the same edit |
 | Skipping framework rules | Check the project root against the "Framework rules" table in `coding/rules.md` and read every matching file before coding |
 | Working from a summary of the rules | Read `coding/rules.md` and its matching framework and reference files themselves; this skill only points to them |
-| Reviewing from memory instead of disk | Re-read the raw skill and reference files directly from disk during Stage 3 |
+| Reviewing against rules whose file text is no longer in context | Read those files from disk again during Stage 3, as `workflows/review.md` step 2 says |
 | Leaving review failures unfixed | Fix every `[ ] FAIL` and `[!] SKIPPED` immediately before reporting done |
 

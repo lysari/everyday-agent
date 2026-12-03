@@ -82,17 +82,6 @@ Read the file for the topic at hand before writing code that touches it.
 | Drawing icons: worked object, state-badge, derived-type and action icon examples | `references/icon-examples.md` |
 | Directories to skip when reviewing a project | `references/review-excludes.md` |
 
-## Updating the coding rules
+## Changing these rules
 
-These rules are for any project. They are not fixed to one language or framework. Follow these guidelines when you add to or change them.
-
-- **Keep `coding/rules.md` and the files under `coding/references/` language-neutral.** Do not put a language, framework, folder layout, file suffix, or tool name in them (for example Angular, Firebase, TypeScript, `src/app/`, `.scss`). A short example in a neutral word is fine; a rule that only works with one technology is not.
-- **Put each technology's rules in its own folder** at `coding/frameworks/<name>/rules.md`, one folder per technology (`angular`, `firebase`, `django`), never one per combination. A project loads every folder that matches.
-- **Write a framework rule so it holds for every project on that technology.** Never name a project's own folders, aliases, helpers or tools in it. Those go in that project's `.agents/project-rules.md`.
-- **Never edit a project's `AGENTS.md` or `CLAUDE.md`.** They belong to the project's owner.
-- **Register each technology in the "Framework rules" table in `coding/rules.md`**, keyed on a file an agent can check at the project root (for example `angular.json`, `pyproject.toml`). Never load a framework file without a matching row.
-- **Move a rule into a framework file when it names a technology-only path, suffix, API, or tool.** Move it back into a generic file only after you can word it with no technology terms.
-- **Put a technology's exclude entries under `frameworks.<name>` in `coding/references/review-excludes.json`**, not in the top-level lists.
-- **Check before you finish.** Grep the generic files for technology terms (framework names, language-only syntax, folder paths, file suffixes), and the framework files for project-only names. Rewrite or move every hit.
-- **Keep the form of the rules.** Write each rule as an instruction an agent can follow and check. Do not add vague guidance or exceptions that reopen the rule.
-- **Test a changed rule.** Run a subagent on a small task with and without the skill, and compare the results, before you call the change done.
+Before adding or changing a rule here, read and follow `workflows/update.md`.
