@@ -4,7 +4,7 @@
 
 Turn what the user said into one checkable line in the right `coding/rules.md` file, and leave the skill, the project's rules and memory saying the same thing. Never edit the project's `AGENTS.md` or `CLAUDE.md`.
 
-`coding/rules.md` → "Updating the coding rules" decides placement and wording. Read it first; this skill is the procedure around it.
+"Updating the coding rules" below decides placement and wording; the procedure applies it.
 
 `coding/rules.md` exists to make an agent write code the way a careful, experienced developer would, in any language and framework, and build UI the way a careful designer and developer would, in any UI technology and visual style. Every rule you add serves that goal.
 
@@ -41,6 +41,21 @@ This skill works in any project. When you change it, write no framework, project
 8. **Check.** Grep the changed generic files for technology terms (framework names, framework-only folder paths, file suffixes), and the changed framework files for project-only names, colors and fonts. Move every hit.
 9. **Test.** Run two dry-run subagents in parallel on a small task that tempts the rule, a UI task for a design rule: one told to use `coding/rules.md`, one told not to. Neither edits files. The rule passes when only the agent using `coding/rules.md` follows it.
 10. **Report.** Each correction with its file and step 1 decision (written, or skipped and why), the diff per file, the test result, and any existing code or UI that breaks a new rule (list it, do not fix it).
+
+## Updating the coding rules
+
+These rules are for any project. They are not fixed to one language or framework. Follow these guidelines when you add to or change them.
+
+- **Keep `coding/rules.md` and the files under `coding/references/` language-neutral.** Do not put a language, framework, folder layout, file suffix, or tool name in them (for example Angular, Firebase, TypeScript, `src/app/`, `.scss`). A short example in a neutral word is fine; a rule that only works with one technology is not.
+- **Put each technology's rules in its own folder** at `coding/frameworks/<name>/rules.md`, one folder per technology (`angular`, `firebase`, `django`), never one per combination. A project loads every folder that matches.
+- **Write a framework rule so it holds for every project on that technology.** Never name a project's own folders, aliases, helpers or tools in it. Those go in that project's `.agents/project-rules.md`.
+- **Never edit a project's `AGENTS.md` or `CLAUDE.md`.** They belong to the project's owner.
+- **Register each technology in the "Framework rules" table in `coding/rules.md`**, keyed on a file an agent can check at the project root (for example `angular.json`, `pyproject.toml`). Never load a framework file without a matching row.
+- **Move a rule into a framework file when it names a technology-only path, suffix, API, or tool.** Move it back into a generic file only after you can word it with no technology terms.
+- **Put a technology's exclude entries under `frameworks.<name>` in `coding/references/review-excludes.json`**, not in the top-level lists.
+- **Check before you finish.** Grep the generic files for technology terms (framework names, language-only syntax, folder paths, file suffixes), and the framework files for project-only names. Rewrite or move every hit.
+- **Keep the form of the rules.** Write each rule as an instruction an agent can follow and check. Do not add vague guidance or exceptions that reopen the rule.
+- **Test a changed rule.** Run a subagent on a small task with and without the skill, and compare the results, before you call the change done.
 
 ## Common mistakes
 

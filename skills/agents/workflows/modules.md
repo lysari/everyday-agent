@@ -307,7 +307,7 @@ Before planning or writing code, you MUST:
 4. Run tests for your module.
 
 === AUDIT GATE (Stage 3 - workflows/review.md) ===
-1. Re-read skill files from disk.
+1. Have every applicable rule file in context in full; read from disk only those that are not.
 2. Run `git status` and `git diff` inside your worktree.
 3. Fix every violation until `[PASS]`.
 

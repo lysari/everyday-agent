@@ -303,7 +303,7 @@ rule. Fixing before marking done.
 </tr>
 </table>
 
-The review workflow re-reads every rule file from disk, not from memory, and checks the real `git diff`. Inside the workflow, a failed or skipped rule sends the sub-agent back to fix it, and it reports only once the verdict is `[PASS]`.
+The review workflow works from the full text of every rule file, reading again any that has dropped out of context, and checks the real `git diff`. Inside the workflow, a failed or skipped rule sends the sub-agent back to fix it, and it reports only once the verdict is `[PASS]`.
 
 ---
 

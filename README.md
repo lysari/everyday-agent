@@ -149,7 +149,7 @@ The plugin ships one skill, [`agents`](skills/agents/SKILL.md), which routes eac
 | [`modules.md`](skills/agents/workflows/modules.md) | Runs parallel sub-agents in separate Git worktrees with an integration check |
 | [`use.md`](skills/agents/workflows/use.md) | Runs a single task in the current chat: prepare, implement, and review |
 | [`init.md`](skills/agents/workflows/init.md) | Profiles a repository and creates `.agents/project-rules.md` and `AGENTS.md` |
-| [`review.md`](skills/agents/workflows/review.md) | Re-reads rules from disk and audits the `git diff` item by item |
+| [`review.md`](skills/agents/workflows/review.md) | Checks the `git diff` against the full rule files, item by item |
 | [`update.md`](skills/agents/workflows/update.md) | Turns a correction from your session into a permanent rule |
 
 ## Example
