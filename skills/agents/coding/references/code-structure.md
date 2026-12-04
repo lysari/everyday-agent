@@ -28,20 +28,20 @@
 - Use the project's existing libraries and patterns before adding a dependency.
 
 ## Comments and docs
-- Write code comments only in shared utility files, the files of helper functions reused across features, e.g. a shared date or retry helper.
-- Never write a comment in any other file: components, pages and screens, their markup and styles, state stores, services, constants, interfaces and types, and tests.
-- Write a `docs/<page-name>.md` for each page, grouped by topic, e.g. `docs/order-list.md`.
-- Write a `docs/<file-name>.md` for any other file that may not hold comments only when it has a hidden constraint, a workaround, or a flow its names cannot carry. Never write a doc that restates the code.
+- Choose a name that says what the code does before you write a comment, e.g. `calculateDiscountedPrice`, never `calc` with a comment that explains it.
+- Write a comment in any file only for what the name and signature cannot say: a hidden constraint, a side effect, an invariant, a unit, an edge case, an empty result, a workaround, or the reason why, e.g. "Rounds to the nearest 100, as the tax rule requires. Returns nothing for an exempt user."
+- Keep each comment to three lines or fewer.
+- On a function that code outside the project calls, document the parameters, results and errors its signature does not state. The three-line limit does not apply to it.
+- Never write a comment on a function whose name and signature already tell the caller everything, exported functions included.
+- Never write a comment that restates the code, or one that describes the steps of an implementation.
 - Never write section banners, such as a `Handlers` divider line between blocks of code.
-- When you edit a file that holds comments it may not have, move what they explain into its `docs/<file-name>.md` or `docs/<page-name>.md` and delete them from the file.
+- When you edit a file, keep its comments that say what the code cannot, and correct each one your change makes wrong. Never move them to `docs/`.
+- Never copy the comment density of nearby code.
+- Write a `docs/<page-name>.md` for each page, grouped by topic, e.g. `docs/order-list.md`.
+- Write a `docs/<file-name>.md` for any other file only when it has a flow that names and a short comment cannot carry. Never write a doc that restates the code.
 - Add a `docs/<file-name>.md` or `docs/<page-name>.md` without being asked. It is the one kind of doc you may add unasked.
 - When you create the `docs/` folder, create `docs/.gitignore` holding only `*` in the same change, so the docs stay out of version control.
 - Never add, edit or delete `docs/.gitignore` in a `docs/` folder that already exists.
-- In a utility file, write a doc comment of one or two lines above each exported function that says what it is for and how to use it, e.g. "Formats a date for display. Pass the date and an optional locale."
-- Never describe the steps of an implementation in a comment. Explain them in the file's `docs/<file-name>.md`.
-- Write a comment inside a function body only for a hidden constraint or a workaround, in one line.
-- Let names carry the meaning of the code. Delete comments that restate it.
-- Never copy the comment density of nearby code.
 - When the project's `AGENTS.md`, its `.agents/project-rules.md` or its framework rules set where comments and docs go, follow them.
 
 ## Errors and values

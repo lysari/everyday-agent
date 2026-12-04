@@ -28,7 +28,7 @@ The examples are short and simplified so they fit on one screen, but each one sh
 | | Without everyday-agent | With everyday-agent | Part |
 | --- | --- | --- | --- |
 | ✂️ **Changing code** | Adds `handleLoginV2` beside the old function and comments the old one out. | Edits the function in place and deletes what it replaces. | `coding` |
-| 💬 **Comments** | Banners like `// ===== HANDLERS =====` and comments that repeat the code. | No banners. Comments only where a shared helper needs one. | `coding` |
+| 💬 **Comments** | Banners like `// ===== HANDLERS =====` and comments that repeat the code. | No banners. Clear names first; comments only for what the name cannot say. | `coding` |
 | 🎨 **UI values** | `#0369a1`, `margin-top: 13px`, a clickable `div`. | The project's tokens and spacing scale, a real `button`, a label and a focus ring. | `coding` |
 | 🧹 **Long sessions** | By turn 15 it has forgotten the turn 1 conventions and duplicates a client. | Each task gets a new sub-agent that reads the rules again. | `workflow` |
 | 🩹 **Errors** | `@ts-ignore`, an empty `catch`, or a disabled check to make it pass. | Fixes the cause. Never turns off a guard, type or test. | `coding` |

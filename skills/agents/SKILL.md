@@ -2,7 +2,7 @@
 name: agents
 description: 'Use for any coding or UI task (writing, editing, refactoring, or building components and styles), reviewing or auditing diffs, onboarding or profiling a repository ("init", "profile this repo"), running parallel multi-module worktrees, or saving coding/UI rules and session corrections ("make this a rule", "from now on", "remember this").'
 metadata:
-  version: "2.1.2"
+  version: "2.1.3"
 ---
 
 # everyday-agent
