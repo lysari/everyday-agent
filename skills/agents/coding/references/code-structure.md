@@ -6,15 +6,27 @@
 - Do not introduce a new abstraction, helper, service, mapper, factory, or utility unless:
   - The same logic already appears in 3 or more places, **or**
   - The user explicitly asked for it.
+- A step split out of a long function, as "Size and shape" says, is not a new helper.
 - Keep helper logic inline in the file that uses it until 3 callers share it. Split UI regions into files as `references/file-organization.md` says.
 - Prefer a little duplication over an abstraction that forces the reader to jump between files.
 - Avoid patterns that add indirection without clear benefit (extra mappers, converters, adapters, strategy objects, etc.) unless the project already uses that pattern heavily.
 
 ## Size and shape
-- A function does one thing and fits on one screen. Extract a named function when a block needs a comment to explain what it does.
+- A function does one thing and fits on one screen (50 lines).
+- Split a function into named steps in the same file when it is longer than that, when it runs several steps and writes one out in detail (a loop, a calculation, a request it builds), or when a block in it needs a comment to explain what it does. Do it even when fewer than 3 places call each step, e.g. `placeOrder` calls `checkStock`, `chargeCustomer` and `sendReceipt`.
+- Never split out a single call that only passes on values the caller already has. Keep it beside the step calls, e.g. `db.saveOrder(order)`.
+- Never split out a single filter of a list that one place uses.
+- Write a function that runs steps as calls to those steps, with the steps below it in the file. Never put one step's details beside the calls, e.g. `placeOrder` calls `chargeCustomer(order)` and never builds the payment request itself.
 - A file stays small enough to read in one pass. Split by responsibility when it grows past what the project's other files look like.
 - Keep nesting shallow: return early for error and edge cases instead of wrapping the main path in `if` blocks.
 - Limit function parameters to what is needed. Group related ones into an object when there are more than three.
+- Never add a boolean parameter that picks which of two jobs a function does. Write two functions, e.g. `exportOrders()` and `exportPaidOrders()`, never `exportOrders(true)`.
+- Put the code those two functions share in one step both call, e.g. `formatRows(orders)`. Never copy it into each.
+- A boolean that is the value being stored or shown is not a flag, e.g. `setVisible(true)`.
+- Never change data the caller can see in a function whose name starts with a reading or asking word (`get`, `find`, `lookup`, `is`, `has`, `can`), a saved counter included, e.g. `isPasswordValid` never starts a session; the caller calls `startSession`.
+- A name that also says the change is allowed, e.g. `getOrCreateCart`.
+- When the request gives a reading name to a function that must also change data, keep the requested name and tell the user.
+- Give a condition with three or more parts a named variable in the function that tests it, e.g. `canCheckout = hasItems and hasAddress and not isBlocked`, then `if canCheckout`.
 
 ## Explicit over generated
 - Write each fixed item (a form field, a table column, a menu entry, a route) out as its own line, so it is easy to read and customize on its own.
@@ -46,6 +58,8 @@
 
 ## Errors and values
 - Handle errors at the layer that can act on them. Do not swallow them silently.
+- Never throw an error to choose between two normal paths. Return a value, e.g. `findCoupon(code)` returns nothing for an unknown code, and the caller tests for that.
+- When a language or library reports an expected result only as an error, catch that one error at the call, e.g. a duplicate-key error on insert.
 - Replace magic numbers and repeated strings with a named constant.
 - Validate input at the boundary (user input, network, files), not on every internal call.
 - When code decides whether a character in user-visible or user-entered text is a digit or a letter, accept every script the app displays, never ASCII alone, e.g. `/\p{Nd}/u` instead of `/[0-9]/`. Test it with a sample in each script, such as `១២៣` beside `123`.

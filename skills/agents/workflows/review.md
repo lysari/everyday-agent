@@ -77,7 +77,7 @@ Gather the exact footprint of what the agent did in the session:
    - Check for hardcoded secrets, environment variables, or bypasses of validations/guards/tests.
    - When the change handles input, files, permissions, auth, outbound requests, logs, or dependencies, check it against every rule in `coding/references/security.md`.
 4. **New code list**: From the diff and every untracked file, tests included, write down each item below. Search the project for the counts; never estimate them.
-   - Each new named function or method: its name, and how many places call it. Mark `[ ] FAIL` when the name is not a verb phrase, e.g. `monthlyStats` instead of `sumMonthlyStats`. Mark `[ ] FAIL` when fewer than 3 places call it, and move its code into its caller. A function the request names, an entry point the framework calls, and a renamed or rewritten existing function are not new helpers; check only their names.
+   - Each new named function or method: its name, and how many places call it. Mark `[ ] FAIL` when the name is not a verb phrase, e.g. `monthlyStats` instead of `sumMonthlyStats`; a question such as `isPaid` passes for a function that returns a boolean. Mark `[ ] FAIL` when fewer than 3 places call it, and move its code into its caller. A function the request names, one that does what the request asks for and is called from outside the change, an entry point the framework calls, a renamed or rewritten existing function, and a function written to follow `coding/references/code-structure.md` → "Size and shape" (a split step, one of two functions written in place of a flag, the step those two share) are not new helpers; skip the caller count for them. For a split step, also write which of the three reasons in that section applies to the function it came from. Mark it `[ ] FAIL` when none applies or when that section says never to split it out, and move its code into its caller.
    - Each new loop, or call that runs a function over a list: what it goes through. Mark `[ ] FAIL` when that is a fixed list written in the code, and write each item out. Data whose count changes at runtime passes.
 
 ### 4. Evaluate each rule as a checklist
@@ -114,6 +114,7 @@ Output the review formatted as a clear checklist:
 |---|---|---|---|
 | function `formatTotal` | `src/stats.ts:12` | 4 callers | `[x] PASS` |
 | function `monthlyStats` | `src/stats.ts:30` | 1 caller, not a verb | `[ ] FAIL` |
+| function `sumRefunds` | `src/stats.ts:38` | 1 caller, split: 60-line function | `[x] PASS` |
 | loop | `src/stats.ts:41` | records from the server | `[x] PASS` |
 
 ## 4. Compliance Checklist
@@ -128,7 +129,7 @@ Output the review formatted as a clear checklist:
 - [x] No secrets in source: Environment variables used properly
 - [x] Security: Input validated and parameterised, ownership checked on the server, nothing sensitive logged (security.md)
 - [x] Cleanup completed: No leftover debug statements, unused imports, or scratch files
-- [x] Minimal abstraction: No unnecessary helper created (<3 call sites)
+- [x] Minimal abstraction: No unnecessary helper created (<3 call sites, split steps aside)
 
 ### Topic & Framework Rules
 - [x] Scope: Kept diff minimal to solve only the request ([change-scope.md](file:///...))
