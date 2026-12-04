@@ -3,7 +3,7 @@
 ## Rules
 - Match the naming style already used in the surrounding code (case style, prefixes, suffixes).
 - Name by what a thing is or does, in domain words the project already uses.
-- Functions are verbs (`parseConfig`), values and types are nouns (`userList`, `RetryPolicy`), booleans read as questions (`isReady`, `hasError`).
+- Functions are verbs (`parseConfig`), values and types are nouns (`userList`, `RetryPolicy`), booleans and the functions that return one read as questions (`isReady`, `hasError`, `canRenew`).
 - Keep one term per concept across the whole project. If the code says `customer`, do not introduce `client` or `user` for the same thing.
 - Make length match scope: short names in a few lines, descriptive names for anything exported or long-lived.
 

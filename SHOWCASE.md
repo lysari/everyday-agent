@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>The same requests, with and without everyday-agent</b><br>
-  Five everyday tasks, what a plain agent tends to produce, and what changes with the skills.
+  Six everyday tasks, what a plain agent tends to produce, and what changes with the skills.
 </p>
 
 <p align="center">
@@ -16,6 +16,7 @@
   <a href="#3-a-long-multi-step-feature">Long session</a> ·
   <a href="#4-saying-done">Saying "done"</a> ·
   <a href="#5-correcting-the-agent">Corrections</a> ·
+  <a href="#6-keeping-functions-readable">Readable functions</a> ·
   <a href="README.md">Back to README</a>
 </p>
 
@@ -29,6 +30,7 @@ The examples are short and simplified so they fit on one screen, but each one sh
 | --- | --- | --- | --- |
 | ✂️ **Changing code** | Adds `handleLoginV2` beside the old function and comments the old one out. | Edits the function in place and deletes what it replaces. | `coding` |
 | 💬 **Comments** | Banners like `// ===== HANDLERS =====` and comments that repeat the code. | No banners. Clear names first; comments only for what the name cannot say. | `coding` |
+| 📖 **Functions** | One long function with a true/false switch and every detail inline. | Short named steps, one job per function, named conditions. | `coding` |
 | 🎨 **UI values** | `#0369a1`, `margin-top: 13px`, a clickable `div`. | The project's tokens and spacing scale, a real `button`, a label and a focus ring. | `coding` |
 | 🧹 **Long sessions** | By turn 15 it has forgotten the turn 1 conventions and duplicates a client. | Each task gets a new sub-agent that reads the rules again. | `workflow` |
 | 🩹 **Errors** | `@ts-ignore`, an empty `catch`, or a disabled check to make it pass. | Fixes the cause. Never turns off a guard, type or test. | `coding` |
@@ -353,6 +355,110 @@ Dry run: with everyday-agent → named export ✔
 </table>
 
 The update workflow writes the habit as one checkable line in the right rule file, checks that it doesn't duplicate or contradict an existing rule, and tests it with two dry-run agents. From then on, the review workflow checks it in every session. UI corrections work the same way and land in the design rules.
+
+---
+
+## 6. Keeping functions readable
+
+> **Request:** "Let customers place an order, or just preview the total."
+
+<table>
+<tr>
+<th width="50%">❌ Without everyday-agent</th>
+<th width="50%">✅ With everyday-agent</th>
+</tr>
+<tr>
+<td valign="top">
+
+```ts
+export async function handleOrder(
+  order: Order,
+  preview: boolean,
+) {
+  let total = 0;
+  for (const line of order.lines) {
+    total += line.unitPrice * line.quantity;
+  }
+  if (preview) {
+    return total;
+  }
+
+  if (
+    order.lines.length > 0 &&
+    order.address &&
+    !order.customer.isBlocked
+  ) {
+    const payment = await gateway.charge({
+      customerId: order.customer.id,
+      amount: total,
+      currency: order.currency,
+      idempotencyKey: order.id,
+    });
+    await mailer.sendTemplate({
+      template: 'receipt',
+      to: order.customer.email,
+      values: { name: order.customer.name },
+    });
+    return payment;
+  }
+  throw new Error('Cannot place order');
+}
+```
+
+</td>
+<td valign="top">
+
+```ts
+export async function placeOrder(order: Order) {
+  const canPlace =
+    order.lines.length > 0 &&
+    order.address !== null &&
+    !order.customer.isBlocked;
+  if (!canPlace) {
+    return { status: 'rejected' as const };
+  }
+
+  const payment = await chargeCustomer(order);
+  await sendReceipt(order);
+  return { status: 'placed' as const, payment };
+}
+
+export function calculateTotal(order: Order) {
+  let total = 0;
+  for (const line of order.lines) {
+    total += line.unitPrice * line.quantity;
+  }
+  return total;
+}
+
+function chargeCustomer(order: Order) {
+  return gateway.charge({
+    customerId: order.customer.id,
+    amount: calculateTotal(order),
+    currency: order.currency,
+    idempotencyKey: order.id,
+  });
+}
+
+function sendReceipt(order: Order) {
+  return mailer.sendTemplate({
+    template: 'receipt',
+    to: order.customer.email,
+    values: { name: order.customer.name },
+  });
+}
+```
+
+</td>
+</tr>
+</table>
+
+| Without everyday-agent | With everyday-agent |
+| --- | --- |
+| `handleOrder(order, true)`: the reader must look up what `true` means | `calculateTotal` and `placeOrder`: each name says its one job |
+| Steps and payment details mixed together | `placeOrder` reads as a list of steps, with the details below it |
+| A three-part condition inside the `if` | The condition has a name: `canPlace` |
+| An error thrown for an order that is simply not ready | A `rejected` result the caller can test |
 
 ---
 

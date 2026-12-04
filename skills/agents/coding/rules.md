@@ -18,7 +18,7 @@ Code that grows by patches cracks under the next change. Code fixed at its cause
 4. Never disable a guard, validation, permission rule, or test to make a change work. Tell the user instead.
 5. Keep secrets and environment-specific values out of source files.
 6. Before finishing, remove debug output, unused code, scratch files, and command-generated artifacts you created.
-7. Prefer simple, direct code. Create no new abstraction or helper unless the same logic already exists in 3+ places or the user asked for it.
+7. Prefer simple, direct code. Create no new abstraction or helper unless the same logic already exists in 3+ places or the user asked for it. Splitting a long function into named steps in the same file is not a new helper.
 8. Never write section banners (e.g. `// Handlers`, `// State`, `<!-- Sidebar -->`, `/* Styles */`) or comments that restate code. Choose a clear name first. Write a comment only for what the name and signature cannot say: a hidden constraint, a side effect, a unit, an edge case, an empty result, a workaround, or the reason why.
 
 ## Framework rules
@@ -72,7 +72,7 @@ Read the file for the topic at hand before writing code that touches it.
 |-------|------|
 | Where files go, when to create one | `references/file-organization.md` |
 | Naming files, functions, variables | `references/naming.md` |
-| Function/file size, duplication, comments and docs, money, time, idempotency | `references/code-structure.md` |
+| Function/file size, splitting, parameters, conditions, duplication, errors, comments and docs, money, time, idempotency | `references/code-structure.md` |
 | Keeping edits minimal | `references/change-scope.md` |
 | Dead code, temp files, leftovers | `references/cleanup.md` |
 | Config, safeguards, repo, tests, README, commits | `references/project-hygiene.md` |
