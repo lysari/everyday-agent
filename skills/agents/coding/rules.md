@@ -19,7 +19,7 @@ Code that grows by patches cracks under the next change. Code fixed at its cause
 5. Keep secrets and environment-specific values out of source files.
 6. Before finishing, remove debug output, unused code, scratch files, and command-generated artifacts you created.
 7. Prefer simple, direct code. Create no new abstraction or helper unless the same logic already exists in 3+ places or the user asked for it.
-8. Never write section banners (e.g. `// Handlers`, `// State`, `<!-- Sidebar -->`, `/* Styles */`) or comments that restate code. Write code comments only in shared utility (helper function) files: a doc comment of one or two lines on each exported function saying what it is for and how to use it, and a one-line note for a hidden constraint or workaround.
+8. Never write section banners (e.g. `// Handlers`, `// State`, `<!-- Sidebar -->`, `/* Styles */`) or comments that restate code. Choose a clear name first. Write a comment only for what the name and signature cannot say: a hidden constraint, a side effect, a unit, an edge case, an empty result, a workaround, or the reason why.
 
 ## Framework rules
 
@@ -57,7 +57,7 @@ When the project has no `.agents/project-rules.md`, do not start the task yet:
 
 Before writing code, inspect git history, commit depth, and the file tree to determine whether the repository is an established codebase with existing domain features or a newly created, template-generated, or freshly scaffolded project:
 
-- **In an established codebase**: The rules apply only to the code you write or change. Report pre-existing violations to the user and leave them in place until the user asks for a cleanup. Move comments out of edited files into their docs, as `references/code-structure.md` → "Comments and docs" says.
+- **In an established codebase**: The rules apply only to the code you write or change. Report pre-existing violations to the user and leave them in place until the user asks for a cleanup. Keep the useful comments in files you edit, as `references/code-structure.md` → "Comments and docs" says.
 - **In a newly created or freshly scaffolded project**: Never preserve default CLI boilerplate, demo files, or scaffolded structures that violate everyday-agent rules. Replace, restructure, or delete template boilerplate immediately upon initial implementation, e.g. move scaffolded co-located test files to the dedicated test directory and replace placeholder markup with the real layout shell.
 
 ## Precedence
