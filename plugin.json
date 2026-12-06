@@ -1,7 +1,7 @@
 {
   "name": "everyday-agent",
   "displayName": "everyday-agent",
-  "version": "2.1.4",
+  "version": "2.1.5",
   "description": "Maintainable coding rules for real, long-lived projects — project profiling, fresh-context workflows, automated diff reviews, and learned rules.",
   "logo": "assets/logo.png",
   "author": {
