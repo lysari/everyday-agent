@@ -35,7 +35,7 @@ Either way, the next person to open the file pays for it, and on a long-lived pr
 You don't change how you work. Open your agent and ask for what you need; everyday-agent is already active:
 
 - **First time in a repo**, it learns your folders, naming, helpers, and tools once and saves them to `.agents/project-rules.md`.
-- **Small fixes** are edited in place, following those conventions, with a quick check of the diff.
+- **Small fixes** go to one fresh sub-agent too, so your main chat never edits code and its rules stay intact. The sub-agent follows those conventions and quickly checks its diff.
 - **Bigger features** are split into tasks, each run in a fresh context so rules aren't forgotten as the chat grows.
 - **Before saying "done"**, it reviews its own `git diff` against the rules.
 - **When you correct it**, the correction becomes a permanent rule, so you don't repeat it tomorrow.

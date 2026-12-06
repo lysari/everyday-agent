@@ -2,7 +2,7 @@
 name: agents
 description: 'Use for any coding or UI task (writing, editing, refactoring, or building components and styles), reviewing or auditing diffs, onboarding or profiling a repository ("init", "profile this repo"), running parallel multi-module worktrees, or saving coding/UI rules and session corrections ("make this a rule", "from now on", "remember this").'
 metadata:
-  version: "2.1.5"
+  version: "2.1.6"
 ---
 
 # everyday-agent
@@ -22,9 +22,8 @@ Follow the first rule that matches:
 3. **Save a coding or UI rule / correction** (e.g. "make this a rule", "from now on", "remember this")
    → Read and follow [`workflows/update.md`](workflows/update.md).
 4. **Code or UI change — default to [`workflows/workflow.md`](workflows/workflow.md):**
-   - If `.agents/project-rules.md` does not exist and the request changes code (beyond a trivial one-file edit), follow [`workflows/init.md`](workflows/init.md) first, then continue below.
-   - **One-file edit** (the request names one existing file to change and needs no new file): follow [`workflows/use.md`](workflows/use.md) in this chat, with no sub-agent and no progress dashboard, and finish with the short review in [`workflows/review.md`](workflows/review.md). Do not read `workflows/workflow.md`.
-   - **Default (all other features, bug fixes, UI work, and refactors):** follow [`workflows/workflow.md`](workflows/workflow.md).
+   - If `.agents/project-rules.md` does not exist and the request changes code, follow [`workflows/init.md`](workflows/init.md) first, then continue below.
+   - **Default (all features, bug fixes, UI work, refactors, and one-file fixes):** follow [`workflows/workflow.md`](workflows/workflow.md). The main chat never edits code itself, however small the change.
    - **Parallel multi-module epic** (3+ decoupled modules/packages that benefit from concurrent worktrees): follow [`workflows/modules.md`](workflows/modules.md).
    - **Explicitly requested in-chat execution** (user asks to run in the current session without sub-agents): follow [`workflows/use.md`](workflows/use.md).
 
