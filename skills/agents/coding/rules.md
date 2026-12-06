@@ -41,6 +41,8 @@ Check the project root, then read every file whose row matches before writing co
 | `firebase.json` | `frameworks/firebase/rules.md` |
 | `.css`, `.scss`, `.sass` or `.less` files | `frameworks/css/rules.md` |
 
+Before writing code, find the version of each matched framework and of each library whose API the change calls, and write each call the way that version's docs do. Take it from the installed package first, then the lockfile, then the lowest version the manifest's range allows, e.g. `^15.2.0` → 15.2. When none of them names a version, e.g. a `*` or `latest` range, ask the user which version to target. When a framework rule needs a feature the installed version lacks, follow that version's own pattern and tell the user which rule you set aside, e.g. `a rule asks for a template syntax added in a later major version`. Never upgrade the framework to fit a rule.
+
 With no matching row, apply only the generic rules and the references below. A technology gets a folder and a row only when a rule for it has come up in real work; never add one ahead of time.
 
 ## Project rules

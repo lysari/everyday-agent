@@ -6,7 +6,7 @@ The list lives in `references/review-excludes.json`. Edit that file to change it
 | Key | Meaning |
 |-----|---------|
 | `directories` | Directories to skip, grouped by kind. |
-| `files` | File names and globs to skip. Read a lockfile only to learn which package manager the project uses. |
+| `files` | File names and globs to skip. Read a lockfile only to learn which package manager the project uses and which versions it installs. |
 | `countOnly` | Globs to count but never read (fonts, images). |
 | `keep` | Paths inside an excluded directory that stay in scope. |
 | `frameworks` | Extra `directories` and `files` for one technology. Apply its entries only when that technology's row in `coding/rules.md` matches the project. |
