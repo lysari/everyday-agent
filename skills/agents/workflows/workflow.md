@@ -4,14 +4,14 @@
 
 The **main agent** splits the work into tasks and gives each one to a fresh **sub-agent**, so the rules are read at the start of a clean context and are not lost in a long conversation. Each sub-agent reads `workflows/use.md`, implements its task, passes `workflows/review.md`, reports, and ends.
 
-When the request names one existing file to change and needs no new file, follow `workflows/use.md` instead of this workflow.
+A small fix, one that edits one existing file and creates no file, still goes to a sub-agent: dispatch it as a single task, skip the progress artifact, and expect the short review from `workflows/review.md` in its report.
 
 ## Main agent rules
 
 - Never read project source code, search the codebase, or investigate a bug. All exploration and root cause analysis happen in the sub-agent.
 - Never edit files directly. All implementation happens in sub-agents.
 - Dispatch as soon as the task is understood.
-- Keep a live progress artifact (`task-progress.md`) in the IDE's artifact panel with task milestones, touched files and audit gates.
+- Keep a live progress artifact (`task-progress.md`) in the IDE's artifact panel with task milestones, touched files and audit gates, except for a small fix.
 - Run sub-agents one at a time, except where "New Requests While a Sub-Agent Is Running" says to spawn in parallel. Never let two sub-agents edit the same files.
 
 ---
@@ -62,7 +62,7 @@ Only after the skill content is actually in context may you proceed.
    - Summary of Changes: <brief bullet points>
    - Files Modified/Created: <list of file paths>
    - Tests/Verification: <commands run and results>
-   - everyday-agent Review Verdict: <paste the review checklist>
+   - everyday-agent Review Verdict: <paste the review checklist, or the short review output for a one-file change>
    - Not done / not verified: <every acceptance item not finished or not checked, or "none">
    - Suggested, not built: <ideas outside the acceptance items, or "none">
 ```
@@ -71,7 +71,7 @@ Only after the skill content is actually in context may you proceed.
 
 1. **Verify the verdict**: The report must include a `[PASS]` verdict from `workflows/review.md` and a "Not done / not verified" list. If violations or unfinished acceptance items remain, message the sub-agent or spawn a remediation task.
 2. **Terminate the sub-agent**: In Antigravity, sub-agents cannot end their own session and stay `idle`. Terminate it immediately (e.g. `manage_subagents(Action: 'kill', ConversationIds: [subagent_id])`).
-3. **Continue**: Mark the task done in the progress artifact, then spawn the next sub-agent if tasks remain.
+3. **Continue**: Mark the task done in the progress artifact, if there is one, then spawn the next sub-agent if tasks remain.
 4. **Deliver**: When all tasks are complete, summarize the delivery for the user with file references and instructions to test. List each picked item with its result, then every sub-agent's "Suggested, not built" ideas.
 
 ---
