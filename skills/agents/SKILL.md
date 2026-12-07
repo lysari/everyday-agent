@@ -2,7 +2,7 @@
 name: agents
 description: 'Use for any coding or UI task (writing, editing, refactoring, or building components and styles), reviewing or auditing diffs, onboarding or profiling a repository ("init", "profile this repo"), running parallel multi-module worktrees, or saving coding/UI rules and session corrections ("make this a rule", "from now on", "remember this").'
 metadata:
-  version: "2.1.6"
+  version: "2.1.7"
 ---
 
 # everyday-agent
@@ -30,7 +30,8 @@ Follow the first rule that matches:
 ## Rules
 
 - Never announce the routing table to the user; pick the best path and execute it.
-- Always read [`coding/rules.md`](coding/rules.md) — plus every matching `coding/frameworks/<fw>/rules.md` row, relevant `coding/references/*.md` topic files, and [`coding/references/design.md`](coding/references/design.md) whenever UI or styles are touched — before writing or editing code.
+- Resolve the thinking setting once per request, as [`thinking/rules.md`](thinking/rules.md) → "On or off" says. When it is off, skip every instruction that starts with "When thinking is on".
+- Always read [`coding/rules.md`](coding/rules.md) — plus every matching `coding/frameworks/<fw>/rules.md` row, relevant `coding/references/*.md` topic files, and [`coding/references/design.md`](coding/references/design.md) whenever UI or styles are touched — before writing or editing code. When thinking is on, also read [`thinking/rules.md`](thinking/rules.md) with every domain file it matches.
 - When a request asks to build a page, screen, feature, or module without listing its parts, propose a numbered feature list and build only the items the user picks, as [`coding/references/change-scope.md`](coding/references/change-scope.md) → "Confirm the feature list first" says.
 - If a request combines a coding task with a rule correction, finish the coding task first, then follow [`workflows/update.md`](workflows/update.md).
 - Always finish code or UI changes with [`workflows/review.md`](workflows/review.md) before reporting done.

@@ -68,7 +68,7 @@ When the project's own `AGENTS.md` or `CLAUDE.md` sets a different rule, follow 
 
 ## References
 
-Read the file for the topic at hand before writing code that touches it.
+Read the file for the topic at hand before writing code that touches it. When thinking is on, read `thinking/rules.md` at the skill root on every task, before these.
 
 | Topic | File |
 |-------|------|
