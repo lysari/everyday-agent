@@ -46,6 +46,7 @@ Before modifying or writing any file:
    - Check if the project is a newly created, template-generated, or freshly scaffolded repository versus an established codebase. In a newly scaffolded project, never preserve CLI starter boilerplate, placeholder files, or co-located demo tests as legacy code; purge or restructure them immediately to conform to everyday-agent rules.
    - If UI is touched, `coding/references/design.md` applies.
    - If the request asks to build a page, screen, feature, or module without listing its parts and no picked feature list came with it, propose the list and wait for the user's pick, as `coding/references/change-scope.md` → "Confirm the feature list first" says.
+   - When thinking is on, answer the goal, people, reach, picture-it, and doubt questions before building, and show the user the goal and the kinds of user in one or two lines, as `thinking/rules.md` and every domain file it matches say.
 2. **Detect Matching Frameworks**:
    - Check the project root and every file type to be touched against the "Framework rules" table in `coding/rules.md`, and read every matching row. A project routinely matches several rows; never stop at the first match.
 3. **Read Project Overrides & Onboarding**:

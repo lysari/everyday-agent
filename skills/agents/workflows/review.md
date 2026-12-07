@@ -19,7 +19,8 @@ When the change edits one existing file and creates no file, run this instead of
 - Check the diff against `coding/rules.md` and the framework files whose row matches that file, loading them as step 2 says.
 - Run `git status -s` to confirm no other file changed, and check the diff for debug output and commented-out code.
 - Write the new code list from step 3 and check each item.
-- Report only the new code list, the `[ ] FAIL` and `[!] SKIPPED` items and the verdict. Never output the full checklist for it.
+- When thinking is on, picture each kind of user on the changed screen or output, as `thinking/rules.md` → "Picture it" says, with the domain files the task matches. Mark `[ ] FAIL` when something would look odd, missing, or pointless to them.
+- Report only the new code list, the picture-it result when thinking is on, the `[ ] FAIL` and `[!] SKIPPED` items and the verdict. Never output the full checklist for it.
 - When the change handles input, files, permissions, auth, outbound requests, logs, or dependencies, run the full procedure.
 
 ---
@@ -36,7 +37,7 @@ Scan the session context, project root, and modified files to list every skill t
    - If `tsconfig.json` or any `.ts`/`.tsx` file was modified, `coding/frameworks/typescript/rules.md` is **mandatory**.
    - If `angular.json` is present or any Angular component/service was touched, `coding/frameworks/angular/rules.md` is **mandatory**.
    - Never stop after the first framework match. Every matching row must be included.
-3. **Reference files**: Any topic reference files relevant to the changes made (e.g., `file-organization.md`, `naming.md`, `code-structure.md`, `change-scope.md`, `cleanup.md`, `project-hygiene.md`, `security.md`, `database.md`). If any screen, component, layout, or stylesheet was created or modified, `coding/references/design.md` is **mandatory**. If any migration or schema file was created or modified, `coding/references/database.md` is **mandatory**.
+3. **Reference files**: Any topic reference files relevant to the changes made (e.g., `file-organization.md`, `naming.md`, `code-structure.md`, `change-scope.md`, `cleanup.md`, `project-hygiene.md`, `security.md`, `database.md`). When thinking is on, `thinking/rules.md` and every domain file it matches are **mandatory** for every review. If any screen, component, layout, or stylesheet was created or modified, `coding/references/design.md` is **mandatory**. If any migration or schema file was created or modified, `coding/references/database.md` is **mandatory**.
 4. **Project rules & instructions**: `.agents/project-rules.md`, `AGENTS.md`, and `CLAUDE.md`.
 
 ### 2. Load the full rule files
@@ -51,6 +52,7 @@ Every file below must be in context in full. Skip reading a file that already is
 Files to have in context:
 - `coding/rules.md` and every workflow file used in the session (e.g. `workflows/use.md`), plus `SKILL.md` for any other skill identified above.
 - Every relevant file under `coding/references/` and `coding/frameworks/`.
+- When thinking is on, `thinking/rules.md` and every file under `thinking/domains/` whose row matches.
 - `.agents/project-rules.md` if present.
 
 Extract every explicit rule, directive, "Always", and "Never" instruction into a list of verification criteria.
@@ -79,6 +81,7 @@ Gather the exact footprint of what the agent did in the session:
 4. **New code list**: From the diff and every untracked file, tests included, write down each item below. Search the project for the counts; never estimate them.
    - Each new named function or method: its name, and how many places call it. Mark `[ ] FAIL` when the name is not a verb phrase, e.g. `monthlyStats` instead of `sumMonthlyStats`; a question such as `isPaid` passes for a function that returns a boolean. Mark `[ ] FAIL` when fewer than 3 places call it, and move its code into its caller. A function the request names, one that does what the request asks for and is called from outside the change, an entry point the framework calls, a renamed or rewritten existing function, and a function written to follow `coding/references/code-structure.md` → "Size and shape" (a split step, one of two functions written in place of a flag, the step those two share) are not new helpers; skip the caller count for them. For a split step, also write which of the three reasons in that section applies to the function it came from. Mark it `[ ] FAIL` when none applies or when that section says never to split it out, and move its code into its caller.
    - Each new loop, or call that runs a function over a list: what it goes through. Mark `[ ] FAIL` when that is a fixed list written in the code, and write each item out. Data whose count changes at runtime passes.
+5. **Sense check**: When thinking is on, write the goal behind the request, each kind of user, and each place the change shows up, as `thinking/rules.md` and every domain file it matches say. Search the project for the places; never list them from memory. For each user and place, read the code that serves it and write what that user sees. Mark `[ ] FAIL` when a place goes against the goal, when something would look odd, missing, or pointless to that user, or when a wrong result is covered in one place instead of fixed where it comes from.
 
 ### 4. Evaluate each rule as a checklist
 

@@ -20,8 +20,9 @@ A small fix, one that edits one existing file and creates no file, still goes to
 
 ### Stage 1: Scope
 
-1. When the request asks to build a page, screen, feature, or module without listing its parts, propose the feature list and wait for the user's pick, as `coding/references/change-scope.md` → "Confirm the feature list first" says. Write the list from the request alone; read no code for it.
-2. Split a multi-part request into sequential tasks. Put only the picked items in each brief's "Done means".
+1. Resolve the thinking setting, as `thinking/rules.md` → "On or off" says. When it is off, go to step 2. When thinking is on, answer the questions in `thinking/rules.md` from the request, and write the goal and the kinds of user into every brief. Then spawn one read-only sub-agent (`Explore` in Claude Code). Give it the request and ask it to list every place the change shows up, using the matching domain files in `thinking/domains/`, and what each kind of user sees there today. It edits nothing. Skip this sub-agent for a small fix and for a request that names every place it changes. Show the user the goal and the kinds of user in one or two lines before dispatching, in the same message as the feature list or the places to confirm when there is one. Wait for a reply only when that message asks the user to pick or confirm something; when the user corrects the goal later, send the correction to every running sub-agent. Skip showing the goal for a small fix.
+2. When the request asks to build a page, screen, feature, or module without listing its parts, propose the feature list and wait for the user's pick, as `coding/references/change-scope.md` → "Confirm the feature list first" says. Write the list from the request and the step 1 list alone; read no code for it. When thinking is on, give each place from step 1 its own item, as `thinking/rules.md` says. With no feature list, when step 1 found places beyond what the user named, list them for the user to confirm before dispatching.
+3. Split a multi-part request into sequential tasks. Put only the picked items in each brief's "Done means". When thinking is on, add the kinds of user who must see a sensible result in each place, name in each brief the `thinking/domains/` files whose rows in the "Domains" table of `thinking/rules.md` match its task, judged from the request and the places step 1 found, and check that each task leaves the app making sense to its users and that the tasks together finish the goal, not only the request's words.
 
 ### Stage 2: Dispatch
 
@@ -34,6 +35,10 @@ When dispatching, use this standard brief. Replace `<EVERYDAY_AGENT_DIR>` with t
 ```text
 You are an ephemeral task worker running under the everyday-agent workflow lifecycle.
 Task: <EXPLICIT_DESCRIPTION_OF_THE_TASK>
+Thinking: <on|off>. When off, skip every instruction that starts with "When thinking is on".
+Goal: <THE_GOAL_BEHIND_THE_REQUEST>
+Users: <EACH_KIND_OF_USER_THE_TASK_AFFECTS>
+Thinking domains: <MATCHING_DOMAIN_FILES, e.g. features.md, ux.md>
 Done means: <EVERY_ACCEPTANCE_ITEM>. A part or phase boundary is not a stopping point unless this brief says so.
 Build only these items. Add no feature, screen, setting, endpoint, background job, or behaviour outside them; write any idea under "Suggested, not built" instead.
 
@@ -41,7 +46,7 @@ Build only these items. Add no feature, screen, setting, endpoint, background jo
 Before any planning, searching, or writing code, you MUST:
 
 1. Call the read_file tool on <EVERYDAY_AGENT_DIR>/workflows/use.md.
-2. Also read <EVERYDAY_AGENT_DIR>/coding/rules.md and every matching <EVERYDAY_AGENT_DIR>/coding/frameworks/<fw>/rules.md (TypeScript, Angular, CSS, etc.).
+2. Also read <EVERYDAY_AGENT_DIR>/coding/rules.md, and when Thinking is on <EVERYDAY_AGENT_DIR>/thinking/rules.md with every file under <EVERYDAY_AGENT_DIR>/thinking/domains/ that "Thinking domains" names, and every matching <EVERYDAY_AGENT_DIR>/coding/frameworks/<fw>/rules.md (TypeScript, Angular, CSS, etc.).
 3. Confirm in your first response: "SKILL LOADED: everyday-agent use.md + [other files]"
 
 Only after the skill content is actually in context may you proceed.
@@ -50,6 +55,7 @@ Only after the skill content is actually in context may you proceed.
 2. IMPLEMENT (everyday-agent Stage 2):
    - Search for existing functions/types before adding new ones.
    - Edit existing code in place. Leave zero dead code, `_old`, or `V2` remnants.
+   - When thinking is on, walk through the result as each kind of user it affects, as `thinking/rules.md` says.
    - If UI or styles are touched, apply `coding/references/design.md` tokens and layout rules.
 
 3. AUDIT GATE (Stage 3 – workflows/review.md):
@@ -72,7 +78,8 @@ Only after the skill content is actually in context may you proceed.
 1. **Verify the verdict**: The report must include a `[PASS]` verdict from `workflows/review.md` and a "Not done / not verified" list. If violations or unfinished acceptance items remain, message the sub-agent or spawn a remediation task.
 2. **Terminate the sub-agent**: In Antigravity, sub-agents cannot end their own session and stay `idle`. Terminate it immediately (e.g. `manage_subagents(Action: 'kill', ConversationIds: [subagent_id])`).
 3. **Continue**: Mark the task done in the progress artifact, if there is one, then spawn the next sub-agent if tasks remain.
-4. **Deliver**: When all tasks are complete, summarize the delivery for the user with file references and instructions to test. List each picked item with its result, then every sub-agent's "Suggested, not built" ideas.
+4. **Picture it**: When thinking is on, imagine before delivering each kind of user with the finished result. When something would not make sense to them, spawn a fix task or ask the user.
+5. **Deliver**: When all tasks are complete, summarize the delivery for the user with file references and instructions to test. List each picked item with its result, then every sub-agent's "Suggested, not built" ideas.
 
 ---
 

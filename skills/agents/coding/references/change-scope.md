@@ -1,7 +1,7 @@
 # Change Scope
 
 ## Core rule
-Make the smallest change that fully solves the request. Every changed line should trace back to what the user asked for.
+Make the smallest change that fully solves the request. Trace every changed line back to what the user asked for. When thinking is on, a line may also trace back to the request's goal, as `thinking/rules.md` at the skill root finds it.
 
 ## Confirm the feature list first
 When the user asks to build a page, screen, feature, or module and does not list what it must contain (e.g. "build a settings page", "add a dashboard"), do not start building. First reply with the proposed feature list and let the user pick:
@@ -9,6 +9,7 @@ When the user asks to build a page, screen, feature, or module and does not list
 - Number every item, and write each one as a single line the user can check after the build, e.g. "3. Change password form".
 - Split the list into **Core** (what the request needs to work at all) and **Optional** (extras you suggest).
 - List the parts the user would not see on screen as items too: background jobs, auto-save, tracking or analytics, caching, new permissions or roles, new settings, new endpoints, keyboard shortcuts, emails or notifications.
+- When thinking is on, list each place the change shows up, as `thinking/rules.md` at the skill root says, as a Core item, e.g. "4. Home page shows only the projects of the user's role".
 - Ask the user to reply `all`, `core`, or the item numbers, e.g. `1, 2, 5`. Use the platform's multi-select question tool when it has one.
 - Build only the picked items. The picked list is the acceptance list.
 - Add nothing outside it. When an idea comes up while building, write it under "Suggested, not built" in the final report instead of building it.
@@ -26,6 +27,7 @@ Skip the list when the request already names every part, fixes a bug, or changes
 - Do not mix in unrelated fixes, renames, or style cleanups. Mention them to the user instead.
 - Do not upgrade dependencies, change config, or alter public interfaces unless the request requires it.
 - Keep every behaviour that worked before your change working after it, inside and outside the request. Never remove or break one without the user's OK, e.g. a table whose rendering is rewritten still sorts on a header click and keeps its keyboard selection.
+- Keeping a behaviour means the user can still do it as easily, not that its control keeps its shape. When a change takes a control away from some users, rebuild that area around what they can still do; never leave part of the old control behind, e.g. a menu toggle with no main button beside it.
 - Do not invent new helpers, services, or abstractions while implementing the request. Use what already exists or write the logic directly. A step split out of a long function, as `references/code-structure.md` → "Size and shape" says, is not a new helper.
 - If you feel the urge to create a new abstraction, stop and ask the user first.
 
