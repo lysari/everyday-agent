@@ -1,6 +1,6 @@
 # Icon examples
 
-Worked examples for the rules in `design.md` → "Icons". Each object icon is drawn on one 32 × 32 grid and lit from the top. A state badge sits in one fixed slot at the bottom-right. Colours are read from palette tokens: the `var(--…)` names stand for the project's own colour tokens, never literal values. Copy the construction, not the colours or the object.
+Worked examples for the rules in `references/icons.md`. Each object icon is drawn on one 32 × 32 grid and lit from the top. A state badge sits in one fixed slot at the bottom-right. Colours are read from palette tokens: the `var(--…)` names stand for the project's own colour tokens, never literal values. Copy the construction, not the colours or the object.
 
 ## 1. Base object icon
 

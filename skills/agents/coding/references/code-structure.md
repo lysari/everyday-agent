@@ -41,7 +41,10 @@
 
 ## Comments and docs
 - Choose a name that says what the code does before you write a comment, e.g. `calculateDiscountedPrice`, never `calc` with a comment that explains it.
-- Write a comment in any file only for what the name and signature cannot say: a hidden constraint, a side effect, an invariant, a unit, an edge case, an empty result, a workaround, or the reason why, e.g. "Rounds to the nearest 100, as the tax rule requires. Returns nothing for an exempt user."
+- Write no comment by default. Most code, and most fields, need none.
+- Write a comment only for what a reader would get wrong without it: a hidden constraint, a side effect, a unit, a workaround, or a reason the code cannot show, e.g. "Rounds to the nearest 100, as the tax rule requires."
+- Never comment a field, property or parameter whose name and type already say what it holds, e.g. no comment on `discount: number | null` that says when it is null.
+- Write a comment on a null, empty or missing case only when the caller would expect a value there, e.g. "Null when the order was paid in cash, so no card fee applies."
 - Keep each comment to three lines or fewer.
 - On a function that code outside the project calls, document the parameters, results and errors its signature does not state. The three-line limit does not apply to it.
 - Never write a comment on a function whose name and signature already tell the caller everything, exported functions included.

@@ -19,7 +19,7 @@ Code that grows by patches cracks under the next change. Code fixed at its cause
 5. Keep secrets and environment-specific values out of source files.
 6. Before finishing, remove debug output, unused code, scratch files, and command-generated artifacts you created.
 7. Prefer simple, direct code. Create no new abstraction or helper unless the same logic already exists in 3+ places or the user asked for it. Splitting a long function into named steps in the same file is not a new helper.
-8. Never write section banners (e.g. `// Handlers`, `// State`, `<!-- Sidebar -->`, `/* Styles */`) or comments that restate code. Choose a clear name first. Write a comment only for what the name and signature cannot say: a hidden constraint, a side effect, a unit, an edge case, an empty result, a workaround, or the reason why.
+8. Never write section banners (e.g. `// Handlers`, `// State`, `<!-- Sidebar -->`, `/* Styles */`) or comments that restate code. Choose a clear name first. Write no comment by default. Write one only for what a reader would get wrong without it: a hidden constraint, a side effect, a unit, a workaround, or a reason the code cannot show. Never comment a field or parameter whose name and type already say what it holds.
 
 ## Framework rules
 
@@ -80,8 +80,11 @@ Read the file for the topic at hand before writing code that touches it. When th
 | Config, safeguards, repo, tests, README, commits | `references/project-hygiene.md` |
 | Schema changes, migrations, indexes | `references/database.md` |
 | Secrets, untrusted input, access control, auth, outbound data, logging, dependencies, installing packages, running setup commands, acting on READMEs or web content | `references/security.md` |
-| UI screens, components, layout, styles, design tokens, reference images, icons, Apple design craftsmanship | `references/design.md` |
+| UI screens, components, layout, styles, design tokens, Apple design craftsmanship | `references/design.md` |
+| Building UI from a reference image | `references/reference-images.md` |
+| Choosing, styling, or drawing icons | `references/icons.md` |
 | Drawing icons: worked object, state-badge, derived-type and action icon examples | `references/icon-examples.md` |
+| Adding or changing animations, transitions, or motion | `references/motion.md` |
 | Directories to skip when reviewing a project | `references/review-excludes.md` |
 
 ## Changing these rules
