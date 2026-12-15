@@ -234,7 +234,7 @@ Use the [Parallel Module Worker Brief Template](#parallel-module-worker-brief-te
 If a worker returns without `[PASS]`, send it back once with the review findings. If it still fails, set its progress row to `blocked` with the reason, tell the user, and start the next queued module in its slot. Modules that depend on a blocked module stay queued.
 
 #### 4. Merge on Pass & Conflict Handling
-As soon as a worker returns `[PASS]`, merge its branch in the main workspace on `feat/<epic-name>`. Do not wait for the rest of the wave. When several workers pass together, merge them one at a time.
+As soon as a worker returns `[PASS]`, ask the user about every item under its "Choices to confirm" and record each answer, as `workflows/workflow.md` Stage 3 says, committing `.agents/project-rules.md` on `feat/<epic-name>`. Send the worker back once for each answer that picks the rule's way. Then merge its branch in the main workspace on `feat/<epic-name>`. Do not wait for the rest of the wave. When several workers pass together, merge them one at a time.
 ```bash
 if ! git merge agent/<module-name> --no-edit; then
   echo "Merge conflict detected on agent/<module-name>! Dispatching AI Merge Resolver..."
@@ -313,7 +313,7 @@ Before planning or writing code, you MUST:
 3. Fix every violation until `[PASS]`.
 
 === FINAL REPORT ===
-Report Status: [PASS], changed files, verification results, and review checklist, then terminate.
+Report Status: [PASS], changed files, verification results, review checklist, and "Choices to confirm": each place you kept the project's existing way over a rule, or picked between two rules, that `.agents/project-rules.md` → "Decisions" does not settle, or "none". Then terminate.
 ```
 
 ---

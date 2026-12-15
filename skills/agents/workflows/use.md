@@ -13,6 +13,7 @@ Before modifying or writing any file:
    - Read `coding/rules.md` and follow its Framework rules, Project rules (`.agents/project-rules.md` — if missing, stop and run `workflows/init.md` first), Existing code vs. newly scaffolded project check, and Precedence (`AGENTS.md` / `CLAUDE.md` > `.agents/project-rules.md` > skill rules).
    - Read every matching `coding/frameworks/<fw>/rules.md` row and every `coding/references/*.md` file whose topic the change touches.
    - If UI or styles are touched, read `coding/references/design.md` (and `reference-images.md`, `icons.md`, or `motion.md` when those topics apply).
+3. **Record ignored files**: Before editing, save the output of `git status --short --ignored` to the session scratchpad for the review's ignored-files check.
 
 ## Stage 2: Implementation
 
@@ -24,3 +25,4 @@ Do **not** present the task as done or ask the user to test until `workflows/rev
 
 - Read `workflows/review.md` and follow its procedure (a change that edits one existing file and creates no file gets its short review).
 - Fix every `[ ] FAIL` and `[!] SKIPPED` item in place and re-verify until the verdict is `[PASS]`.
+- List each place you kept the project's existing way over a rule, or picked between two rules, that `.agents/project-rules.md` → "Decisions" does not settle. Running as a sub-agent, put the list under "Choices to confirm" in your report. Otherwise, before reporting done, ask the user about each one with the rule's way and the project's way as options, record each answer under "Decisions" in the format `workflows/init.md` gives for that section, apply the rule's way where the user picks it, and re-run the review.
