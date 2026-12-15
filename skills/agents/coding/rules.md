@@ -19,7 +19,7 @@ Code that grows by patches cracks under the next change. Code fixed at its cause
 5. Keep secrets and environment-specific values out of source files.
 6. Before finishing, remove debug output, unused code, scratch files, and command-generated artifacts you created.
 7. Prefer simple, direct code. Create no new abstraction or helper unless the same logic already exists in 3+ places or the user asked for it. Splitting a long function into named steps in the same file is not a new helper.
-8. Never write section banners (e.g. `// Handlers`, `// State`, `<!-- Sidebar -->`, `/* Styles */`) or comments that restate code. Choose a clear name first. Write no comment by default. Write one only for what a reader would get wrong without it: a hidden constraint, a side effect, a unit, a workaround, or a reason the code cannot show. Never comment a field or parameter whose name and type already say what it holds.
+8. Never write section banners (e.g. `// Handlers`, `// State`, `<!-- Sidebar -->`, `/* Styles */`). Choose a clear name before a comment. Comment in the code at the comment level (`none`, `natural`, `documented` or `full`; default `natural`) resolved as `references/code-structure.md` → "Comment level" says. Never write a `docs/` file to explain code.
 
 ## Framework rules
 
@@ -59,12 +59,12 @@ When the project has no `.agents/project-rules.md`, do not start the task yet:
 
 Before writing code, inspect git history, commit depth, and the file tree to determine whether the repository is an established codebase with existing domain features or a newly created, template-generated, or freshly scaffolded project:
 
-- **In an established codebase**: The rules apply only to the code you write or change. Report pre-existing violations to the user and leave them in place until the user asks for a cleanup. Keep the useful comments in files you edit, as `references/code-structure.md` → "Comments and docs" says.
+- **In an established codebase**: The rules apply only to the code you write or change. Report pre-existing violations to the user and leave them in place until the user asks for a cleanup. Keep the useful comments in files you edit, as `references/code-structure.md` → "Comments" says.
 - **In a newly created or freshly scaffolded project**: Never preserve default CLI boilerplate, demo files, or scaffolded structures that violate everyday-agent rules. Replace, restructure, or delete template boilerplate immediately upon initial implementation, e.g. move scaffolded co-located test files to the dedicated test directory and replace placeholder markup with the real layout shell.
 
 ## Precedence
 
-When the project's own `AGENTS.md` or `CLAUDE.md` sets a different rule, follow the project's rule.
+When the project's own `AGENTS.md` or `CLAUDE.md` sets a different rule, follow the project's rule. For the settings in `.agents/config.json` (`thinking`, `comments`, `maxConcurrentWorkers`), that file wins over `AGENTS.md` and `CLAUDE.md`, and a value named in the current request wins over all of them. Each setting's resolution order gives the full ranking.
 
 ## References
 
@@ -74,7 +74,7 @@ Read the file for the topic at hand before writing code that touches it. When th
 |-------|------|
 | Where files go, when to create one | `references/file-organization.md` |
 | Naming files, functions, variables | `references/naming.md` |
-| Function/file size, splitting, parameters, conditions, duplication, errors, comments and docs, money, time, idempotency | `references/code-structure.md` |
+| Function/file size, splitting, parameters, conditions, duplication, errors, comments and comment level, money, time, idempotency | `references/code-structure.md` |
 | Keeping edits minimal | `references/change-scope.md` |
 | Dead code, temp files, leftovers | `references/cleanup.md` |
 | Config, safeguards, repo, tests, README, commits | `references/project-hygiene.md` |

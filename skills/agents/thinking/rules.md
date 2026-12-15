@@ -7,15 +7,16 @@ A request is a short description of a goal. Reason about the goal the way a care
 Resolve the setting once per request, in this order:
 
 1. **User request**: the current request turns it on or off, e.g. "skip thinking", "thinking off".
-2. **Config file**: the `enabled` field in `thinking-config.json`, in the same folder as this file:
+2. **Project config**: the `thinking` field in the project's `.agents/config.json`.
+3. **Skill config**: the `thinking` field in `config.json` at the skill root:
    ```json
    {
-     "enabled": true
+     "thinking": true
    }
    ```
-3. **Default**: on, when `thinking-config.json` is missing, unreadable, or has no `enabled` field.
+4. **Default**: on, when no step above gives a valid value.
 
-The value must be `true` or `false`; when it is anything else, use the default and tell the user. When it is off, skip every instruction that starts with "When thinking is on", and write `off` in a brief's "Thinking", "Goal", "Users", and "Thinking domains" lines.
+The value must be `true` or `false`. When a config file holds anything else, skip it, go on to the next step, and tell the user which file held the bad value. When it is off, skip every instruction that starts with "When thinking is on", and write `off` in a brief's "Thinking", "Goal", "Users", and "Thinking domains" lines.
 
 ## Questions
 
