@@ -59,7 +59,7 @@ When the project has no `.agents/project-rules.md`, do not start the task yet:
 
 Before writing code, inspect git history, commit depth, and the file tree to determine whether the repository is an established codebase with existing domain features or a newly created, template-generated, or freshly scaffolded project:
 
-- **In an established codebase**: The rules apply only to the code you write or change. Report pre-existing violations to the user and leave them in place until the user asks for a cleanup. Keep the useful comments in files you edit, as `references/code-structure.md` → "Comments" says.
+- **In an established codebase**: The rules apply only to the code you write or change. Code you move, rename or split counts as changed, e.g. a function moved verbatim into a new file follows every rule unless `.agents/project-rules.md` → "Decisions" keeps the project's way for it. Report pre-existing violations to the user and leave them in place until the user asks for a cleanup. Keep the useful comments in files you edit, as `references/code-structure.md` → "Comments" says.
 - **In a newly created or freshly scaffolded project**: Never preserve default CLI boilerplate, demo files, or scaffolded structures that violate everyday-agent rules. Replace, restructure, or delete template boilerplate immediately upon initial implementation, e.g. move scaffolded co-located test files to the dedicated test directory and replace placeholder markup with the real layout shell.
 
 ## Precedence
