@@ -58,7 +58,7 @@ Follow workflows/use.md through Stage 3 (workflows/review.md), fixing every [FAI
 ### Stage 3: Verify and hand off
 
 1. **Verify the verdict**: Confirm the report includes `[PASS]` from `workflows/review.md` and a "Not done / not verified" list. If violations or unfinished items remain, message the sub-agent or spawn a remediation task.
-   - Ask the user about every "Choices to confirm" item before dispatching the next task or reporting done, with the rule's way and the project's way as options, and record each answer under "Decisions" in `.agents/project-rules.md`, e.g. `a type shared by two files left in its module: move it to the shared types folder, or keep it`.
+   - Ask the user about every "Choices to confirm" item before dispatching the next task or reporting done, with the rule's way and the project's way as options, e.g. `a type shared by two files is left in its module: move it to the shared types folder, or keep it there?`. Record each answer under "Decisions" in `.agents/project-rules.md` in the format `workflows/init.md` gives for that section, and spawn a remediation task for each answer that picks the rule's way.
 2. **Terminate the sub-agent**: In Antigravity, kill the idle sub-agent immediately (`manage_subagents(Action: 'kill', ConversationIds: [subagent_id])`).
 3. **Continue**: Update `task-progress.md` if present, then dispatch the next task if any remain.
 4. **Picture it**: When thinking is on, imagine each kind of user with the finished result; if anything would not make sense to them, spawn a fix task or ask the user.
