@@ -103,15 +103,16 @@ flowchart TD
 `maxConcurrentWorkers` is the number of module workers that may run at the same time. Resolve it once in Stage 1, in this order:
 
 1. **User request**: a number stated in the current request (e.g. "run 5 workers at a time").
-2. **Config file**: the `maxConcurrentWorkers` field in `modules-config.json`, in the same folder as this file:
+2. **Project config**: the `maxConcurrentWorkers` field in the project's `.agents/config.json`.
+3. **Skill config**: the `maxConcurrentWorkers` field in `config.json` at the skill root:
    ```json
    {
      "maxConcurrentWorkers": 3
    }
    ```
-3. **Default**: `3`, when `modules-config.json` is missing, unreadable, or has no `maxConcurrentWorkers` field.
+4. **Default**: `3`, when no step above gives a valid value.
 
-The value must be a whole number of 1 or more; if it is not, use the default and tell the user. A value of `1` runs modules one at a time while keeping worktree isolation. When a wave has more modules than `maxConcurrentWorkers`, start the next queued module as soon as a slot frees: when a running worker's branch is merged, so the new worktree branches from the updated integration branch, or when a worker is blocked (see [Parallel Execution & Monitoring](#3-parallel-execution--monitoring)). Skip any queued module whose dependencies are not merged yet.
+The value must be a whole number of 1 or more. When a step gives anything else, skip it, go on to the next step, and tell the user where the bad value came from. A value of `1` runs modules one at a time while keeping worktree isolation. When a wave has more modules than `maxConcurrentWorkers`, start the next queued module as soon as a slot frees: when a running worker's branch is merged, so the new worktree branches from the updated integration branch, or when a worker is blocked (see [Parallel Execution & Monitoring](#3-parallel-execution--monitoring)). Skip any queued module whose dependencies are not merged yet.
 
 ---
 

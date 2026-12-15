@@ -39,8 +39,55 @@
 - Never add a parameter, option, or branch that no caller uses today.
 - Use the project's existing libraries and patterns before adding a dependency.
 
-## Comments and docs
+## Comments
+
+Comments live in the code, next to what they explain. Never write a separate doc file (e.g. a `docs/` folder) to explain code.
+
+### Comment level
+
+Resolve the level once per request, in this order:
+
+1. **User request**: the current request names a level, or asks for one in any wording. Match by meaning, not exact words; the phrases below are examples. When the request says nothing about comments, go to the next step.
+   - `none`: "comments: none", "no comments", "comments off", "without comments", "skip comments".
+   - `natural`: "comments: natural", "natural comments", "minimal comments", "only needed comments".
+   - `documented`: "comments: documented", "document the exports", "more comments".
+   - `full`: "comments: full", "full comments", "detailed comments", "document everything", "comment everything".
+2. **Project config**: the `comments` field in the project's `.agents/config.json`.
+3. **Project rules**: the project's `AGENTS.md`, `CLAUDE.md` or `.agents/project-rules.md` sets how to comment.
+4. **Skill config**: the `comments` field in `config.json` at the skill root:
+   ```json
+   {
+     "comments": "natural"
+   }
+   ```
+5. **Default**: `natural`, when no step above gives a valid level.
+
+The value must be `none`, `natural`, `documented` or `full`. When a step gives anything else, skip that step, go on to the next one, and tell the user which file held the bad value. When step 2 decides and the project's `AGENTS.md`, `CLAUDE.md` or `.agents/project-rules.md` asks for a different level, tell the user which level was used and which file asked for another.
+
+| Level | Write |
+|-------|-------|
+| `none` | No comments, doc comments included. Reasons go into names; any a name cannot hold are reported to the user. |
+| `natural` | A comment only where it is most needed: what a reader would get wrong without it. |
+| `documented` | Everything `natural` allows, plus a short doc comment on each exported function, class or type and a comment on each block whose logic takes more than a moment to follow. |
+| `full` | Full comments: a doc comment on every function, method, class and type, with its parameters, result and errors; a comment on each field whose meaning, unit or empty case the name and type do not state; a short header on each new file saying what it is for; and a comment on each step a new reader would stop at. |
+
+### At every level
 - Choose a name that says what the code does before you write a comment, e.g. `calculateDiscountedPrice`, never `calc` with a comment that explains it.
+- Never write section banners, such as a `Handlers` divider line between blocks of code.
+- Never leave commented-out code.
+- Never write a comment that disagrees with the code. When you edit a file, correct each comment your change makes wrong.
+- Write each reason once, in the comment closest to the code it explains, e.g. the tax-rule reason on the rounding function only, not also on the constant and the caller. An exported function's doc comment may still state what callers get, e.g. "rounded to the nearest 100", without repeating why.
+- "Code outside the project" means the public API of a package other projects install, or an endpoint, command or hook that other systems call. An `export` used only inside the same app does not count.
+- When you edit a file, keep its existing comments that say what the code cannot, even at `none`.
+- Never copy the comment density of nearby code. Follow the level.
+- Tool directives are not comments and are allowed at every level, e.g. `// @ts-expect-error`, `# noqa`, `//go:build`, a shebang, a license header the project requires.
+
+### `none`
+- Write no new comment, doc comments included.
+- Carry each reason a reader needs in a name, e.g. `roundToTaxRuleUnit` or `TAX_RULE_ROUNDING_UNIT_RIEL`.
+- When no name can hold a reason a reader would get wrong without (a hidden constraint, a side effect, a workaround), leave it out of the code and list it for the user in your report, e.g. "Not commented (none): `price` is in riel; the request fixed the field name." Do not list a reason a name already carries.
+
+### `natural`
 - Write no comment by default. Most code, and most fields, need none.
 - Write a comment only for what a reader would get wrong without it: a hidden constraint, a side effect, a unit, a workaround, or a reason the code cannot show, e.g. "Rounds to the nearest 100, as the tax rule requires."
 - Never comment a field, property or parameter whose name and type already say what it holds, e.g. no comment on `discount: number | null` that says when it is null.
@@ -49,15 +96,22 @@
 - On a function that code outside the project calls, document the parameters, results and errors its signature does not state. The three-line limit does not apply to it.
 - Never write a comment on a function whose name and signature already tell the caller everything, exported functions included.
 - Never write a comment that restates the code, or one that describes the steps of an implementation.
-- Never write section banners, such as a `Handlers` divider line between blocks of code.
-- When you edit a file, keep its comments that say what the code cannot, and correct each one your change makes wrong. Never move them to `docs/`.
-- Never copy the comment density of nearby code.
-- Write a `docs/<page-name>.md` for each page, grouped by topic, e.g. `docs/order-list.md`.
-- Write a `docs/<file-name>.md` for any other file only when it has a flow that names and a short comment cannot carry. Never write a doc that restates the code.
-- Add a `docs/<file-name>.md` or `docs/<page-name>.md` without being asked. It is the one kind of doc you may add unasked.
-- When you create the `docs/` folder, create `docs/.gitignore` holding only `*` in the same change, so the docs stay out of version control.
-- Never add, edit or delete `docs/.gitignore` in a `docs/` folder that already exists.
-- When the project's `AGENTS.md`, its `.agents/project-rules.md` or its framework rules set where comments and docs go, follow them.
+
+### `documented`
+- Follow every `natural` rule, except that each exported function, class and type gets a doc comment in the language's own format (JSDoc, docstring, GoDoc, PHPDoc) saying what it is for, e.g. "Applies the member discount and tax to a cart total." When that line would only repeat the name, make it say what the name does not, e.g. "Checks the format only, not whether the coupon exists." on `isValidCouponCode`.
+- Keep that purpose line to one or two lines. On a function that code outside the project calls, add below it the parameters, results and errors its signature does not state, as `natural` asks; that part has no length limit.
+- Add a comment of one or two lines above a block whose logic takes more than a moment to follow, e.g. a regex, bit operation, date calculation, or business rule. Saying in words what a regex accepts, e.g. "Three uppercase letters, a dash, then four digits", is not restating the code.
+- Never write a comment that restates a single line of code.
+
+### `full`
+- Follow every `documented` rule, except these `natural` limits, which do not apply: "write no comment by default", the three-line limit, "never comment a function whose name and signature already tell everything", and "never describe the steps of an implementation".
+- Still never comment a field whose name and type already say what it holds, and never write a comment that restates a single line of code.
+- Write a doc comment in the language's own format (JSDoc, docstring, GoDoc, PHPDoc) on every function, method, class and type, naming its parameters, its result and the errors it raises. Leave out the errors part when it raises none, and leave out a parameter whose name and type already say everything, e.g. no `@param items - The order lines.`
+- Start each doc comment with a purpose line, private functions included, unless that line would only repeat the name; then go straight to the parameters and result.
+- On a one-line function, keep the doc comment short and make it add what the name does not say, e.g. the unit, the empty case, or that the result is not yet rounded. Never write one that only repeats the function's name, e.g. "Adds tax." on `addTax`.
+- Comment each field whose meaning, unit or empty case the name and type do not fully state.
+- Start each new file with a short header comment saying what the file is for.
+- Comment each step a reader new to the code would have to stop and work out.
 
 ## Errors and values
 - Handle errors at the layer that can act on them. Do not swallow them silently.

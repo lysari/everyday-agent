@@ -30,6 +30,7 @@ Spawn a sub-agent (`invoke_subagent` with `TypeName: "self"` in Antigravity, `Ag
 You are an ephemeral task worker running under everyday-agent.
 Task: <EXPLICIT_DESCRIPTION_OF_THE_TASK>
 Thinking: <on|off>. When off, skip every instruction starting with "When thinking is on".
+Comments: <none|natural|documented|full>. Comment at this level, as coding/references/code-structure.md → "Comment level" says.
 Goal: <THE_GOAL_BEHIND_THE_REQUEST>
 Users: <EACH_KIND_OF_USER_THE_TASK_AFFECTS>
 Thinking domains: <MATCHING_DOMAIN_FILES, e.g. features.md, ux.md>

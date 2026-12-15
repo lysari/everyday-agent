@@ -2,7 +2,7 @@
 
 ## Overview
 
-Profile an existing or new repository and generate a tailored `.agents/project-rules.md` file. In addition, configure the root `AGENTS.md` to enforce the `everyday-agent` skill for all coding tasks, and safely point auxiliary client files (`CLAUDE.md`, `GEMINI.md`) to `AGENTS.md`. This establishes a unified, project-specific contract that all AI tools follow. For every place the project differs from the everyday-agent rules, the contract records the user's answer: keep the project's current way, or change it to follow the rule.
+Profile an existing or new repository and generate a tailored `.agents/project-rules.md` file and a `.agents/config.json` with the project's settings. In addition, configure the root `AGENTS.md` to enforce the `everyday-agent` skill for all coding tasks, and safely point auxiliary client files (`CLAUDE.md`, `GEMINI.md`) to `AGENTS.md`. This establishes a unified, project-specific contract that all AI tools follow. For every place the project differs from the everyday-agent rules, the contract records the user's answer: keep the project's current way, or change it to follow the rule.
 
 everyday-agent skills treat `.agents/project-rules.md` and `AGENTS.md` as higher precedence than all generic and framework rules. Generating these files upfront is the primary safeguard when introducing everyday-agent to legacy or established repositories.
 
@@ -45,7 +45,7 @@ When the signs are mixed, ask the user which state fits.
 3. From those two answers, suggest the stack and ask the user to confirm it: language and framework, package manager, styling approach when there is a UI, and test tool. Put the recommended option first with a one-line reason tied to the goal and platform, e.g. "Expo (React Native) (Recommended): one codebase for iOS and Android". Prefer a stack with a `coding/frameworks/<stack>/rules.md` file when it fits the goal and platform. Ask in batches of up to 4 questions.
 4. Record the goal, the platforms, and each stack answer under "Decisions".
 5. Fill `.agents/project-rules.md` from the answers and the matching `coding/frameworks/<stack>/rules.md` files. Write "None yet" for sections with no facts, such as aliases, shared helpers, tokens, and verification commands.
-6. Never scaffold the project or install packages. Init writes only the rule and instruction files.
+6. Never scaffold the project or install packages. Init writes only the rule, config and instruction files.
 
 For both new states, start `.agents/project-rules.md` with `> Provisional: generated for a new project. Re-run `/everyday-agent:agents init` once the first features exist.` When init runs on a provisional file, profile the project as Established and remove the note.
 
@@ -195,6 +195,24 @@ Write every section above from the user's answers and observed facts. Remove "Pe
 
 ---
 
+## Project Config `.agents/config.json`
+
+Write `.agents/config.json` beside `.agents/project-rules.md`. It holds this project's settings and wins over the skill's own `config.json`:
+
+```json
+{
+  "thinking": true,
+  "comments": "natural",
+  "maxConcurrentWorkers": 3
+}
+```
+
+- Take each value from the skill's `config.json` at the skill root. Use the defaults above for any field it lacks.
+- When `.agents/config.json` already exists, keep every value in it and add only the fields it lacks.
+- Never ask the user about these values during init. Show the file in "Present to the user" and tell them they can edit it.
+
+---
+
 ## Agent Instructions & Cross-Agent Alignment
 
 After profiling the codebase and drafting `.agents/project-rules.md`, configure the unified agent instruction files so all coding tools adhere to the same workflow:
@@ -228,8 +246,8 @@ Different AI tools look for specific root instruction files. Unify them by refer
 1. **Perform read-only scan**: Detect the project state, then profile without altering project files.
 2. **Ask keep or restructure**: Follow "Compare With everyday-agent Rules & Ask the User". On "Keep current", go straight to drafting; on "Restructure", ask until every difference has an answer. For a Scaffolded or Empty project, follow its section under "Detect Project State" instead.
 3. **Draft project rules**: Populate the template from observed repository patterns and the user's answers.
-4. **Present to the user**: Show the detected profile, proposed `.agents/project-rules.md`, and planned `AGENTS.md` directives to the user for review.
-5. **Write `.agents/project-rules.md`**: Create `.agents/` if needed and write the project rules.
+4. **Present to the user**: Show the detected profile, proposed `.agents/project-rules.md`, `.agents/config.json`, and planned `AGENTS.md` directives to the user for review.
+5. **Write `.agents/project-rules.md` and `.agents/config.json`**: Create `.agents/` if needed and write both files, as "Project Config `.agents/config.json`" says.
 6. **Update or create `AGENTS.md`**: Add the `everyday-agent` directive.
 7. **Link auxiliary files (`CLAUDE.md`, `GEMINI.md`)**: Safely reference `@AGENTS.md` without clobbering existing content.
 8. **Verify with Git**: Run `git status -s` to confirm only the intended instruction and rule files were touched. When the project is not a git repository, list the files written instead and offer to run `git init`.
