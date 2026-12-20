@@ -107,19 +107,21 @@ Tell the user why when they asked for a swarm and one of these applies:
 
 ## Concurrency Setting
 
-`maxConcurrentWorkers` is the number of module workers that may run at the same time. Resolve it once in Stage 1, in this order:
+`maxConcurrentWorkers` is the maximum number of module workers that may run at the same time: a whole number of 1 or more, or `"auto"`. Resolve it once in Stage 1, in this order:
 
-1. **User request**: a number stated in the current request (e.g. "run 5 workers at a time").
+1. **User request**: a number or "auto" stated in the current request (e.g. "run 5 workers at a time").
 2. **Project config**: the `maxConcurrentWorkers` field in the project's `.agents/config.json`.
 3. **Skill config**: the `maxConcurrentWorkers` field in `config.json` at the skill root:
    ```json
    {
-     "maxConcurrentWorkers": 3
+     "maxConcurrentWorkers": "auto"
    }
    ```
-4. **Default**: `3`, when no step above gives a valid value.
+4. **Default**: `"auto"`, when no step above gives a valid value.
 
-The value must be a whole number of 1 or more. When a step gives anything else, skip it, go on to the next step, and tell the user where the bad value came from. A value of `1` runs modules one at a time while keeping worktree isolation. When a wave has more modules than `maxConcurrentWorkers`, start the next queued module as soon as a slot frees: when a running worker's branch is merged, so the new worktree branches from the updated integration branch, or when a worker is blocked (see [Parallel Execution & Monitoring](#3-parallel-execution--monitoring)). Skip any queued module whose dependencies are not merged yet.
+`"auto"` sets no fixed maximum: it starts one worker for every module that is ready, so the number follows the tasks. A module is ready when every module it depends on is merged. A wave with 2 ready modules runs 2 workers; a wave with 8 runs 8.
+
+The value must be a whole number of 1 or more, or `"auto"`. When a step gives anything else, skip it, go on to the next step, and tell the user where the bad value came from. A value of `1` runs modules one at a time while keeping worktree isolation. When a wave has more modules than `maxConcurrentWorkers`, start the next queued module as soon as a slot frees: when a running worker's branch is merged, so the new worktree branches from the updated integration branch, or when a worker is blocked (see [Parallel Execution & Monitoring](#3-parallel-execution--monitoring)). Skip any queued module whose dependencies are not merged yet.
 
 ---
 
@@ -133,7 +135,7 @@ The Main Agent keeps one progress file (e.g. `task-progress.md`) in the main wor
 - `Status` is one of `queued`, `running`, `passed`, `merged`, or `blocked` (with the reason). `Commit` holds the merge commit once the row is `merged`.
 
 ```markdown
-Integration branch: `feat/user-billing` · `maxConcurrentWorkers`: 3
+Integration branch: `feat/user-billing` · `maxConcurrentWorkers`: auto
 
 ## Wave 1
 | Module | Depends on | Boundary | Status | Commit |
@@ -435,7 +437,7 @@ Base Branch: <BASE_BRANCH>
 | Forcing cleanup with `--force` or `-D` | Use `git worktree remove` and `git branch -d`; when Git refuses, keep the work and tell the user |
 | Merging because the worker said `[PASS]` | Check that its worktree is clean and its branch has commits first; an empty branch merges without an error |
 | Sending a brief without the worktree path | Give the absolute path; a sub-agent's shell starts in the main workspace |
-| Exceeding API token limits | Cap concurrent workers at `maxConcurrentWorkers` (default 3); queue additional modules until a worker finishes |
+| Exceeding API token limits | Set `maxConcurrentWorkers` to a number to cap concurrent workers (the default `"auto"` has no cap); queue additional modules until a worker finishes |
 | Leaving passed branches unmerged until the whole wave finishes | Merge each `agent/<module-name>` branch as soon as its worker returns `[PASS]` |
 | Starting a module before the modules it depends on are merged | Keep it queued until every dependency is merged, then branch its worktree from the updated integration branch |
 | Giving two workers overlapping boundaries, such as `app/**` and `App/**` | Compare boundaries case-insensitively, including parent folders, before Wave 1 starts |
