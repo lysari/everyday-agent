@@ -1,10 +1,12 @@
-# Everyday Modules
+# Everyday Swarm
+
+> **Experimental.** Run this workflow only when the user explicitly asks for a swarm or for parallel modules. Otherwise follow `workflows/workflow.md`, however many modules the request has.
 
 ## Overview
 
 Execute complex, multi-module engineering tasks in **parallel** with **zero merge conflicts**.
 
-While `workflows/workflow.md` executes tasks sequentially to prevent race conditions on shared files, `workflows/modules.md` unlocks concurrent development across independent architectural modules, domains, packages, or components. It reduces total cycle time from $O(N)$ linear latency to $O(\text{waves})$ concurrent execution.
+While `workflows/workflow.md` executes tasks sequentially to prevent race conditions on shared files, `workflows/swarm.md` unlocks concurrent development across independent architectural modules, domains, packages, or components. It reduces total cycle time from $O(N)$ linear latency to $O(\text{waves})$ concurrent execution.
 
 It prevents code collisions, dirty-tree clashes, lockfile divergence, and git index lockouts through five structural pillars:
 1. **Wave 0 (Contract Freeze)**: Shared types, API contracts, DTOs, and schemas are defined and frozen first.
@@ -71,12 +73,16 @@ flowchart TD
 
 ## When to Use
 
+Once the user has asked for a swarm, it fits:
+
 - **Multi-Module / Full-Stack Features**: Features spanning independent frontend UI, backend API routes, and service layers that can run simultaneously once API contracts are set.
 - **Monorepos & Micro-Frontends**: Independent changes across separate packages (e.g. `packages/auth`, `packages/billing`, `packages/components`).
-- **Multiple Independent UI Screens or Widgets**: Adding 2 or more standalone components, dashboard cards, or settings tabs.
+- **Multiple Independent UI Screens or Widgets**: Adding 3 or more standalone components, dashboard cards, or settings tabs.
 - **Batch Independent Refactors / Conversions**: Migrating multiple independent modules to TypeScript or updating tests across disparate directories.
 
 ### When to Skip (Use `workflows/workflow.md` instead)
+
+Tell the user why when they asked for a swarm and one of these applies:
 - The task is small (< 3 files) or confined to a single directory.
 - The changes have tight, interdependent step-by-step logic that cannot be decoupled.
 - The repository has an entangled monolithic file structure where all logic resides in 1 or 2 central files.
@@ -92,9 +98,10 @@ flowchart TD
 - **Executes the Integration Gate**: In Wave 2, resolves central wiring, runs the full test/typecheck suite, and cleans up worktrees.
 
 ### 2. Ephemeral Module Worker (Sub-Agent)
-- **Runs in Workspace Isolation**: Operates exclusively inside its assigned Git worktree or branch workspace.
+- **Runs in Workspace Isolation**: Operates exclusively inside its assigned Git worktree or branch workspace, whose absolute path the brief gives.
 - **Respects Assigned Boundary**: Writes and edits code **only** within its designated file glob. Never modifies files outside its boundary or files created by Wave 0.
 - **Runs the Full everyday-agent Lifecycle**: Reads `workflows/use.md` first, executes implementation, and achieves a `[PASS]` verdict from `workflows/review.md` inside its own worktree before reporting back.
+- **Commits Its Work**: Commits everything to its own branch after `[PASS]`. Uncommitted work cannot be merged.
 
 ---
 
@@ -179,7 +186,7 @@ Use when two tasks **must** modify distinct functions or sections of the exact s
 
 ### Stage 1: Fast Scoping & Dependency Partitioning
 
-1. Analyze the user's request and map out target modules and file boundaries. When the request does not list the parts to build, confirm the feature list first, as `coding/references/change-scope.md` → "Confirm the feature list first" says, and map only the picked items to modules.
+1. Resolve the thinking setting and the comment level, as the router `SKILL.md` → "Rules" says. When thinking is on, follow `workflows/workflow.md` Stage 1 step 1 for the goal, the kinds of user, and the places the change shows up. Then analyze the user's request and map out target modules and file boundaries. When the request does not list the parts to build, confirm the feature list first, as `coding/references/change-scope.md` → "Confirm the feature list first" says, and map only the picked items to modules.
 2. List each module's dependencies (the other modules whose code it imports or calls) and state them in the plan. A module with no dependencies is ready to start; the rest wait in the queue until every module they depend on is merged. If two modules depend on each other, combine them into one module or move the shared part into Wave 0.
 3. Check if shared contracts (types, schemas, database models) or shared dependencies (npm packages) are required:
    - If **yes**: Schedule **Wave 0 (Contract Freeze)**.
@@ -191,21 +198,31 @@ Use when two tasks **must** modify distinct functions or sections of the exact s
 
    If two boundaries overlap, narrow them or apply the [Same-File Protocol](#same-file-protocol-working-with-the-same-file).
 5. Resolve `maxConcurrentWorkers` (see [Concurrency Setting](#concurrency-setting)) and state the value in the plan.
-6. Record the current branch as `<start-branch>`, then create an integration branch from it to host the unified changes. Name it after the request (e.g. `feat/user-billing`), never a generic name such as `feat/epic-integration`:
+6. Run `git status --short` in the main workspace. Worktrees contain only committed files, so when it lists anything, ask the user whether to commit it, stash it, or go on without it. Say which of the rule files in step 8 are listed: workers need those, so they must be committed before the swarm starts. Never commit or stash the user's changes without their answer.
+7. Record the current branch as `<start-branch>`, then create an integration branch from it to host the unified changes. Name it after the request (e.g. `feat/user-billing`), never a generic name such as `feat/epic-integration`:
    ```bash
    git branch --show-current   # <start-branch>
    git checkout -b feat/<epic-name>
    ```
    If `feat/<epic-name>` already exists, ask the user whether to reuse it or choose another name.
-7. Write the [Progress File](#progress-file) with every module set to `queued`.
+8. Make the repository ready for worktrees:
+   - Ignore the worktree folder and the progress file locally, so neither can be committed by accident:
+     ```bash
+     exclude_file="$(git rev-parse --git-path info/exclude)"
+     mkdir -p "$(dirname "$exclude_file")"
+     git check-ignore -q .worktrees/any || echo ".worktrees/" >> "$exclude_file"
+     git check-ignore -q task-progress.md || echo "task-progress.md" >> "$exclude_file"
+     ```
+   - Workers need `.agents/project-rules.md`, `.agents/config.json`, `AGENTS.md`, and `CLAUDE.md`. Commit the ones the user agreed to in step 6 to `feat/<epic-name>`. When the project ignores one, do not commit it; copy it into each worktree in Stage 3 instead.
+9. Write the [Progress File](#progress-file) with every module set to `queued`.
 
 ---
 
 ### Stage 2: Wave 0 – Contract Freeze (If Applicable)
 
-1. Dispatch a single worker to implement the shared types, interfaces, and schemas (e.g., `src/types/api.ts` or `src/shared/schema.ts`).
+1. Dispatch a single worker in the main workspace to implement the shared types, interfaces, and schemas (e.g., `src/types/api.ts` or `src/shared/schema.ts`). Use the brief from `workflows/workflow.md` Stage 2, and add the absolute path of the main workspace as its working directory and the instruction not to commit.
 2. If new third-party packages are needed, install them now and commit lockfiles.
-3. Verify contracts with `tsc` or linter, and commit to `feat/<epic-name>`.
+3. Once the worker returns `[PASS]`, verify the contracts with `tsc` or linter, and commit them to `feat/<epic-name>`.
 4. **Freeze Contract**: Once committed, these files become strictly read-only for Wave 1 workers.
 
 ---
@@ -223,18 +240,40 @@ For each module whose dependencies are all merged (up to `maxConcurrentWorkers` 
 - **For Google Antigravity**:
   Invoke sub-agent with `Workspace: 'branch'`.
 
+A new worktree holds only committed files. Before dispatching the worker:
+- Copy in each ignored rule file from Stage 1 step 8.
+- Install dependencies inside the worktree from the lockfile, with the project's own package manager (e.g. `npm ci`, `pnpm install --frozen-lockfile`, `composer install`). Skip this when the project has none.
+- When the tests need another ignored file, such as `.env`, ask the user before reading or copying it.
+
 #### 2. Dispatch Sub-Agent with Disjoint Brief
 
-Use the [Parallel Module Worker Brief Template](#parallel-module-worker-brief-template), then set the module's progress row to `running`.
+Use the [Parallel Module Worker Brief Template](#parallel-module-worker-brief-template) with every placeholder filled in, including the absolute worktree path (`git -C .worktrees/<module-name> rev-parse --show-toplevel`), then set the module's progress row to `running`.
 
 #### 3. Parallel Execution & Monitoring
 - Sub-agents run concurrently in their separate file paths.
-- Each sub-agent executes `workflows/use.md`, writes code only within its scope, runs `workflows/review.md`, and returns its `[PASS]` report.
+- Each sub-agent executes `workflows/use.md`, writes code only within its scope, runs `workflows/review.md`, commits to its branch, and returns its `[PASS]` report.
 
-If a worker returns without `[PASS]`, send it back once with the review findings. If it still fails, set its progress row to `blocked` with the reason, tell the user, and start the next queued module in its slot. Modules that depend on a blocked module stay queued.
+If a worker returns without `[PASS]`, or with an acceptance item under "Not done / not verified", send it back once with the review findings or the open items. If it still fails, set its progress row to `blocked` with the reason, tell the user, and start the next queued module in its slot. Modules that depend on a blocked module stay queued.
+
+When a worker is blocked because a shared contract is missing something or is wrong, do not send it back unchanged. Set its row to `blocked`, show the user the contract change it needs, and once they agree:
+1. Wait for the running workers to finish, and merge the ones that pass.
+2. Change the contract on `feat/<epic-name>` as in [Stage 2](#stage-2-wave-0--contract-freeze-if-applicable), and update every merged module the change breaks. Commit once the typecheck and tests pass.
+3. Bring the change into the blocked worktree: `git -C .worktrees/<module-name> merge feat/<epic-name>`. Do the same for any other unmerged module.
+4. Set the row back to `running` and send the worker back with the change described.
 
 #### 4. Merge on Pass & Conflict Handling
-As soon as a worker returns `[PASS]`, ask the user about every item under its "Choices to confirm" and record each answer, as `workflows/workflow.md` Stage 3 says, committing `.agents/project-rules.md` on `feat/<epic-name>`. Send the worker back once for each answer that picks the rule's way. Then merge its branch in the main workspace on `feat/<epic-name>`. Do not wait for the rest of the wave. When several workers pass together, merge them one at a time.
+As soon as a worker returns `[PASS]`, ask the user about every item under its "Choices to confirm" and record each answer, as `workflows/workflow.md` Stage 3 says, committing `.agents/project-rules.md` on `feat/<epic-name>` unless the project ignores it. When workers running at the same time raise the same choice, ask once and apply the answer to all of them. Send the worker back once for each answer that picks the rule's way.
+
+Then check the branch from the main workspace. `[PASS]` alone does not prove the work was committed, and merging a branch with no commits prints `Already up to date.` and succeeds:
+```bash
+git status --short                                                # main workspace: no file a worker wrote
+git -C .worktrees/<module-name> status --short                    # empty: everything is committed
+git log --oneline feat/<epic-name>..agent/<module-name>           # at least one commit
+git diff --name-only feat/<epic-name>...agent/<module-name>       # every path is inside the module's boundary
+```
+If a check fails, do not merge. Send the worker back once to fix it; if it still fails, set the row to `blocked` and tell the user. When a worker wrote in the main workspace, show the user those files before moving or removing them.
+
+When every check passes, merge the branch in the main workspace on `feat/<epic-name>`. Do not wait for the rest of the wave. When several workers pass together, merge them one at a time.
 ```bash
 if ! git merge agent/<module-name> --no-edit; then
   echo "Merge conflict detected on agent/<module-name>! Dispatching AI Merge Resolver..."
@@ -257,7 +296,8 @@ Start Wave 2 once all Wave 1 workers have passed and their branches are merged. 
 
 #### 1. Central Wiring & Hookup
 If central registration is required (Pattern 1: Wave 2 Stitcher):
-- Register new routes, component mounts, navigation links, or barrel exports in the central entrypoint.
+- Register new routes, component mounts, navigation links, or barrel exports in the central entrypoint, from each worker's "To wire in Wave 2" list.
+- Review the wiring with `workflows/review.md`, then commit it to `feat/<epic-name>`.
 
 #### 2. Holistic Verification Gate
 Run the project's aggregate verification commands:
@@ -266,18 +306,16 @@ Run the project's aggregate verification commands:
 npm run test
 npm run build # or tsc --noEmit
 ```
-Confirm all integrated modules function seamlessly together.
+Confirm all integrated modules function seamlessly together. When a check fails, do not clean up or hand off: dispatch a fix with the brief from `workflows/workflow.md` Stage 2, commit it, and run every check again.
 
 #### 3. Worktree Cleanup & Termination
-Safely remove all ephemeral worktrees and delete local agent branches:
+Remove the worktree and branch of each `merged` module, with `feat/<epic-name>` checked out in the main workspace:
 ```bash
-# Clean worktrees
-git worktree remove .worktrees/<module-name> --force
+git worktree remove .worktrees/<module-name> && git branch -d agent/<module-name>
 git worktree prune
-
-# Delete temporary branches
-git branch -D agent/<module-name>
 ```
+Never add `--force` or use `-D`. Without them, Git refuses to delete uncommitted or unmerged work. When it refuses, keep the worktree and branch, look at what is left with `git -C .worktrees/<module-name> status --short`, and tell the user. Keep the worktree and branch of a `blocked` module until the user says to discard them.
+
 Terminate idle sub-agents via platform tools (`manage_subagents` in Antigravity).
 
 #### 4. Hand Off Integration Branch
@@ -290,16 +328,29 @@ Report `feat/<epic-name>` and its verification results to the user, then ask whe
 When dispatching parallel workers, use this strict boundary brief. Replace `<EVERYDAY_AGENT_DIR>` with the absolute path of the installed everyday-agent skill folder, the folder holding its router `SKILL.md`:
 
 ```text
-You are an ephemeral module worker running under the everyday-agent modules workflow.
+You are an ephemeral module worker running under the everyday-agent swarm workflow.
 Assigned Module: <MODULE_NAME>
-Build only: <PICKED_ITEMS_FOR_THIS_MODULE>. Add no feature outside them; report any idea under "Suggested, not built".
+Working directory: <ABSOLUTE_WORKTREE_PATH>
+Branch: agent/<MODULE_NAME>
+Integration branch: feat/<EPIC_NAME>
+Thinking: <on|off>. When off, skip every instruction starting with "When thinking is on".
+Comments: <none|natural|documented|full>. Comment at this level, as coding/references/code-structure.md → "Comment level" says.
+Goal: <THE_GOAL_BEHIND_THE_REQUEST>
+Users: <EACH_KIND_OF_USER_THE_MODULE_AFFECTS>
+Thinking domains: <MATCHING_DOMAIN_FILES, e.g. features.md, ux.md>
+Done means: <PICKED_ITEMS_FOR_THIS_MODULE>. Build only these items; put any other ideas under "Suggested, not built".
 Allowed File Boundaries: <DISJOINT_FILE_GLOBS, e.g., src/features/auth/**>
-Forbidden Files: ALL files outside your allowed boundaries. DO NOT edit shared contracts, routes.ts, or root configs.
+Forbidden Files: ALL files outside your allowed boundaries. DO NOT edit shared contracts, routes.ts, or root configs. The main agent registers your exports and routes in the central files later; list what to register under "To wire in Wave 2".
 
 === MANDATORY FIRST ACTION ===
 Before planning or writing code, you MUST:
-1. Call read_file on <EVERYDAY_AGENT_DIR>/workflows/use.md.
-2. Confirm in your first message: "SKILL LOADED: everyday-agent use.md (Module: <MODULE_NAME>)".
+1. Run `cd <ABSOLUTE_WORKTREE_PATH> && git rev-parse --show-toplevel && git branch --show-current`. If the output is not your working directory and branch, stop and report it without editing anything.
+2. Call read_file on <EVERYDAY_AGENT_DIR>/workflows/use.md.
+3. Call read_file on <EVERYDAY_AGENT_DIR>/coding/rules.md, matching <EVERYDAY_AGENT_DIR>/coding/frameworks/<fw>/rules.md files, and when Thinking is on, <EVERYDAY_AGENT_DIR>/thinking/rules.md plus the named thinking/domains/ files.
+4. Confirm in your first message: "SKILL LOADED: everyday-agent use.md + [other files] (Module: <MODULE_NAME>)".
+
+=== STAY IN YOUR WORKTREE ===
+Your shell may start in the main workspace and may return there between commands. Start every shell command with `cd <ABSOLUTE_WORKTREE_PATH> &&`, and use absolute paths under <ABSOLUTE_WORKTREE_PATH> in every file tool. Never write to the main workspace or another worktree.
 
 === IMPLEMENTATION RULES ===
 1. Only create or modify files inside your allowed directory boundary.
@@ -309,11 +360,24 @@ Before planning or writing code, you MUST:
 
 === AUDIT GATE (Stage 3 - workflows/review.md) ===
 1. Have every applicable rule file in context in full; read from disk only those that are not.
-2. Run `git status` and `git diff` inside your worktree.
+2. Wherever workflows/review.md says `git diff`, run `git diff "$(git merge-base HEAD feat/<EPIC_NAME>)"` inside your worktree. It shows your committed and uncommitted changes together; plain `git diff` is empty once you commit. Run `git status -s` for untracked files.
 3. Fix every violation until `[PASS]`.
 
+=== COMMIT ===
+After `[PASS]`, commit every file you changed to agent/<MODULE_NAME>, then confirm that `git status --short` prints nothing. Uncommitted work is not merged. Do not merge, push, or switch branches. When sent back for a fix, review and commit again.
+
 === FINAL REPORT ===
-Report Status: [PASS], changed files, verification results, review checklist, and "Choices to confirm": each place you kept the project's existing way over a rule, or picked between two rules, that `.agents/project-rules.md` → "Decisions" does not settle, or "none". Then terminate.
+Output ONLY this format, then terminate:
+- Status: [PASS], or [BLOCKED] with the reason and what would unblock it when an acceptance item cannot be met inside your boundaries. Never work around a missing contract.
+- Commit: <hash from `git rev-parse --short HEAD`>
+- Summary of Changes: <brief bullets>
+- Files Modified/Created: <file paths>
+- Tests/Verification: <commands run and results>
+- everyday-agent Review Verdict: <review checklist, or short review for a one-file change>
+- To wire in Wave 2: <each export, route, or component to register, with its file path, or "none">
+- Not done / not verified: <unfinished or unchecked acceptance items, or "none">
+- Choices to confirm: <each place you kept the project's existing way over a rule, or picked between two rules, that `.agents/project-rules.md` → "Decisions" does not settle, or "none">
+- Suggested, not built: <ideas outside acceptance items, or "none">
 ```
 
 ---
@@ -323,7 +387,8 @@ Report Status: [PASS], changed files, verification results, review checklist, an
 When Git reports a merge conflict on a shared file while merging a passed branch, dispatch an AI Merge Resolver sub-agent using this brief:
 
 ```text
-You are an AI Merge Resolver running under the everyday-agent modules workflow.
+You are an AI Merge Resolver running under the everyday-agent swarm workflow.
+Working directory: <ABSOLUTE_MAIN_WORKSPACE_PATH>. Start every shell command with `cd <ABSOLUTE_MAIN_WORKSPACE_PATH> &&` and use absolute paths under it. Never write to a worktree.
 Target Conflicted Files: <LIST_OF_CONFLICTED_FILES>
 Incoming Branch: <INCOMING_BRANCH>
 Base Branch: <BASE_BRANCH>
@@ -365,8 +430,11 @@ Base Branch: <BASE_BRANCH>
 | Running multiple sub-agents in the same working directory | Always allocate isolated Git worktrees (`git worktree add`) or branch workspaces (`Workspace: 'branch'`) |
 | Allowing parallel workers to edit shared routers or `App.tsx` | Central registration files belong strictly to Wave 2 (Integration Gate) |
 | Parallel workers modifying `package.json` concurrently | Install dependencies once during Wave 0 (Contract Freeze) |
-| Forgetting to add `.worktrees/` to `.gitignore` | Ensure `.worktrees/` is ignored so temporary directories never contaminate git tracking |
-| Forgetting to remove worktrees after completion | Always run `git worktree remove --force` and `git worktree prune` in Wave 2 |
+| Creating a worktree before `.worktrees/` is ignored | Add it to the local exclude file in Stage 1, so `git add` in the main workspace never stages a worktree |
+| Forgetting to remove worktrees after completion | Run the Wave 2 cleanup for each merged module |
+| Forcing cleanup with `--force` or `-D` | Use `git worktree remove` and `git branch -d`; when Git refuses, keep the work and tell the user |
+| Merging because the worker said `[PASS]` | Check that its worktree is clean and its branch has commits first; an empty branch merges without an error |
+| Sending a brief without the worktree path | Give the absolute path; a sub-agent's shell starts in the main workspace |
 | Exceeding API token limits | Cap concurrent workers at `maxConcurrentWorkers` (default 3); queue additional modules until a worker finishes |
 | Leaving passed branches unmerged until the whole wave finishes | Merge each `agent/<module-name>` branch as soon as its worker returns `[PASS]` |
 | Starting a module before the modules it depends on are merged | Keep it queued until every dependency is merged, then branch its worktree from the updated integration branch |

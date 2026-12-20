@@ -57,10 +57,10 @@ Resolve the level once per request, in this order:
 4. **Skill config**: the `comments` field in `config.json` at the skill root:
    ```json
    {
-     "comments": "natural"
+     "comments": "none"
    }
    ```
-5. **Default**: `natural`, when no step above gives a valid level.
+5. **Default**: `none`, when no step above gives a valid level.
 
 The value must be `none`, `natural`, `documented` or `full`. When a step gives anything else, skip that step, go on to the next one, and tell the user which file held the bad value. When step 2 decides and the project's `AGENTS.md`, `CLAUDE.md` or `.agents/project-rules.md` asks for a different level, tell the user which level was used and which file asked for another.
 

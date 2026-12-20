@@ -19,7 +19,7 @@ Code that grows by patches cracks under the next change. Code fixed at its cause
 5. Keep secrets and environment-specific values out of source files.
 6. Before finishing, remove debug output, unused code, scratch files, and command-generated artifacts you created.
 7. Prefer simple, direct code. Create no new abstraction or helper unless the same logic already exists in 3+ places or the user asked for it. Splitting a long function into named steps in the same file is not a new helper.
-8. Never write section banners (e.g. `// Handlers`, `// State`, `<!-- Sidebar -->`, `/* Styles */`). Choose a clear name before a comment. Comment in the code at the comment level (`none`, `natural`, `documented` or `full`; default `natural`) resolved as `references/code-structure.md` → "Comment level" says. Never write a `docs/` file to explain code.
+8. Never write section banners (e.g. `// Handlers`, `// State`, `<!-- Sidebar -->`, `/* Styles */`). Choose a clear name before a comment. Comment in the code at the comment level (`none`, `natural`, `documented` or `full`; default `none`) resolved as `references/code-structure.md` → "Comment level" says. Never write a `docs/` file to explain code.
 
 ## Framework rules
 

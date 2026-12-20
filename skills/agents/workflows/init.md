@@ -202,7 +202,7 @@ Write `.agents/config.json` beside `.agents/project-rules.md`. It holds this pro
 ```json
 {
   "thinking": true,
-  "comments": "natural",
+  "comments": "none",
   "maxConcurrentWorkers": 3
 }
 ```
