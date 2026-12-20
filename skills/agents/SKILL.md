@@ -1,8 +1,8 @@
 ---
 name: agents
-description: 'Use for any coding or UI task (writing, editing, refactoring, or building components and styles), reviewing or auditing diffs, onboarding or profiling a repository ("init", "profile this repo"), running parallel multi-module worktrees, or saving coding/UI rules and session corrections ("make this a rule", "from now on", "remember this").'
+description: 'Use for any coding or UI task (writing, editing, refactoring, or building components and styles), reviewing or auditing diffs, onboarding or profiling a repository ("init", "profile this repo"), running a swarm of parallel sub-agents in separate worktrees when the user asks for one, or saving coding/UI rules and session corrections ("make this a rule", "from now on", "remember this").'
 metadata:
-  version: "2.1.11"
+  version: "2.1.12"
 ---
 
 # everyday-agent
@@ -24,7 +24,7 @@ Follow the first rule that matches:
 4. **Code or UI change — default to [`workflows/workflow.md`](workflows/workflow.md):**
    - If `.agents/project-rules.md` does not exist and the request changes code, follow [`workflows/init.md`](workflows/init.md) first, then continue below.
    - **Default (all features, bug fixes, UI work, refactors, and one-file fixes):** follow [`workflows/workflow.md`](workflows/workflow.md). The main chat never edits code itself, however small the change.
-   - **Parallel multi-module epic** (3+ decoupled modules/packages that benefit from concurrent worktrees): follow [`workflows/modules.md`](workflows/modules.md).
+   - **Swarm (experimental), only when the user explicitly asks for it** (e.g. "use swarm", "build these modules in parallel"): follow [`workflows/swarm.md`](workflows/swarm.md). Never pick it because a request has many modules; use the default instead.
    - **Explicitly requested in-chat execution** (user asks to run in the current session without sub-agents): follow [`workflows/use.md`](workflows/use.md).
 
 ## Rules
