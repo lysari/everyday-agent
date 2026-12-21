@@ -2,7 +2,7 @@
 
 ## Overview
 
-Turn what the user said into one checkable line in the right `coding/rules.md` or `thinking/rules.md` file, and leave the skill, the project's rules and memory saying the same thing. Never edit the project's `AGENTS.md` or `CLAUDE.md`.
+Turn what the user said into one checkable line in the right `coding/rules.md`, `design/rules.md`, or `thinking/rules.md` file, and leave the skill, the project's rules and memory saying the same thing. Never edit the project's `AGENTS.md` or `CLAUDE.md`.
 
 "Updating the coding rules" below decides placement and wording; the procedure applies it.
 
@@ -13,7 +13,7 @@ This skill works in any project. When you change it, write no framework, project
 ## Modes
 
 - **With a rule** (`/everyday-agent:agents from now on <rule>`): add or change that rule.
-- **No rule** (`workflows/update.md`): take the rules from the current session only. Collect each correction, complaint or "why didn't you…" question the user gave in this conversation, e.g. "why docs not put all API that user can test?" → a docs playground rule, "why is this button a different blue from the others?" → a reuse-design-values rule in `coding/references/design.md`. Run step 1 on each one; only the ones that pass go on to step 2. Do not ask which to add. Never pull rules from `AGENTS.md`, `CLAUDE.md` or memory that the user did not raise in this session.
+- **No rule** (`workflows/update.md`): take the rules from the current session only. Collect each correction, complaint or "why didn't you…" question the user gave in this conversation, e.g. "why docs not put all API that user can test?" → a docs playground rule, "why is this button a different blue from the others?" → a reuse-design-values rule in `design/rules.md`. Run step 1 on each one; only the ones that pass go on to step 2. Do not ask which to add. Never pull rules from `AGENTS.md`, `CLAUDE.md` or memory that the user did not raise in this session.
 
 ## Procedure
 
@@ -22,9 +22,9 @@ This skill works in any project. When you change it, write no framework, project
    - A fix to this session's bug or a choice for one feature or screen, e.g. which way a counter should roll, which icon a button shows.
    - A rule for one brand, feature or project, e.g. a project's own folder, alias, helper, colors, fonts or component names. It goes to that feature's skill or the project's `.agents/project-rules.md`, never `coding/rules.md`.
    When no correction passes, change no file, bump no version, run no test, and report each correction with the reason it was skipped.
-2. **Place it.** About how the agent understood the goal, the people who use the result, or what else the change reaches, not how it wrote code → `thinking/rules.md` when it holds for every kind of task, otherwise the matching `thinking/domains/<domain>.md`; a new domain file gets its row in the "Domains" table of `thinking/rules.md` in the same edit. Holds for every project on one technology and names its path, suffix, API or tool → `coding/frameworks/<technology>/rules.md`, in the section for its topic. Otherwise → the generic file from the References table in `coding/rules.md`; UI rules go to `coding/references/design.md` (or `reference-images.md`, `icons.md`, `motion.md` when specific to those topics). A correction that holds both a coding habit and a UI habit becomes two lines.
-   - Create a `coding/frameworks/<technology>/` folder or a `coding/references/` file only when a correction for it passes step 1, and add its row to the matching table in `coding/rules.md` in the same edit. Never write rules ahead of time.
-3. **Search before writing.** Grep this skill's `coding/` and `thinking/` folders, `.agents/project-rules.md`, `AGENTS.md` and the memory folder for the topic.
+2. **Place it.** About how the agent understood the goal, the people who use the result, or what else the change reaches, not how it wrote code → `thinking/rules.md` when it holds for every kind of task, otherwise the matching `thinking/domains/<domain>.md`; a new domain file gets its row in the "Domains" table of `thinking/rules.md` in the same edit. Holds for every project on one technology and names its path, suffix, API or tool → `coding/frameworks/<technology>/rules.md`, in the section for its topic. About UI screens, components, layout, styles, accessibility, feedback, icons, motion, or reference images → `design/rules.md` (or `design/references/reference-images.md`, `icons.md`, `motion.md` when specific to those topics). Otherwise → the generic file from the References table in `coding/rules.md`. A correction that holds both a coding habit and a UI habit becomes two lines.
+   - Create a `coding/frameworks/<technology>/` folder, a `coding/references/` file, or a `design/references/` file only when a correction for it passes step 1, and add its row to the matching table in `coding/rules.md` or `design/rules.md` in the same edit. Never write rules ahead of time.
+3. **Search before writing.** Grep this skill's `coding/`, `design/`, and `thinking/` folders, `.agents/project-rules.md`, `AGENTS.md` and the memory folder for the topic.
    - Same rule exists → tighten that line in place.
    - Contradicts a line → replace it. Never keep the old line next to the new one.
    - Read `git status` first; build on uncommitted edits, not on HEAD.
@@ -61,7 +61,7 @@ These rules are for any project. They are not fixed to one language or framework
 
 | Mistake | Fix |
 |---|---|
-| UI rule written into a coding reference, or coding habit into `coding/references/design.md` | Pick the file by topic from the References table |
+| UI rule written into a coding reference, or coding habit into `design/rules.md` | Pick the file by topic from `coding/rules.md` or `design/rules.md` |
 | New rule added, contradicting line left in place | Replace the old line in the same edit |
 | Rule lands in a skill, AGENTS.md still says the opposite | AGENTS.md wins; tell the user, never edit it |
 | Same rule kept in memory and in a skill | Memory keeps only the why |

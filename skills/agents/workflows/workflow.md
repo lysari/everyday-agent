@@ -40,7 +40,7 @@ Build only these items; put any other ideas under "Suggested, not built".
 === MANDATORY FIRST ACTION ===
 Before planning, searching, or writing code, call read_file on:
 1. <EVERYDAY_AGENT_DIR>/workflows/use.md
-2. <EVERYDAY_AGENT_DIR>/coding/rules.md, matching <EVERYDAY_AGENT_DIR>/coding/frameworks/<fw>/rules.md files, and when Thinking is on, <EVERYDAY_AGENT_DIR>/thinking/rules.md plus the named thinking/domains/ files.
+2. <EVERYDAY_AGENT_DIR>/coding/rules.md, matching <EVERYDAY_AGENT_DIR>/coding/frameworks/<fw>/rules.md files, <EVERYDAY_AGENT_DIR>/design/rules.md when UI or styles are touched, and when Thinking is on, <EVERYDAY_AGENT_DIR>/thinking/rules.md plus the named thinking/domains/ files.
 Confirm in your first response: "SKILL LOADED: everyday-agent use.md + [other files]"
 
 === EXECUTION & REPORT ===

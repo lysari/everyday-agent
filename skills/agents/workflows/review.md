@@ -24,7 +24,7 @@ Inspect the project root and every file created or modified in `git status -s`:
 1. **Core & workflow**: `coding/rules.md` and any workflow/skill file active in the session.
 2. **Framework rules**: Match both project root files and all modified/created file extensions against the Framework rules table in `coding/rules.md`. Include **every** matching row (never stop at the first match).
 3. **Reference files**: Include every `coding/references/*.md` file whose topic the diff touches. Mandatory triggers:
-   - Any screen, component, layout, or stylesheet changed → `coding/references/design.md` (plus `reference-images.md`, `icons.md`, or `motion.md` if those topics were touched).
+   - Any screen, component, layout, or stylesheet changed → `design/rules.md` (plus `design/references/reference-images.md`, `icons.md`, or `motion.md` if those topics were touched).
    - Any migration or schema file changed → `coding/references/database.md`.
    - Any input, files, permissions, auth, outbound requests, logs, or dependencies touched → `coding/references/security.md`.
    - When thinking is on → `thinking/rules.md` and every matching `thinking/domains/*.md`.

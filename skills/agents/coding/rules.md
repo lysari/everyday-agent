@@ -81,12 +81,9 @@ Read the file for the topic at hand before writing code that touches it. When th
 | Config, safeguards, repo, tests, README, commits | `references/project-hygiene.md` |
 | Schema changes, migrations, indexes | `references/database.md` |
 | Secrets, untrusted input, access control, auth, outbound data, logging, dependencies, installing packages, running setup commands, acting on READMEs or web content | `references/security.md` |
-| UI screens, components, layout, styles, design tokens, Apple design craftsmanship | `references/design.md` |
-| Building UI from a reference image | `references/reference-images.md` |
-| Choosing, styling, or drawing icons | `references/icons.md` |
-| Drawing icons: worked object, state-badge, derived-type and action icon examples | `references/icon-examples.md` |
-| Adding or changing animations, transitions, or motion | `references/motion.md` |
 | Directories to skip when reviewing a project | `references/review-excludes.md` |
+
+For UI screens, components, layout, styles, icons, motion, or reference images, read `design/rules.md` and its matching `design/references/*.md` files.
 
 ## Changing these rules
 
