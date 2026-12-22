@@ -1,6 +1,6 @@
 # Platforms
 
-Apply these rules whenever building or changing an app screen, and pick the row for the device it runs on. An app on several devices follows each row on that device. Sizes are in the platform's own logical units.
+Apply when building or changing an app screen, and pick the row for the device it runs on. An app on several devices follows each row on that device. Sizes are in the platform's own logical units.
 
 ## Sizes by device
 
@@ -14,7 +14,7 @@ Apply these rules whenever building or changing an app screen, and pick the row 
 | Headset | 17 | 12 | 60 | 28 | varies |
 
 - Build to the default columns. Use the smallest columns only for a rare, non-essential item, e.g. `a legal footnote at 11 on a phone, never a button label`.
-- Leave about 12 of clear space around a control that has a visible shape and about 24 around one that has none, e.g. `two outlined buttons 12 apart, two bare glyphs 24 apart`.
+- Leave about 12 of clear space around a control with a visible shape and about 24 around one without, e.g. `two outlined buttons 12 apart, two bare glyphs 24 apart`.
 - Let the user's system text size change every text size, and reflow the layout when it grows: stack side-by-side items, let rows grow taller, and wrap instead of cutting off. Never fix the height of a container that holds text, e.g. `a label and value side by side that stack at the largest sizes`.
 
 ## Text styles
@@ -36,7 +36,7 @@ Use these roles for app screens instead of inventing sizes. Values are size on l
 ## Every device
 
 - Choose the layout from the space the window has, never from the device name or orientation, e.g. `a tablet window dragged narrow shows the phone layout`.
-- Keep every feature available at every width. Move what does not fit into an overflow menu, e.g. `three toolbar actions on a wide window become one action and a "More" menu`.
+- Keep every feature available at every width, moving what does not fit into an overflow menu, e.g. `three toolbar actions on a wide window become one action and a "More" menu`.
 - Follow the system's light or dark setting on a device that has one, and use the dark values on a watch. Never add a second appearance switch inside the app, e.g. `no "Dark theme" toggle in an app on a system that has one`.
 
 ## Phone
@@ -54,13 +54,13 @@ Use these roles for app screens instead of inventing sizes. Values are size on l
 
 - Show more content in fewer levels, let people resize panes and columns, and remember their choice, e.g. `three panes at once instead of three screens in a row`.
 - Give every command a place in the menu bar and a keyboard shortcut for frequent ones. Never make a toolbar button the only way to run a command, e.g. `"Export" in both the File menu and the toolbar`.
-- Never put a critical control or message at the bottom edge of a window, because that edge is often off screen, e.g. `a sync error at the top of the sidebar`.
+- Never put a critical control or message at the bottom edge of a window, which is often off screen, e.g. `a sync error at the top of the sidebar`.
 
 ## Watch
 
 - Fit one idea on one screen that is understood in a glance, with a flat hierarchy and vertical scrolling, e.g. `the next event with its time and one button`.
 - Put at most three icon buttons or two text buttons side by side, and make a main action full width, e.g. `a full-width "Start" button`.
-- Use a black background with a colour or tint only when it carries meaning. Never fill a screen that stays on for a long time with colour, e.g. `a green tint behind a finished goal and plain black during a workout`.
+- Use a black background, with a colour or tint only when it carries meaning. Never fill a screen that stays on for a long time with colour, e.g. `a green tint behind a finished goal and plain black during a workout`.
 
 ## TV
 

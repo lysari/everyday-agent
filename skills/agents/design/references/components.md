@@ -1,6 +1,6 @@
 # App Components
 
-Apply these rules whenever choosing or building an overlay, menu, list, app navigation, toolbar, loading state, chart, or glanceable tile. Sizes per device are in `references/platforms.md`.
+Apply when choosing or building an overlay, menu, list, app navigation, toolbar, loading state, chart or glanceable tile. Sizes per device are in `references/platforms.md`.
 
 ## Choosing an overlay
 
@@ -16,31 +16,31 @@ Apply these rules whenever choosing or building an overlay, menu, list, app navi
 | A long or immersive task | Full screen |
 | A way back from an action that just finished | Undo banner |
 
-- Show one overlay at a time. Close the first before opening the next, and let only an alert, or the question about discarding typed work, appear above another overlay, e.g. `a popover closes when another toolbar button opens its own`.
+- Show one overlay at a time, closing the first before opening the next. Only an alert, or the question about discarding typed work, appears above another overlay, e.g. `a popover closes when another toolbar button opens its own`.
 - On a narrow screen, show a popover's content as a sheet, e.g. `filter options in a popover on a desktop and a bottom sheet on a phone`.
-- Do not ask for confirmation of a common action that can be undone, e.g. `deleting a message offers undo and shows no alert`.
-- Show the undo banner at the bottom, above any tab bar, with the item's name and one "Undo" button. Keep undo available another way after the banner goes, e.g. `"Deleted 'Buy paint'" with "Undo", and a recently deleted list`.
+- Never ask for confirmation of a common action that can be undone, e.g. `deleting a message offers undo and shows no alert`.
+- Show the undo banner at the bottom, above any tab bar, with the item's name and one "Undo" button, and keep undo available another way afterwards, e.g. `"Deleted 'Buy paint'" with "Undo", and a recently deleted list`.
 - Never show an alert at launch or for information that needs no decision. Put it in the page, e.g. `an "Offline" line above the list`.
 
 ## Alerts and action sheets
 
 - Title an alert with what happened or will happen, and name each button with a verb. Use "OK" only when there is nothing to decide, e.g. `"Delete 3 photos?" with "Delete" and "Cancel"`.
 - Put the most likely button last in a row or first in a stack, and always include "Cancel" beside a destructive choice, e.g. `"Cancel" then "Save" from left to right`.
-- Never give a destructive button the main filled style or make it the default for the Return key, e.g. `"Delete" in red text while "Cancel" stays a plain button`.
+- Never give a destructive button the main filled style or make it the Return key's default, e.g. `"Delete" in red text while "Cancel" stays a plain button`.
 - In an action sheet, put the destructive choice at the top in the destructive colour and "Cancel" at the bottom, with at most four buttons on a small screen, e.g. `"Delete draft", "Save draft", "Cancel"`.
 
 ## Sheets and popovers
 
-- Title a sheet with its task, and give it "Cancel" and "Done" or a close button. Ask before closing when typed work would be lost, e.g. `swiping down on an edited form offers "Discard changes"`.
-- On a phone, let a sheet rest at half height and full height, show a grab handle, and close with a swipe down, e.g. `a share sheet opening at half height`.
-- Point a popover at the control that opened it, never cover that control, and save its changes when the user clicks outside, e.g. `an event's time edited in place and kept on dismiss`.
+- Title a sheet with its task and give it "Cancel" and "Done" or a close button. Ask before closing when typed work would be lost, e.g. `swiping down on an edited form offers "Discard changes"`.
+- On a phone, let a sheet rest at half and full height, show a grab handle, and close with a swipe down, e.g. `a share sheet opening at half height`.
+- Point a popover at the control that opened it without covering it, and save its changes when the user clicks outside, e.g. `an event's time edited in place and kept on dismiss`.
 
 ## Menus
 
 - List the most used items first, in groups split by separators, with submenus one level deep and about five items at most, e.g. `"Copy", "Paste" and "Duplicate" above a separator`.
-- Give every item in a group an icon or none of them, and end a label with "…" when the action asks for more input, e.g. `"Rename…"`.
-- Dim an unavailable item in a normal menu, and leave it out of a context menu, e.g. `a dimmed "Paste" in the Edit menu and no "Paste" in the context menu`.
-- Keep a context menu short, in at most three groups, with destructive items last. Make each of its commands available somewhere visible too, e.g. `"Archive" in both the row's context menu and the detail toolbar`.
+- Give every item in a group an icon or none, and end a label with "…" when the action asks for more input, e.g. `"Rename…"`.
+- Dim an unavailable item in a normal menu and leave it out of a context menu, e.g. `a dimmed "Paste" in the Edit menu and no "Paste" in the context menu`.
+- Keep a context menu short, in at most three groups, with destructive items last, and make each of its commands available somewhere visible too, e.g. `"Archive" in both the row's context menu and the detail toolbar`.
 
 ## App navigation
 
@@ -52,9 +52,9 @@ Apply these rules whenever choosing or building an overlay, menu, list, app navi
 
 ## Toolbars and buttons
 
-- Group toolbar items by function into at most three groups, with navigation first and the one main action alone at the end, e.g. `back, then edit tools, then a filled "Done"`.
+- Group toolbar items by function into at most three groups, navigation first and the one main action alone at the end, e.g. `back, then edit tools, then a filled "Done"`.
 - Keep a text button in its own group, away from icon buttons, e.g. `"Select" separated from the share icon`.
-- Title a screen with what it shows. Never title it with the app's name, e.g. `"Invoices"`.
+- Title a screen with what it shows, never with the app's name, e.g. `"Invoices"`.
 - Make buttons that offer alternatives the same size and mark the preferred one by style, e.g. `a filled "Continue" and a grey "Not now" with equal widths`.
 - Show progress inside the button that started a slow action and keep its width, e.g. `"Pay" becoming a spinner with "Paying…"`.
 
@@ -63,8 +63,9 @@ Apply these rules whenever choosing or building an overlay, menu, list, app navi
 - Keep row text to a title and one short detail, and cut long names in the middle when their end matters, e.g. `"Report-2026…final.pdf"`.
 - Fill the selected row with the accent and white text in the pane being used, and with a visible grey when another pane is in use, e.g. `a selected folder turning from blue to grey when the user clicks into the message list`.
 - Keep the selected row highlighted when it drives a detail pane, and only flash it when it opens a new screen, e.g. `a highlighted message beside its open text`.
+- Hide a row's secondary actions until hover, focus or selection, or put them in one overflow menu. Never show edit, duplicate, share and delete buttons on every idle row, e.g. `action icons that appear on hover or keyboard focus beside one overflow menu`.
 - Use an information button only to show details about the row, and a chevron only to open the next level, e.g. `a chevron on "Notifications" in settings`.
-- Let a click on a table's column heading sort it, and a second click reverse the order, e.g. `"Amount" sorted high to low, then low to high`.
+- Sort a table by a click on its column heading and reverse the order on a second click, e.g. `"Amount" sorted high to low, then low to high`.
 
 ## Loading and progress
 
@@ -81,7 +82,7 @@ Apply these rules whenever choosing or building an overlay, menu, list, app navi
 
 Apply these to widgets, live status cards and dashboard summary tiles.
 
-- Show one idea per small tile, and add related detail as the tile grows. Never enlarge the same content to fill the space, e.g. `today's temperature when small, and the week when large`.
+- Show one idea per small tile and add related detail as the tile grows. Never enlarge the same content to fill the space, e.g. `today's temperature when small, and the week when large`.
 - Use a 16 margin, text of 11 or larger, and inner corners that follow the tile's own corners, e.g. `an inner chart with a radius of 8 inside a 24 radius tile with 16 padding`.
 - Open the exact item when the tile is pressed, e.g. `a delivery tile that opens that order`.
 - Make the tile work in one colour, without relying on hue, e.g. `up and down shown by arrows as well as green and red`.
