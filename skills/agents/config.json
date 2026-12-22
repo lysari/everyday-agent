@@ -1,5 +1,6 @@
 {
   "thinking": true,
+  "design": true,
   "comments": "none",
   "maxConcurrentWorkers": "auto"
 }

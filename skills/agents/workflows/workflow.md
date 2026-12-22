@@ -18,7 +18,7 @@ A small fix (edits one existing file and creates no file) still goes to a sub-ag
 
 ### Stage 1: Scope
 
-1. Resolve the thinking setting (`thinking/rules.md` → "On or off"). When off, go to step 2. When on, answer the questions in `thinking/rules.md` from the request and write the goal and kinds of user into every brief. Then spawn one read-only sub-agent (`Explore` in Claude Code) to list every place the change shows up (using matching `thinking/domains/*.md`) and what each kind of user sees there today; skip this sub-agent for a small fix or a request that names every place it changes. Show the user the goal and kinds of user in one or two lines before dispatching (in the same message as the feature list or places to confirm when there is one; skip for a small fix). Wait for a reply only when that message asks the user to pick or confirm something; if the user corrects the goal later, send the correction to every running sub-agent.
+1. Resolve the thinking setting (`thinking/rules.md` → "On or off") and the design setting (`SKILL.md` → "Rules"). When thinking is off, go to step 2. When thinking is on, answer the questions in `thinking/rules.md` from the request and write the goal and kinds of user into every brief. Then spawn one read-only sub-agent (`Explore` in Claude Code) to list every place the change shows up (using matching `thinking/domains/*.md`) and what each kind of user sees there today; skip this sub-agent for a small fix or a request that names every place it changes. Show the user the goal and kinds of user in one or two lines before dispatching (in the same message as the feature list or places to confirm when there is one; skip for a small fix). Wait for a reply only when that message asks the user to pick or confirm something; if the user corrects the goal later, send the correction to every running sub-agent.
 2. When the request asks to build a page, screen, feature, or module without listing its parts, propose the feature list and wait for the user's pick (`coding/references/change-scope.md` → "Confirm the feature list first"). Write the list from the request and step 1 alone; read no code. When thinking is on, give each place from step 1 its own item; with no feature list, if step 1 found places beyond what the user named, list them to confirm before dispatching.
 3. Split a multi-part request into sequential tasks. Put only the picked items in each brief's "Done means". When thinking is on, add the kinds of user who must see a sensible result in each place, name the matching `thinking/domains/` files in each brief, and check that each task leaves the app making sense to its users and the tasks together finish the goal.
 
@@ -30,6 +30,7 @@ Spawn a sub-agent (`invoke_subagent` with `TypeName: "self"` in Antigravity, `Ag
 You are an ephemeral task worker running under everyday-agent.
 Task: <EXPLICIT_DESCRIPTION_OF_THE_TASK>
 Thinking: <on|off>. When off, skip every instruction starting with "When thinking is on".
+Design: <on|off>. When off, read no file under design/ and skip every instruction starting with "When design is on".
 Comments: <none|natural|documented|full>. Comment at this level, as coding/references/code-structure.md → "Comment level" says.
 Goal: <THE_GOAL_BEHIND_THE_REQUEST>
 Users: <EACH_KIND_OF_USER_THE_TASK_AFFECTS>
@@ -40,7 +41,7 @@ Build only these items; put any other ideas under "Suggested, not built".
 === MANDATORY FIRST ACTION ===
 Before planning, searching, or writing code, call read_file on:
 1. <EVERYDAY_AGENT_DIR>/workflows/use.md
-2. <EVERYDAY_AGENT_DIR>/coding/rules.md, matching <EVERYDAY_AGENT_DIR>/coding/frameworks/<fw>/rules.md files, and when Thinking is on, <EVERYDAY_AGENT_DIR>/thinking/rules.md plus the named thinking/domains/ files.
+2. <EVERYDAY_AGENT_DIR>/coding/rules.md, matching <EVERYDAY_AGENT_DIR>/coding/frameworks/<fw>/rules.md files, when Design is on and UI or styles are touched, <EVERYDAY_AGENT_DIR>/design/rules.md, and when Thinking is on, <EVERYDAY_AGENT_DIR>/thinking/rules.md plus the named thinking/domains/ files.
 Confirm in your first response: "SKILL LOADED: everyday-agent use.md + [other files]"
 
 === EXECUTION & REPORT ===
