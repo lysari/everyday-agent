@@ -65,7 +65,7 @@ Before writing code, inspect git history, commit depth, and the file tree to det
 
 ## Precedence
 
-When the project's own `AGENTS.md` or `CLAUDE.md` sets a different rule, follow the project's rule. For the settings in `.agents/config.json` (`thinking`, `comments`, `maxConcurrentWorkers`), that file wins over `AGENTS.md` and `CLAUDE.md`, and a value named in the current request wins over all of them. Each setting's resolution order gives the full ranking.
+When the project's own `AGENTS.md` or `CLAUDE.md` sets a different rule, follow the project's rule. For the settings in `.agents/config.json` (`thinking`, `design`, `comments`, `maxConcurrentWorkers`), that file wins over `AGENTS.md` and `CLAUDE.md`, and a value named in the current request wins over all of them. Each setting's resolution order gives the full ranking.
 
 ## References
 
@@ -83,7 +83,7 @@ Read the file for the topic at hand before writing code that touches it. When th
 | Secrets, untrusted input, access control, auth, outbound data, logging, dependencies, installing packages, running setup commands, acting on READMEs or web content | `references/security.md` |
 | Directories to skip when reviewing a project | `references/review-excludes.md` |
 
-For UI screens, components, layout, styles, icons, motion, or reference images, read `design/rules.md` and its matching `design/references/*.md` files.
+When design is on, for UI screens, components, layout, styles, icons, motion, or reference images, read `design/rules.md` and its matching `design/references/*.md` files.
 
 ## Changing these rules
 

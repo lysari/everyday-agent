@@ -1,0 +1,88 @@
+# App Components
+
+Apply these rules whenever choosing or building an overlay, menu, list, app navigation, toolbar, loading state, chart, or glanceable tile. Sizes per device are in `references/platforms.md`.
+
+## Choosing an overlay
+
+| Need | Use |
+|------|-----|
+| A problem or a serious, unexpected loss that needs a decision now | Alert |
+| Choices that follow an action the user just started | Action sheet (a small choice dialog on wide screens) |
+| Commands the user asks to see | Menu |
+| Commands for one item | Context menu |
+| A few related controls or details, on a wide screen | Popover |
+| One short, separate task | Sheet |
+| Controls used repeatedly while watching the result | Side panel that does not block the page |
+| A long or immersive task | Full screen |
+| A way back from an action that just finished | Undo banner |
+
+- Show one overlay at a time. Close the first before opening the next, and let only an alert, or the question about discarding typed work, appear above another overlay, e.g. `a popover closes when another toolbar button opens its own`.
+- On a narrow screen, show a popover's content as a sheet, e.g. `filter options in a popover on a desktop and a bottom sheet on a phone`.
+- Do not ask for confirmation of a common action that can be undone, e.g. `deleting a message offers undo and shows no alert`.
+- Show the undo banner at the bottom, above any tab bar, with the item's name and one "Undo" button. Keep undo available another way after the banner goes, e.g. `"Deleted 'Buy paint'" with "Undo", and a recently deleted list`.
+- Never show an alert at launch or for information that needs no decision. Put it in the page, e.g. `an "Offline" line above the list`.
+
+## Alerts and action sheets
+
+- Title an alert with what happened or will happen, and name each button with a verb. Use "OK" only when there is nothing to decide, e.g. `"Delete 3 photos?" with "Delete" and "Cancel"`.
+- Put the most likely button last in a row or first in a stack, and always include "Cancel" beside a destructive choice, e.g. `"Cancel" then "Save" from left to right`.
+- Never give a destructive button the main filled style or make it the default for the Return key, e.g. `"Delete" in red text while "Cancel" stays a plain button`.
+- In an action sheet, put the destructive choice at the top in the destructive colour and "Cancel" at the bottom, with at most four buttons on a small screen, e.g. `"Delete draft", "Save draft", "Cancel"`.
+
+## Sheets and popovers
+
+- Title a sheet with its task, and give it "Cancel" and "Done" or a close button. Ask before closing when typed work would be lost, e.g. `swiping down on an edited form offers "Discard changes"`.
+- On a phone, let a sheet rest at half height and full height, show a grab handle, and close with a swipe down, e.g. `a share sheet opening at half height`.
+- Point a popover at the control that opened it, never cover that control, and save its changes when the user clicks outside, e.g. `an event's time edited in place and kept on dismiss`.
+
+## Menus
+
+- List the most used items first, in groups split by separators, with submenus one level deep and about five items at most, e.g. `"Copy", "Paste" and "Duplicate" above a separator`.
+- Give every item in a group an icon or none of them, and end a label with "…" when the action asks for more input, e.g. `"Rename…"`.
+- Dim an unavailable item in a normal menu, and leave it out of a context menu, e.g. `a dimmed "Paste" in the Edit menu and no "Paste" in the context menu`.
+- Keep a context menu short, in at most three groups, with destructive items last. Make each of its commands available somewhere visible too, e.g. `"Archive" in both the row's context menu and the detail toolbar`.
+
+## App navigation
+
+- Use a bottom tab bar on a phone for three to five main areas, and turn it into a sidebar or top tabs on a wide window, e.g. `the same four areas as tabs on a phone and a sidebar on a desktop`.
+- Use tabs to move between areas and a toolbar to act on the current view. Never mix the two, e.g. `"Library" is a tab and "Add" is a toolbar button`.
+- Give each tab an icon and a one-word label, keep every tab visible and enabled, and explain an empty area inside it, e.g. `an empty "Saved" tab that says how to save something`.
+- Limit a sidebar to two levels and let people hide it. Show deeper levels as a list pane between the sidebar and the detail, e.g. `folders, then messages, then the message`.
+- Keep a badge for something that needs attention now, e.g. `a red count for unread messages, never for a new feature`.
+
+## Toolbars and buttons
+
+- Group toolbar items by function into at most three groups, with navigation first and the one main action alone at the end, e.g. `back, then edit tools, then a filled "Done"`.
+- Keep a text button in its own group, away from icon buttons, e.g. `"Select" separated from the share icon`.
+- Title a screen with what it shows. Never title it with the app's name, e.g. `"Invoices"`.
+- Make buttons that offer alternatives the same size and mark the preferred one by style, e.g. `a filled "Continue" and a grey "Not now" with equal widths`.
+- Show progress inside the button that started a slow action and keep its width, e.g. `"Pay" becoming a spinner with "Paying…"`.
+
+## Lists
+
+- Keep row text to a title and one short detail, and cut long names in the middle when their end matters, e.g. `"Report-2026…final.pdf"`.
+- Fill the selected row with the accent and white text in the pane being used, and with a visible grey when another pane is in use, e.g. `a selected folder turning from blue to grey when the user clicks into the message list`.
+- Keep the selected row highlighted when it drives a detail pane, and only flash it when it opens a new screen, e.g. `a highlighted message beside its open text`.
+- Use an information button only to show details about the row, and a chevron only to open the next level, e.g. `a chevron on "Notifications" in settings`.
+- Let a click on a table's column heading sort it, and a second click reverse the order, e.g. `"Amount" sorted high to low, then low to high`.
+
+## Loading and progress
+
+- Show the page's structure or older content at once and fill it in as data arrives. Never hold a blank screen, e.g. `placeholder rows shaped like the real rows`.
+- Use a bar when the end is known and a spinner when it is not, keep one style from start to finish, and keep it moving, e.g. `an upload bar from 0 to 100%`.
+- Name the work in words that inform, and let people cancel it when that is safe, e.g. `"Uploading 4 of 12 photos" with "Cancel", never "Loading"`.
+
+## Charts
+
+- Write the chart's main message as text above it, and make the data stronger than its axes and gridlines, e.g. `"You slept 40 minutes more this week" over pale gridlines`.
+- Start a bar chart's axis at zero, label ticks with a familiar sequence, and separate touching colours with a gap, e.g. `ticks at 0, 5, 10 and stacked bars with a 1-wide gap`.
+
+## Glanceable tiles
+
+Apply these to widgets, live status cards and dashboard summary tiles.
+
+- Show one idea per small tile, and add related detail as the tile grows. Never enlarge the same content to fill the space, e.g. `today's temperature when small, and the week when large`.
+- Use a 16 margin, text of 11 or larger, and inner corners that follow the tile's own corners, e.g. `an inner chart with a radius of 8 inside a 24 radius tile with 16 padding`.
+- Open the exact item when the tile is pressed, e.g. `a delivery tile that opens that order`.
+- Make the tile work in one colour, without relying on hue, e.g. `up and down shown by arrows as well as green and red`.
+- End a live status card when its event ends, and update it only when something changed, e.g. `a delivery card that disappears after arrival`.

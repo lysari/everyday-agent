@@ -188,7 +188,7 @@ Use when two tasks **must** modify distinct functions or sections of the exact s
 
 ### Stage 1: Fast Scoping & Dependency Partitioning
 
-1. Resolve the thinking setting and the comment level, as the router `SKILL.md` → "Rules" says. When thinking is on, follow `workflows/workflow.md` Stage 1 step 1 for the goal, the kinds of user, and the places the change shows up. Then analyze the user's request and map out target modules and file boundaries. When the request does not list the parts to build, confirm the feature list first, as `coding/references/change-scope.md` → "Confirm the feature list first" says, and map only the picked items to modules.
+1. Resolve the thinking setting, the design setting and the comment level, as the router `SKILL.md` → "Rules" says. When thinking is on, follow `workflows/workflow.md` Stage 1 step 1 for the goal, the kinds of user, and the places the change shows up. Then analyze the user's request and map out target modules and file boundaries. When the request does not list the parts to build, confirm the feature list first, as `coding/references/change-scope.md` → "Confirm the feature list first" says, and map only the picked items to modules.
 2. List each module's dependencies (the other modules whose code it imports or calls) and state them in the plan. A module with no dependencies is ready to start; the rest wait in the queue until every module they depend on is merged. If two modules depend on each other, combine them into one module or move the shared part into Wave 0.
 3. Check if shared contracts (types, schemas, database models) or shared dependencies (npm packages) are required:
    - If **yes**: Schedule **Wave 0 (Contract Freeze)**.
@@ -336,6 +336,7 @@ Working directory: <ABSOLUTE_WORKTREE_PATH>
 Branch: agent/<MODULE_NAME>
 Integration branch: feat/<EPIC_NAME>
 Thinking: <on|off>. When off, skip every instruction starting with "When thinking is on".
+Design: <on|off>. When off, read no file under design/ and skip every instruction starting with "When design is on".
 Comments: <none|natural|documented|full>. Comment at this level, as coding/references/code-structure.md → "Comment level" says.
 Goal: <THE_GOAL_BEHIND_THE_REQUEST>
 Users: <EACH_KIND_OF_USER_THE_MODULE_AFFECTS>
@@ -348,7 +349,7 @@ Forbidden Files: ALL files outside your allowed boundaries. DO NOT edit shared c
 Before planning or writing code, you MUST:
 1. Run `cd <ABSOLUTE_WORKTREE_PATH> && git rev-parse --show-toplevel && git branch --show-current`. If the output is not your working directory and branch, stop and report it without editing anything.
 2. Call read_file on <EVERYDAY_AGENT_DIR>/workflows/use.md.
-3. Call read_file on <EVERYDAY_AGENT_DIR>/coding/rules.md, matching <EVERYDAY_AGENT_DIR>/coding/frameworks/<fw>/rules.md files, and when Thinking is on, <EVERYDAY_AGENT_DIR>/thinking/rules.md plus the named thinking/domains/ files.
+3. Call read_file on <EVERYDAY_AGENT_DIR>/coding/rules.md, matching <EVERYDAY_AGENT_DIR>/coding/frameworks/<fw>/rules.md files, when Design is on and UI or styles are touched, <EVERYDAY_AGENT_DIR>/design/rules.md, and when Thinking is on, <EVERYDAY_AGENT_DIR>/thinking/rules.md plus the named thinking/domains/ files.
 4. Confirm in your first message: "SKILL LOADED: everyday-agent use.md + [other files] (Module: <MODULE_NAME>)".
 
 === STAY IN YOUR WORKTREE ===
