@@ -39,6 +39,7 @@ Give each card one surface, by what it holds.
 - Give every card in a row the same height and corner radius, and make a wide card exactly two columns plus the gap, e.g. `372-wide tiles with a 20 gap and a 764-wide tile in the same row`.
 - Keep the gap between cards smaller than the padding inside them, e.g. `a 20 gap with 32 padding`.
 - Centre an object with clear space around it, or let it run off the bottom edge and be clipped. Never let it stop just short of an edge, e.g. `a tall screen mock-up that bleeds off the card's bottom edge`.
+- When a decorative mark runs off a card's corner, push it past both edges by the same amount, about a third of its size, at 8% to 15% opacity behind the text. Never let the two edges cut it by different amounts, e.g. `a 120 mark set 40 past the top edge and 40 past the right edge at 11% opacity`.
 - In a scrolling card row, line the first card up with the page's content edge, let the viewport edge cut the last visible card, and add previous and next buttons, e.g. `three full cards and a slice of the fourth`.
 
 ## Text
