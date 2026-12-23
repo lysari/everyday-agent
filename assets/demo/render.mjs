@@ -22,7 +22,7 @@ const GIF_FRAMES_PER_SECOND = 20;
 const BROWSER_COUNT = 6;
 const FILM_FOLDER = dirname(fileURLToPath(import.meta.url));
 const ASSETS_FOLDER = dirname(FILM_FOLDER);
-const DEMO_FORMAT = { videoQuality: ['-crf', '19'], gifWidth: 960, gifScaler: 'lanczos', gifColours: 200, gifDither: 'bayer:bayer_scale=5' };
+const DEMO_FORMAT = { videoQuality: ['-crf', '19'], gifWidth: 800, gifScaler: 'area', gifColours: 200, gifDither: 'none' };
 const WORKFLOW_FORMAT = { videoQuality: ['-crf', '26', '-aq-mode', '3'], gifWidth: 800, gifScaler: 'area', gifColours: 128, gifDither: 'none' };
 
 function runFfmpeg(options) {
