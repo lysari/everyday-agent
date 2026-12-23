@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo.gif" width="820" alt="everyday-agent demo: auto-routed workflow, fresh sub-agent, in-place diff, and automated review gate">
+  <a href="assets/demo.mp4"><img src="assets/demo.gif" width="820" alt="everyday-agent demo film: prompts become a colourful icon set, a screenshot rebuilt in code and checked cell by cell, a settings page made only from the picked features, a login change edited in place and reviewed until every rule passes, and a saved rule that corrects a later export"></a>
 </p>
 
 ---

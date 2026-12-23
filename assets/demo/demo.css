@@ -1,0 +1,172 @@
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--backdrop-title);
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+text {
+  fill: var(--text);
+  font-family: var(--font-sans);
+  white-space: pre;
+}
+
+.surface { fill: var(--surface); }
+.success { fill: var(--success); }
+.danger { fill: var(--danger); }
+.danger-tint { fill: var(--danger-tint); }
+
+.amber-pale { fill: var(--icon-amber-pale); }
+.amber-fill { fill: var(--icon-amber); }
+.amber-light-fill { fill: var(--icon-amber-light); }
+.blue-pale { fill: var(--icon-blue-pale); }
+.blue-fill { fill: var(--icon-blue); }
+.blue-dark { fill: var(--icon-blue-dark); }
+.violet-pale { fill: var(--icon-violet-pale); }
+.violet-dark { fill: var(--icon-violet-dark); }
+.green-light { fill: var(--icon-green-light); }
+.green { fill: var(--icon-green); }
+.red-fill { fill: var(--icon-red); }
+.red-dark { fill: var(--icon-red-dark); }
+
+.stop-amber-light { stop-color: var(--icon-amber-light); }
+.stop-amber { stop-color: var(--icon-amber); }
+.stop-amber-dark { stop-color: var(--icon-amber-dark); }
+.stop-blue-light { stop-color: var(--icon-blue-light); }
+.stop-blue { stop-color: var(--icon-blue); }
+.stop-violet-pale { stop-color: var(--icon-violet-pale); }
+.stop-violet-light { stop-color: var(--icon-violet-light); }
+.stop-violet { stop-color: var(--icon-violet); }
+.stop-violet-dark { stop-color: var(--icon-violet-dark); }
+.stop-red-pale { stop-color: var(--icon-red-pale); }
+.stop-red-pale-deep { stop-color: var(--icon-red-pale-deep); }
+.stop-red-light { stop-color: var(--icon-red-light); }
+.stop-red { stop-color: var(--icon-red); }
+
+.lock-shackle {
+  fill: none;
+  stroke: var(--icon-violet-dark);
+  stroke-width: 4;
+}
+
+.ring { fill: var(--surface); }
+.ring-edge { stroke: var(--surface); }
+
+.mark {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.plant-paper { fill: var(--plant-paper); }
+.plant-wall { fill: var(--plant-wall); }
+.plant-table { fill: var(--plant-table); }
+.plant-sun { fill: var(--plant-sun); }
+.plant-sun-ring { fill: var(--plant-sun-ring); }
+.plant-leaf { fill: var(--plant-leaf); }
+.plant-leaf-light { fill: var(--plant-leaf-light); }
+.plant-leaf-mid { fill: var(--plant-leaf-mid); }
+.plant-leaf-dark { fill: var(--plant-leaf-dark); }
+.plant-pot { fill: var(--plant-pot); }
+.plant-pot-mark { fill: var(--plant-pot-mark); }
+.plant-shade-tile { fill: var(--plant-shade-tile); }
+.plant-heat-tile { fill: var(--plant-heat-tile); }
+.plant-week-tile { fill: var(--plant-week-tile); }
+.plant-name { font-size: 84px; font-weight: 700; }
+.plant-task { fill: var(--text-muted); font-size: 48px; }
+.plant-fact { font-size: 48px; font-weight: 600; text-anchor: middle; }
+
+.vein {
+  fill: none;
+  stroke: var(--plant-leaf-light);
+  stroke-width: 15;
+}
+
+.prompt-line { font-size: 80px; font-weight: 600; }
+.prompt-small { font-size: 42px; font-weight: 600; }
+.caret { fill: var(--text-link); }
+.send-idle { fill: var(--control-idle); }
+.send-ready { fill: var(--control); }
+
+.arrow {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.caption-title { font-size: 54px; font-weight: 700; }
+.caption-detail { font-size: 42px; }
+.caption-end { text-anchor: end; }
+
+.tile-label { font-size: 57px; font-weight: 600; text-anchor: middle; }
+
+.divider-line { fill: var(--control); }
+
+.group-label { font-size: 56px; font-weight: 700; text-anchor: end; }
+.row-number { font-size: 60px; font-weight: 700; text-anchor: middle; }
+.row-label { font-size: 60px; font-weight: 600; }
+.row-box { fill: var(--surface); }
+.row-check { fill: none; stroke: var(--control-idle); stroke-width: 6; }
+.row-check-on { fill: var(--control-selected); }
+.row-tick { fill: none; stroke: var(--surface); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.pointer { fill: var(--control); stroke: var(--surface); stroke-width: 6; stroke-linejoin: round; }
+
+.night-text { fill: color-mix(in srgb, var(--text-on-dark) calc(var(--night, 0) * 100%), var(--text)); }
+.night-muted { fill: color-mix(in srgb, var(--control-idle) calc(var(--night, 0) * 100%), var(--text-muted)); }
+.night-surface { fill: color-mix(in srgb, var(--surface-night) calc(var(--night, 0) * 100%), var(--surface)); }
+.night-field { fill: color-mix(in srgb, var(--control-night) calc(var(--night, 0) * 100%), var(--divider)); }
+.night-track { fill: color-mix(in srgb, var(--success) calc(var(--night, 0) * 100%), var(--control-idle)); }
+
+.night-backdrop { fill: var(--backdrop-night); }
+.night-page { --night: 1; }
+
+.page-title { font-size: 104px; font-weight: 700; }
+.page-value { font-size: 52px; text-anchor: end; }
+.page-button { font-size: 48px; font-weight: 600; text-anchor: middle; }
+
+.code text { font-family: var(--font-mono); font-size: 47px; font-weight: 500; }
+.keyword { fill: var(--text-keyword); }
+.name { fill: var(--text-link); }
+
+.cell-glass { fill: var(--surface); opacity: 0.45; }
+.check-label { font-size: 46px; font-weight: 600; }
+.check-idle { fill: var(--divider); }
+
+.status-mark {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.status-mark-large { stroke-width: 20; }
+
+.rules-title { font-size: 80px; font-weight: 700; }
+.rule-label { font-size: 60px; font-weight: 600; }
+.export text { font-family: var(--font-mono); font-size: 74px; font-weight: 600; }
+
+.film-title { font-size: 216px; font-weight: 700; letter-spacing: -3px; text-anchor: middle; }
+.film-line { fill: var(--text-muted); font-size: 76px; font-weight: 500; text-anchor: middle; }
+.film-agents { font-size: 52px; font-weight: 600; text-anchor: middle; }
