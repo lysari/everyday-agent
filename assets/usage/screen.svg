@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="title">
+  <title id="title">Browser window</title>
+
+  <style>
+    .teal-pale { fill: #b4efea; }
+    .teal-light { stop-color: #4ad6cb; }
+    .teal { stop-color: #03a9b6; }
+    .teal-dark { fill: #03697b; }
+  </style>
+
+  <defs>
+    <linearGradient id="screen-window" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="teal-light"/>
+      <stop offset="1" class="teal"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="4" width="28" height="24" rx="4" fill="url(#screen-window)"/>
+  <path d="M2 8a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v3H2Z" class="teal-dark"/>
+  <circle cx="6.5" cy="7.5" r="1.3" class="teal-pale"/>
+  <circle cx="11" cy="7.5" r="1.3" class="teal-pale"/>
+  <rect x="5.5" y="14" width="6" height="11" rx="1.5" class="teal-dark"/>
+  <rect x="14" y="14" width="12.5" height="4.5" rx="1.5" class="teal-pale"/>
+  <rect x="14" y="21" width="12.5" height="4" rx="1.5" class="teal-pale"/>
+</svg>

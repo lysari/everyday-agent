@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="title">
+  <title id="title">Clipboard checklist</title>
+
+  <style>
+    .blue-light { stop-color: #4eb2f1; }
+    .blue { stop-color: #397be9; }
+    .blue-pale { fill: #c0e8fd; }
+    .blue-dark { fill: #284ba4; }
+    .check { fill: none; stroke: #14a75b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <defs>
+    <linearGradient id="review-board" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="blue-light"/>
+      <stop offset="1" class="blue"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="24" height="27" rx="4" fill="url(#review-board)"/>
+  <rect x="7.5" y="8" width="17" height="19.500" rx="2" class="blue-pale"/>
+  <rect x="11" y="1.500" width="10" height="6" rx="2.500" class="blue-dark"/>
+  <path d="M10 14l1.700 1.700 3-3.200M10 21.500l1.700 1.700 3-3.200" class="check"/>
+  <rect x="17" y="13" width="5" height="2.200" rx="1.100" class="blue-dark"/>
+  <rect x="17" y="20.500" width="5" height="2.200" rx="1.100" class="blue-dark"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="title">
+  <title id="title">Three stacked blocks</title>
+
+  <style>
+    .violet-top { fill: #bd99f2; }
+    .violet { fill: #8b61e3; }
+    .violet-dark { fill: #5c37b8; }
+    .teal-top { fill: #4ad6cb; }
+    .teal { fill: #03a9b6; }
+    .teal-dark { fill: #03697b; }
+    .blue-top { fill: #4eb2f1; }
+    .blue { fill: #397be9; }
+    .blue-dark { fill: #284ba4; }
+  </style>
+
+  <path d="M16 2l7 3.500-7 3.500-7-3.500Z" class="violet-top"/>
+  <path d="M9 5.500 16 9v8l-7-3.500Z" class="violet"/>
+  <path d="M23 5.500 16 9v8l7-3.500Z" class="violet-dark"/>
+
+  <path d="M8.500 14.500l7 3.500-7 3.500-7-3.500Z" class="teal-top"/>
+  <path d="M1.500 18l7 3.500v8l-7-3.500Z" class="teal"/>
+  <path d="M15.500 18l-7 3.500v8l7-3.500Z" class="teal-dark"/>
+
+  <path d="M23.500 14.500l7 3.500-7 3.500-7-3.500Z" class="blue-top"/>
+  <path d="M16.500 18l7 3.500v8l-7-3.500Z" class="blue"/>
+  <path d="M30.500 18l-7 3.500v8l7-3.500Z" class="blue-dark"/>
+</svg>

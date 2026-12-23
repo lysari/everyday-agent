@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 236" width="600" height="236" role="img" aria-labelledby="title">
+  <title id="title">Illustration of a UI clone: a source screenshot, the rebuilt screen, and the rebuild checked against the screenshot on a grid</title>
+
+  <style>
+    .canvas { fill: #f0f4f9; }
+    .surface { fill: #ffffff; }
+    .label { fill: #171d29; font: 600 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; text-anchor: middle; }
+    .line-strong { fill: #5c6372; }
+    .line-soft { fill: #cbd0db; }
+    .arrow { fill: none; stroke: #5c6372; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .crop { fill: none; stroke: #397be9; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .grid { fill: none; stroke: #14a75b; stroke-width: 1; opacity: .55; }
+    .ring { fill: #f0f4f9; }
+    .mark { fill: none; stroke: #ffffff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    .blue { fill: #397be9; }
+    .blue-light { fill: #4eb2f1; }
+    .blue-pale { fill: #c0e8fd; }
+    .amber { fill: #fbc044; }
+    .violet { fill: #8b61e3; }
+    .green { fill: #14a75b; }
+
+    @media (prefers-color-scheme: dark) {
+      .canvas, .ring { fill: #111620; }
+      .surface { fill: #202634; }
+      .label { fill: #eff2f7; }
+      .line-strong { fill: #aab1c0; }
+      .line-soft { fill: #474e5e; }
+      .arrow { stroke: #aab1c0; }
+      .mark { stroke: #202634; }
+    }
+  </style>
+
+  <defs>
+    <symbol id="screen" viewBox="0 0 132 112">
+      <circle cx="10" cy="10" r="9" class="violet"/>
+      <rect x="25" y="3" width="48" height="6" rx="3" class="line-strong"/>
+      <rect x="25" y="13" width="32" height="5" rx="2.5" class="line-soft"/>
+      <rect x="100" y="3" width="32" height="14" rx="7" class="blue"/>
+
+      <rect x="0" y="27" width="132" height="58" rx="8" class="canvas"/>
+      <rect x="10" y="59" width="14" height="18" rx="3" class="blue-pale"/>
+      <rect x="35" y="47" width="14" height="30" rx="3" class="blue-light"/>
+      <rect x="59" y="54" width="14" height="23" rx="3" class="blue-pale"/>
+      <rect x="84" y="36" width="14" height="41" rx="3" class="blue"/>
+      <rect x="108" y="44" width="14" height="33" rx="3" class="amber"/>
+
+      <rect x="0" y="92" width="63" height="20" rx="6" class="canvas"/>
+      <rect x="8" y="99" width="34" height="6" rx="3" class="line-soft"/>
+      <rect x="69" y="92" width="63" height="20" rx="6" class="canvas"/>
+      <rect x="77" y="99" width="42" height="6" rx="3" class="line-soft"/>
+    </symbol>
+  </defs>
+
+  <rect width="600" height="236" rx="22" class="canvas"/>
+
+  <rect x="16" y="16" width="160" height="160" rx="16" class="surface"/>
+  <use href="#screen" x="30" y="47" width="132" height="112"/>
+  <path d="M24 44V32q0-6 6-6h12M150 26h12q6 0 6 6v12M168 156v6q0 6-6 6h-12M42 168H30q-6 0-6-6v-6" class="crop"/>
+  <text x="96" y="212" class="label">Screenshot</text>
+
+  <path d="M188 96h20M201 89l7 7-7 7" class="arrow"/>
+
+  <rect x="220" y="16" width="160" height="160" rx="16" class="surface"/>
+  <circle cx="236" cy="31" r="4" class="line-soft"/>
+  <circle cx="249" cy="31" r="4" class="line-soft"/>
+  <circle cx="262" cy="31" r="4" class="line-soft"/>
+  <use href="#screen" x="234" y="47" width="132" height="112"/>
+  <text x="300" y="212" class="label">Rebuilt</text>
+
+  <path d="M392 96h20M405 89l7 7-7 7" class="arrow"/>
+
+  <rect x="424" y="16" width="160" height="160" rx="16" class="surface"/>
+  <use href="#screen" x="438" y="47" width="132" height="112"/>
+  <path d="M438 47h132v112H438ZM460 47v112M482 47v112M504 47v112M526 47v112M548 47v112M438 69.4h132M438 91.8h132M438 114.2h132M438 136.6h132" class="grid"/>
+  <circle cx="570" cy="164" r="22" class="ring"/>
+  <circle cx="570" cy="164" r="17" class="green"/>
+  <path d="M562 164.500l5.500 5.500 10.500-11" class="mark"/>
+  <text x="504" y="212" class="label">Verified</text>
+</svg>
