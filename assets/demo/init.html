@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>everyday-agent init film</title>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="object-icons.js"></script>
+  <script defer src="stage.js"></script>
+  <script defer src="prompt.js"></script>
+  <script defer src="scenes/title.js"></script>
+  <script defer src="scenes/init.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="everyday-agent init film">
+  <defs>
+    <linearGradient id="layers-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="stop-blue-light"/>
+      <stop offset="1" class="stop-blue"/>
+    </linearGradient>
+    <linearGradient id="tag-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="stop-green-light"/>
+      <stop offset="1" class="stop-green"/>
+    </linearGradient>
+    <linearGradient id="toolbox-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="stop-coral-light"/>
+      <stop offset="1" class="stop-coral"/>
+    </linearGradient>
+
+    <symbol id="layers" viewBox="0 0 32 32">
+      <path d="M16 14.5 29.5 21.5 16 28.5 2.5 21.5Z" class="blue-dark layers-edge-dark"/>
+      <path d="M16 9 29.5 16 16 23 2.5 16Z" class="blue-pale layers-edge-pale"/>
+      <path d="M16 3.5 29.5 10.5 16 17.5 2.5 10.5Z" fill="url(#layers-top)"/>
+    </symbol>
+    <symbol id="tree" viewBox="0 0 32 32">
+      <path d="M16 11V17M7 22V17H25V22" class="tree-line"/>
+      <rect x="9.5" y="3" width="13" height="9" rx="2.4" class="amber-fill"/>
+      <rect x="9.5" y="3" width="13" height="4" rx="2" class="amber-light-fill"/>
+      <rect x="2" y="20" width="11" height="9" rx="2.4" fill="url(#rule-cover)"/>
+      <rect x="4.3" y="23.4" width="6.4" height="2" rx="1" class="violet-pale"/>
+      <rect x="19" y="20" width="11" height="9" rx="2.4" fill="url(#rule-cover)"/>
+      <rect x="21.3" y="23.4" width="6.4" height="2" rx="1" class="violet-pale"/>
+    </symbol>
+    <symbol id="tag" viewBox="0 0 32 32">
+      <path d="M3 5.8A2.8 2.8 0 0 1 5.8 3h9.6a3 3 0 0 1 2.1.9l10.7 10.7a3 3 0 0 1 0 4.2l-9.4 9.4a3 3 0 0 1-4.2 0L3.9 17.5a3 3 0 0 1-.9-2.1Z" fill="url(#tag-body)"/>
+      <circle cx="9" cy="9" r="3.6" class="green-dark"/>
+      <circle cx="9" cy="9" r="2" class="surface"/>
+      <rect x="12.5" y="16" width="12" height="2.4" rx="1.2" class="surface" transform="rotate(-45 18.5 17.2)"/>
+    </symbol>
+    <symbol id="toolbox" viewBox="0 0 32 32">
+      <path d="M11 10V7.2A2.7 2.7 0 0 1 13.7 4.5h4.6A2.7 2.7 0 0 1 21 7.2V10" class="toolbox-handle"/>
+      <path d="M2.5 17V13a4 4 0 0 1 4-4h19a4 4 0 0 1 4 4V17Z" class="coral-dark"/>
+      <path d="M2.5 17h27v8.5a2.5 2.5 0 0 1-2.5 2.5H5a2.5 2.5 0 0 1-2.5-2.5Z" fill="url(#toolbox-body)"/>
+      <rect x="12.5" y="14.5" width="7" height="7" rx="1.8" class="amber-light-fill"/>
+      <rect x="14.8" y="17" width="2.4" height="2.4" rx=".8" class="coral-dark"/>
+    </symbol>
+    <symbol id="terminal" viewBox="0 0 32 32">
+      <path d="M2.5 9h27v15.5A3.5 3.5 0 0 1 26 28H6a3.5 3.5 0 0 1-3.5-3.5Z" class="night-backdrop"/>
+      <path d="M2.5 10.5V7.5A3.5 3.5 0 0 1 6 4h20a3.5 3.5 0 0 1 3.5 3.5v3Z" class="violet-dark"/>
+      <circle cx="6.5" cy="7.3" r="1.2" class="amber-light-fill"/>
+      <circle cx="10.3" cy="7.3" r="1.2" class="green-light"/>
+      <path d="M7.5 15.2 11.5 19 7.5 22.8M15.5 22.8H22" class="terminal-mark"/>
+    </symbol>
+    <symbol id="badge-moved" viewBox="0 0 32 32">
+      <circle cx="24.5" cy="24.5" r="7" class="ring"/>
+      <circle cx="24.5" cy="24.5" r="5.5" class="blue-fill"/>
+      <path d="M21.6 23h5.6L25.7 21.5M27.4 26h-5.6L23.3 27.5" class="mark"/>
+    </symbol>
+  </defs>
+
+  <rect id="backdrop" width="1920" height="1080"/>
+
+  <g id="title">
+    <g class="title-icon" data-x="250" data-y="224" data-size="300" data-turn="-8"><use href="#folder" width="32" height="32"/></g>
+    <g class="title-icon" data-x="724" data-y="196" data-size="240" data-turn="6"><use href="#layers" width="32" height="32"/></g>
+    <g class="title-icon" data-x="1196" data-y="196" data-size="240" data-turn="-5"><use href="#tag" width="32" height="32"/></g>
+    <g class="title-icon" data-x="1670" data-y="224" data-size="280" data-turn="8"><use href="#toolbox" width="32" height="32"/></g>
+    <g class="title-icon" data-x="250" data-y="872" data-size="250" data-turn="7"><use href="#terminal" width="32" height="32"/></g>
+    <g class="title-icon" data-x="1670" data-y="872" data-size="250" data-turn="-7"><use href="#rule-book" width="32" height="32"/></g>
+    <g id="title-words"><text x="960" y="620" class="film-name">init</text></g>
+    <g id="title-line"><text x="960" y="766" class="film-line">Learns how your project works</text></g>
+    <g id="title-foot"><text x="960" y="908" class="film-foot">Then writes it down for every agent</text></g>
+  </g>
+
+  <g id="init">
+    <rect id="keep-box"/>
+    <rect id="restructure-box" class="surface"/>
+    <text id="question" x="960" y="294" class="question">Keep your structure, or change it?</text>
+    <g id="keep-words">
+      <text x="504" y="712" class="option-title">Keep current</text>
+      <text x="504" y="786" class="option-detail">Your way becomes the rule</text>
+    </g>
+    <g id="restructure-words">
+      <text x="1416" y="712" class="option-title">Restructure</text>
+      <text x="1416" y="786" class="option-detail">Follow the everyday-agent rules</text>
+    </g>
+    <g id="restructure-folder"><use href="#folder" width="32" height="32"/><use href="#badge-moved" width="32" height="32"/></g>
+
+    <text id="document-title" x="232" y="164" class="document-title">.agents/project-rules.md</text>
+    <g id="document-book"><use href="#rule-book" width="32" height="32"/></g>
+    <text class="document-row" x="232" y="274"><tspan class="document-label">Stack</tspan><tspan x="600">React, TypeScript</tspan></text>
+    <text class="document-row" x="232" y="378"><tspan class="document-label">Features</tspan><tspan x="600">src/features</tspan></text>
+    <text class="document-row" x="232" y="482"><tspan class="document-label">File names</tspan><tspan x="600">kebab-case</tspan></text>
+    <text class="document-row" x="232" y="586"><tspan class="document-label">API calls</tspan><tspan x="600">Use apiClient</tspan></text>
+    <text class="document-row" x="232" y="690"><tspan class="document-label">Tests</tspan><tspan x="600">npm test</tspan></text>
+    <text class="document-row" x="232" y="794"><tspan class="document-label">Decision</tspan><tspan x="600">Keep current</tspan></text>
+
+    <g id="folder-behind"><g data-parts-of="folder"/></g>
+    <g class="finding" data-x="64" data-y="64">
+      <rect class="finding-box surface"/>
+      <g class="finding-words">
+        <text y="262" class="finding-label">Stack</text>
+        <text y="330" class="finding-value">React, TypeScript</text>
+      </g>
+      <g class="finding-icon"><use href="#layers" width="32" height="32"/></g>
+    </g>
+    <g class="finding" data-x="1280" data-y="64">
+      <rect class="finding-box surface"/>
+      <g class="finding-words">
+        <text y="262" class="finding-label">Features</text>
+        <text y="330" class="finding-value">src/features</text>
+      </g>
+      <g class="finding-icon"><use href="#tree" width="32" height="32"/></g>
+    </g>
+    <g class="finding" data-x="64" data-y="480">
+      <rect class="finding-box surface"/>
+      <g class="finding-words">
+        <text y="262" class="finding-label">File names</text>
+        <text y="330" class="finding-value">kebab-case</text>
+      </g>
+      <g class="finding-icon"><use href="#tag" width="32" height="32"/></g>
+    </g>
+    <g class="finding" data-x="1280" data-y="480">
+      <rect class="finding-box surface"/>
+      <g class="finding-words">
+        <text y="262" class="finding-label">API calls</text>
+        <text y="330" class="finding-value">apiClient</text>
+      </g>
+      <g class="finding-icon"><use href="#toolbox" width="32" height="32"/></g>
+    </g>
+    <g class="finding" data-x="672" data-y="64">
+      <rect class="finding-box surface"/>
+      <g class="finding-words">
+        <text y="262" class="finding-label">Tests</text>
+        <text y="330" class="finding-value">npm test</text>
+      </g>
+      <g class="finding-icon"><use href="#terminal" width="32" height="32"/></g>
+    </g>
+    <g id="folder-before"><g data-parts-of="folder"/><use href="#badge-approved" width="32" height="32"/></g>
+    <path id="init-pointer" d="M0 0V78L20 60L34 92L52 84L38 53H64Z" class="pointer"/>
+
+    <rect id="directive" class="surface"/>
+    <path id="directive-link" d="M1372 476H1272" pathLength="1" class="link-line"/>
+    <path id="directive-tip" d="M34 -34L0 0L34 34" pathLength="1" class="link-line"/>
+    <g id="directive-agent"><use href="#agent" width="32" height="32"/></g>
+    <g id="directive-words">
+      <text x="1626" y="574" class="directive-title">AGENTS.md</text>
+      <text x="1626" y="640" class="directive-detail">Points to the rules</text>
+    </g>
+
+    <g id="init-prompt"><text x="72" y="132" class="prompt-line">Profile this repo</text></g>
+    <g id="read-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Reads your real files</text>
+      <text x="1856" y="1026" class="caption-detail">Your code is never changed</text>
+    </g>
+    <g id="ask-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">You decide</text>
+      <text x="1856" y="1026" class="caption-detail">It asks before it writes</text>
+    </g>
+    <g id="write-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Written down once</text>
+      <text x="1856" y="1026" class="caption-detail">How your project works</text>
+    </g>
+    <g id="point-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Every agent follows it</text>
+      <text x="1856" y="1026" class="caption-detail">You explain it only once</text>
+    </g>
+  </g>
+</svg>
+</body>
+</html>

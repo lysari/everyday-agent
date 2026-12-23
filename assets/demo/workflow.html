@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>everyday-agent workflow film</title>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="object-icons.js"></script>
+  <script defer src="stage.js"></script>
+  <script defer src="prompt.js"></script>
+  <script defer src="scenes/title.js"></script>
+  <script defer src="scenes/workflow.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="everyday-agent workflow film">
+  <defs>
+    <linearGradient id="schema-disc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="stop-blue-light"/>
+      <stop offset="1" class="stop-blue"/>
+    </linearGradient>
+    <linearGradient id="plug-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="stop-coral-light"/>
+      <stop offset="1" class="stop-coral"/>
+    </linearGradient>
+    <linearGradient id="flask-liquid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="stop-green-light"/>
+      <stop offset="1" class="stop-green"/>
+    </linearGradient>
+
+    <symbol id="schema" viewBox="0 0 32 32">
+      <g data-from="bottom">
+        <path d="M5 21v4.5c0 2.2 4.9 4 11 4s11-1.8 11-4V21Z" fill="url(#schema-disc)"/>
+        <ellipse cx="16" cy="21" rx="11" ry="4" class="blue-pale"/>
+        <circle cx="9.5" cy="26" r="1.2" class="amber-light-fill"/>
+      </g>
+      <g data-from="bottom">
+        <path d="M5 14v4.5c0 2.2 4.9 4 11 4s11-1.8 11-4V14Z" fill="url(#schema-disc)"/>
+        <ellipse cx="16" cy="14" rx="11" ry="4" class="blue-pale"/>
+        <circle cx="9.5" cy="19" r="1.2" class="amber-light-fill"/>
+      </g>
+      <g data-from="bottom">
+        <path d="M5 7v4.5c0 2.2 4.9 4 11 4s11-1.8 11-4V7Z" fill="url(#schema-disc)"/>
+        <ellipse cx="16" cy="7" rx="11" ry="4" class="blue-pale"/>
+        <circle cx="9.5" cy="12" r="1.2" class="amber-light-fill"/>
+      </g>
+    </symbol>
+    <symbol id="plug" viewBox="0 0 32 32">
+      <rect x="14" y="23" width="4" height="7" rx="1.5" class="coral-dark" data-from="top"/>
+      <path d="M6.5 12h19v4.5a9.5 9.5 0 0 1-19 0Z" fill="url(#plug-body)" data-from="top"/>
+      <rect x="9.5" y="2" width="4" height="9" rx="1.8" class="amber-fill" data-from="bottom"/>
+      <rect x="18.5" y="2" width="4" height="9" rx="1.8" class="amber-fill" data-from="bottom"/>
+      <rect x="4.5" y="9.5" width="23" height="4.5" rx="2.2" class="coral-dark" data-from="centre"/>
+    </symbol>
+    <symbol id="bolt" viewBox="0 0 32 32">
+      <path d="M19 2.5 6.5 18H15l2-4.5Z" class="bolt-upper" data-from="top"/>
+      <path d="M17 13.5h8.5L13 29.5 15 18Z" class="bolt-lower" data-from="top"/>
+    </symbol>
+    <symbol id="flask" viewBox="0 0 32 32">
+      <path d="M12 4h8v7.5l7.3 13a3.3 3.3 0 0 1-2.9 5H7.6a3.3 3.3 0 0 1-2.9-5L12 11.5Z" class="blue-pale" data-from="bottom"/>
+      <path d="M9.2 18.5h13.6l3 5.5a2.7 2.7 0 0 1-2.4 4H8.6a2.7 2.7 0 0 1-2.4-4Z" fill="url(#flask-liquid)" data-from="bottom"/>
+      <circle cx="13" cy="23.5" r="1.8" class="surface" data-from="centre"/>
+      <circle cx="18.5" cy="21.5" r="1.2" class="surface" data-from="centre"/>
+      <rect x="10" y="2.5" width="12" height="3.5" rx="1.7" class="green-dark" data-from="centre"/>
+    </symbol>
+
+    <clipPath id="sheet-outline"><rect/></clipPath>
+  </defs>
+
+  <rect id="backdrop" width="1920" height="1080"/>
+
+  <g id="title">
+    <g class="title-icon" data-x="250" data-y="224" data-size="290" data-turn="-8"><use href="#schema" width="32" height="32"/><use href="#badge-approved" width="32" height="32"/></g>
+    <g class="title-icon" data-x="724" data-y="196" data-size="250" data-turn="6"><use href="#plug" width="32" height="32"/><use href="#badge-approved" width="32" height="32"/></g>
+    <g class="title-icon" data-x="1196" data-y="196" data-size="250" data-turn="-5"><use href="#bolt" width="32" height="32"/><use href="#badge-approved" width="32" height="32"/></g>
+    <g class="title-icon" data-x="1670" data-y="224" data-size="290" data-turn="8"><use href="#flask" width="32" height="32"/><use href="#badge-approved" width="32" height="32"/></g>
+    <g class="title-icon" data-x="250" data-y="872" data-size="250" data-turn="7"><use href="#rule-book" width="32" height="32"/></g>
+    <g class="title-icon" data-x="1670" data-y="872" data-size="260" data-turn="-7"><use href="#agent" width="32" height="32"/></g>
+    <g id="title-words"><text x="960" y="620" class="film-name">workflow</text></g>
+    <g id="title-line"><text x="960" y="766" class="film-line">A fresh agent for every task</text></g>
+    <g id="title-foot"><text x="960" y="908" class="film-foot">The default for code and UI</text></g>
+  </g>
+
+  <g id="workflow">
+    <text id="main-chat" y="126" class="main-chat">Main chat</text>
+    <g class="task" data-y="184">
+      <rect class="task-box"/>
+      <circle r="36" class="check-idle"/>
+      <g class="task-words">
+        <text x="48" y="21" class="task-label">1</text>
+        <text x="124" y="21" class="task-label">Schema</text>
+      </g>
+      <text y="17" class="task-report">Review passed</text>
+    </g>
+    <g class="task" data-y="360">
+      <rect class="task-box"/>
+      <circle r="36" class="check-idle"/>
+      <g class="task-words">
+        <text x="48" y="21" class="task-label">2</text>
+        <text x="124" y="21" class="task-label">API</text>
+      </g>
+      <text y="17" class="task-report">Review passed</text>
+    </g>
+    <g class="task" data-y="536">
+      <rect class="task-box"/>
+      <circle r="36" class="check-idle"/>
+      <g class="task-words">
+        <text x="48" y="21" class="task-label">3</text>
+        <text x="124" y="21" class="task-label">Webhook</text>
+      </g>
+      <text y="17" class="task-report">Review passed</text>
+    </g>
+    <g class="task" data-y="712">
+      <rect class="task-box"/>
+      <circle r="36" class="check-idle"/>
+      <g class="task-words">
+        <text x="48" y="21" class="task-label">4</text>
+        <text x="124" y="21" class="task-label">Tests</text>
+      </g>
+      <text y="17" class="task-report">Review passed</text>
+    </g>
+
+    <rect id="sheet" class="surface"/>
+    <g clip-path="url(#sheet-outline)">
+      <g id="sheet-agent">
+        <use href="#agent" x="796" y="112" width="144" height="144"/>
+        <text id="agent-name" x="972" y="207" class="agent-name"></text>
+      </g>
+      <g class="work"><g data-parts-of="schema"/></g>
+      <g class="work"><g data-parts-of="plug"/></g>
+      <g class="work"><g data-parts-of="bolt"/></g>
+      <g class="work"><g data-parts-of="flask"/></g>
+      <g id="sheet-rules"><use href="#rule-book" width="32" height="32"/></g>
+    </g>
+    <g class="report"><use href="#badge-approved" width="32" height="32"/></g>
+    <g class="report"><use href="#badge-approved" width="32" height="32"/></g>
+    <g class="report"><use href="#badge-approved" width="32" height="32"/></g>
+    <g class="report"><use href="#badge-approved" width="32" height="32"/></g>
+
+    <g id="workflow-prompt">
+      <text x="72" y="134" class="prompt-line">Add billing: schema, API, </text>
+      <text x="72" y="230" class="prompt-line">webhook and tests</text>
+    </g>
+    <g id="plan-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Main chat plans the tasks</text>
+      <text x="1856" y="1026" class="caption-detail">It never edits code itself</text>
+    </g>
+    <g id="agent-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">A fresh agent</text>
+      <text x="1856" y="1026" class="caption-detail">It reads the rules first</text>
+    </g>
+    <g id="report-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Reviewed before “done”</text>
+      <text x="1856" y="1026" class="caption-detail">Then it reports and ends</text>
+    </g>
+    <g id="again-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">New task, new agent</text>
+      <text x="1856" y="1026" class="caption-detail">The rules are read again</text>
+    </g>
+    <g id="small-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Main chat stays small</text>
+      <text x="1856" y="1026" class="caption-detail">Only the plan and the reports</text>
+    </g>
+  </g>
+</svg>
+</body>
+</html>

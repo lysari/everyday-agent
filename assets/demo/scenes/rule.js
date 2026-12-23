@@ -8,7 +8,6 @@ const RULE_EXIT_AT = 5.75;
 const RULES_CARD = { x: 330, y: 80, width: 1260, height: 760, radius: 72 };
 const SLOT = { x: 400, y: 444, width: 1120, height: 130, radius: 44 };
 const REMINDER = { x: 480, y: 190, width: 960, height: 150, radius: 52 };
-const CENTRE = { x: 960, y: 540, width: 0, height: 0, radius: 0 };
 const EXPORT_CARD = { x: 110, y: 430, width: 1700, height: 320, radius: 72 };
 
 const rulePrompt = readPrompt('rule-prompt', TWO_LINE_BAR);
