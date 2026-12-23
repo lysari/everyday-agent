@@ -9,8 +9,14 @@
   --amber-300: #fbc044;
   --amber-500: #ec940d;
   --amber-700: #b3621e;
+  --coral-100: #ffd9c9;
   --coral-300: #ff9b7a;
   --coral-500: #f0694b;
+  --coral-700: #a8381f;
+  --teal-100: #c3f4f0;
+  --teal-300: #4ad6cb;
+  --teal-500: #03a9b6;
+  --teal-700: #03697b;
   --blue-100: #c0e8fd;
   --blue-300: #4eb2f1;
   --blue-500: #397be9;
@@ -49,6 +55,8 @@
   --text-on-dark: var(--white);
   --text-link: var(--blue-800);
   --text-keyword: var(--violet-700);
+  --text-success: var(--green-700);
+  --text-danger: var(--red-700);
   --surface: var(--white);
   --surface-night: var(--violet-900);
   --control: var(--ink-900);
@@ -61,12 +69,28 @@
   --danger: var(--red-500);
   --danger-tint: var(--red-100);
   --picked-tint: var(--violet-100);
+  --picked-edge: var(--violet-300);
   --edit-tint: var(--amber-100);
+  --spoken-tint: var(--coral-100);
+
+  --lane-accounts: var(--violet-500);
+  --lane-accounts-tint: var(--violet-100);
+  --lane-reports: var(--blue-500);
+  --lane-reports-tint: var(--blue-100);
+  --lane-alerts: var(--coral-500);
+  --lane-alerts-tint: var(--coral-100);
 
   --icon-amber-pale: var(--amber-100);
   --icon-amber-light: var(--amber-300);
   --icon-amber: var(--amber-500);
   --icon-amber-dark: var(--amber-700);
+  --icon-coral-light: var(--coral-300);
+  --icon-coral: var(--coral-500);
+  --icon-coral-dark: var(--coral-700);
+  --icon-teal-pale: var(--teal-100);
+  --icon-teal-light: var(--teal-300);
+  --icon-teal: var(--teal-500);
+  --icon-teal-dark: var(--teal-700);
   --icon-blue-pale: var(--blue-100);
   --icon-blue-light: var(--blue-300);
   --icon-blue: var(--blue-500);
@@ -77,6 +101,7 @@
   --icon-violet-dark: var(--violet-700);
   --icon-green-light: var(--green-300);
   --icon-green: var(--green-500);
+  --icon-green-dark: var(--green-700);
   --icon-red-pale: var(--red-100);
   --icon-red-pale-deep: var(--red-200);
   --icon-red-light: var(--red-300);
@@ -98,6 +123,20 @@
   --plant-heat-tile: var(--red-100);
   --plant-week-tile: var(--violet-100);
 
+  --ticket-paper: var(--cream-50);
+  --ticket-sky: var(--violet-900);
+  --ticket-moon: var(--amber-300);
+  --ticket-crater: var(--amber-500);
+  --ticket-star: var(--violet-100);
+  --ticket-peak: var(--violet-500);
+  --ticket-hill: var(--teal-500);
+  --ticket-hill-near: var(--teal-700);
+  --ticket-rail: var(--violet-950);
+  --ticket-train: var(--coral-500);
+  --ticket-window: var(--amber-100);
+  --ticket-action: var(--coral-700);
+  --measure-line: var(--violet-500);
+
   --backdrop-title: var(--pastel-mint);
   --backdrop-folder: var(--pastel-sky);
   --backdrop-invoice: var(--pastel-peach);
@@ -112,4 +151,12 @@
   --backdrop-failed: var(--pastel-rose);
   --backdrop-passed: var(--pastel-mint);
   --backdrop-rule: var(--pastel-aqua);
+
+  --backdrop-mint: var(--pastel-mint);
+  --backdrop-sky: var(--pastel-sky);
+  --backdrop-peach: var(--pastel-peach);
+  --backdrop-lemon: var(--pastel-lemon);
+  --backdrop-pink: var(--pastel-pink);
+  --backdrop-lilac: var(--pastel-lilac);
+  --backdrop-aqua: var(--pastel-aqua);
 }

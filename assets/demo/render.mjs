@@ -1,24 +1,29 @@
 import { spawn } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join, relative } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const USAGE = `Renders assets/demo/index.html to assets/demo.mp4 and assets/demo.gif.
+const USAGE = `Renders the films in assets/demo.
 
-  node assets/demo/render.mjs
+  node assets/demo/render.mjs                   every film
+  node assets/demo/render.mjs workflow swarm    only the films you name
+
+  demo         assets/demo/index.html    to assets/demo.mp4 and assets/demo.gif
+  other films  assets/demo/<film>.html   to assets/workflows/<film>.mp4 and <film>.gif
 
 Needs Google Chrome and ffmpeg. Set CHROME to the browser's path when it is not in the default place.
-To check one moment while editing, open index.html?t=12.5 in a browser.`;
+To check one moment while editing, open the film's page with a time, e.g. swarm.html?t=7.5, in a browser.`;
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const FRAMES_PER_SECOND = 60;
 const GIF_FRAMES_PER_SECOND = 20;
-const GIF_WIDTH = 960;
 const BROWSER_COUNT = 6;
 const FILM_FOLDER = dirname(fileURLToPath(import.meta.url));
 const ASSETS_FOLDER = dirname(FILM_FOLDER);
+const DEMO_FORMAT = { videoQuality: ['-crf', '19'], gifWidth: 960, gifScaler: 'lanczos', gifColours: 200, gifDither: 'bayer:bayer_scale=5' };
+const WORKFLOW_FORMAT = { videoQuality: ['-crf', '26', '-aq-mode', '3'], gifWidth: 800, gifScaler: 'area', gifColours: 128, gifDither: 'none' };
 
 function runFfmpeg(options) {
   return new Promise((resolve, reject) => {
@@ -68,9 +73,9 @@ async function evaluate(send, expression) {
   return result.value;
 }
 
-async function openFilm(send) {
+async function openFilm(send, page) {
   await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
-  await send('Page.navigate', { url: `${pathToFileURL(join(FILM_FOLDER, 'index.html'))}?t=0` });
+  await send('Page.navigate', { url: `${pathToFileURL(page)}?t=0` });
   for (let attempt = 0; attempt < 100; attempt += 1) {
     if (await evaluate(send, `document.readyState === 'complete' && typeof drawFilm === 'function'`)) return;
     await wait(100);
@@ -78,13 +83,13 @@ async function openFilm(send) {
   throw new Error('The film did not load');
 }
 
-async function captureFrames(folder, browserIndex) {
+async function captureFrames(page, folder, browserIndex) {
   const profile = join(folder, `chrome-${browserIndex}`);
   const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
   const failure = new Promise((_, reject) => chrome.on('error', reject));
   try {
     const send = await connectToPage(await Promise.race([readDebuggingPort(profile), failure]));
-    await openFilm(send);
+    await openFilm(send, page);
     const frameCount = Math.round((await evaluate(send, 'DURATION')) * FRAMES_PER_SECOND);
     for (let frame = browserIndex; frame < frameCount; frame += BROWSER_COUNT) {
       await evaluate(send, `drawFilm(${frame / FRAMES_PER_SECOND})`);
@@ -97,37 +102,61 @@ async function captureFrames(folder, browserIndex) {
   }
 }
 
-async function encodeFilm(folder) {
+async function encodeFilm(folder, { target, videoQuality, gifWidth, gifScaler, gifColours, gifDither }) {
   const frames = ['-framerate', String(FRAMES_PER_SECOND), '-i', join(folder, 'frames', '%05d.png')];
   const video = 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p';
   const colours = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709'];
   const gif = [
-    `fps=${GIF_FRAMES_PER_SECOND},scale=${GIF_WIDTH}:-1:flags=lanczos,split[film][sample]`,
-    '[sample]palettegen=max_colors=200:stats_mode=diff[palette]',
-    '[film][palette]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle',
+    `fps=${GIF_FRAMES_PER_SECOND},scale=${gifWidth}:-1:flags=${gifScaler},split[film][sample]`,
+    `[sample]palettegen=max_colors=${gifColours}:stats_mode=diff[palette]`,
+    `[film][palette]paletteuse=dither=${gifDither}:diff_mode=rectangle`,
   ].join(';');
   await Promise.all([
-    runFfmpeg([...frames, '-vf', video, '-c:v', 'libx264', '-preset', 'veryslow', '-tune', 'animation', '-crf', '19', ...colours, '-movflags', '+faststart', join(ASSETS_FOLDER, 'demo.mp4')]),
-    runFfmpeg([...frames, '-filter_complex', gif, '-loop', '0', join(ASSETS_FOLDER, 'demo.gif')]),
+    runFfmpeg([...frames, '-vf', video, '-c:v', 'libx264', '-preset', 'veryslow', '-tune', 'animation', ...videoQuality, ...colours, '-movflags', '+faststart', `${target}.mp4`]),
+    runFfmpeg([...frames, '-filter_complex', gif, '-loop', '0', `${target}.gif`]),
   ]);
 }
 
-async function renderFilm() {
+async function listFilms() {
+  const pages = (await readdir(FILM_FOLDER)).filter((file) => file.endsWith('.html'));
+  return pages.map((page) => (page === 'index.html' ? 'demo' : basename(page, '.html')));
+}
+
+function findFilm(name) {
+  if (name === 'demo') return { page: join(FILM_FOLDER, 'index.html'), target: join(ASSETS_FOLDER, 'demo'), ...DEMO_FORMAT };
+  return { page: join(FILM_FOLDER, `${name}.html`), target: join(ASSETS_FOLDER, 'workflows', name), ...WORKFLOW_FORMAT };
+}
+
+async function renderFilm(name) {
+  const film = findFilm(name);
   const folder = await mkdtemp(join(tmpdir(), 'everyday-agent-film-'));
   try {
     await mkdir(join(folder, 'frames'));
-    console.log('Capturing frames…');
-    await Promise.all(Array.from({ length: BROWSER_COUNT }, (_, browserIndex) => captureFrames(folder, browserIndex)));
-    console.log('Encoding…');
-    await encodeFilm(folder);
+    await mkdir(dirname(film.target), { recursive: true });
+    console.log(`${name}: capturing frames…`);
+    await Promise.all(Array.from({ length: BROWSER_COUNT }, (_, browserIndex) => captureFrames(film.page, folder, browserIndex)));
+    console.log(`${name}: encoding…`);
+    await encodeFilm(folder, film);
   } finally {
     await rm(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
-  for (const name of ['demo.mp4', 'demo.gif']) {
-    const { size } = await stat(join(ASSETS_FOLDER, name));
-    console.log(`assets/${name}  ${(size / 1024 / 1024).toFixed(1)} MB`);
-  }
+  await reportSize(`${film.target}.mp4`);
+  await reportSize(`${film.target}.gif`);
 }
 
-if (process.argv.length > 2) console.log(USAGE);
-else await renderFilm();
+async function reportSize(file) {
+  const { size } = await stat(file);
+  console.log(`${relative(dirname(ASSETS_FOLDER), file)}  ${(size / 1024 / 1024).toFixed(2)} MB`);
+}
+
+const names = process.argv.slice(2);
+const films = await listFilms();
+const unknown = names.filter((name) => !films.includes(name));
+if (names.includes('--help')) {
+  console.log(USAGE);
+} else if (unknown.length > 0) {
+  console.error(`No film named ${unknown.join(', ')}. Films: ${films.join(', ')}\n\n${USAGE}`);
+  process.exitCode = 1;
+} else {
+  for (const name of names.length > 0 ? names : films) await renderFilm(name);
+}

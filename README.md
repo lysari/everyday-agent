@@ -231,15 +231,99 @@ Rules are organized into layers, each extending the one above it:
 
 The plugin ships one skill, [`agents`](skills/agents/SKILL.md), which routes each request to one of these workflows:
 
-| Workflow | Purpose |
-| --- | --- |
-| [`workflow.md`](skills/agents/workflows/workflow.md) | **Default** — splits a goal into tasks and executes each in a fresh sub-agent with built-in review |
-| [`swarm.md`](skills/agents/workflows/swarm.md) | **Experimental, only when you ask for it** (e.g. "use swarm") — runs parallel sub-agents in separate Git worktrees with an integration check |
-| [`clone.md`](skills/agents/workflows/clone.md) | **Only when you ask to clone** (e.g. "clone this page") — rebuilds a UI, page or visual effect from an image, video or link in `tests/<target>/`, and scores the match against the source |
-| [`use.md`](skills/agents/workflows/use.md) | Runs a single task in the current chat: prepare, implement, and review |
-| [`init.md`](skills/agents/workflows/init.md) | Profiles a repository and creates `.agents/project-rules.md` and `AGENTS.md` |
-| [`review.md`](skills/agents/workflows/review.md) | Checks the `git diff` against the full rule files, item by item |
-| [`update.md`](skills/agents/workflows/update.md) | Turns a correction from your session into a permanent rule |
+| Workflow | Purpose | Film |
+| --- | --- | --- |
+| [`workflow.md`](skills/agents/workflows/workflow.md) | **Default** — splits a goal into tasks and executes each in a fresh sub-agent with built-in review | [Watch&nbsp;workflow](#workflow-default) |
+| [`swarm.md`](skills/agents/workflows/swarm.md) | **Experimental, only when you ask for it** (e.g. "use swarm") — runs parallel sub-agents in separate Git worktrees with an integration check | [Watch&nbsp;swarm](#swarm-experimental-only-when-you-ask) |
+| [`clone.md`](skills/agents/workflows/clone.md) | **Only when you ask to clone** (e.g. "clone this page") — rebuilds a UI, page or visual effect from an image, video or link in `tests/<target>/`, and scores the match against the source | [Watch&nbsp;clone](#clone-only-when-you-ask) |
+| [`use.md`](skills/agents/workflows/use.md) | Runs a single task in the current chat: prepare, implement, and review | [Watch&nbsp;use](#use) |
+| [`init.md`](skills/agents/workflows/init.md) | Profiles a repository and creates `.agents/project-rules.md` and `AGENTS.md` | [Watch&nbsp;init](#init) |
+| [`review.md`](skills/agents/workflows/review.md) | Checks the `git diff` against the full rule files, item by item | [Watch&nbsp;review](#review) |
+| [`update.md`](skills/agents/workflows/update.md) | Turns a correction from your session into a permanent rule | [Watch&nbsp;update](#update) |
+
+### workflow (default)
+
+The main chat plans, and a new sub-agent with the rules fresh in mind builds each task.
+
+```text
+Add billing: schema, API, webhook and tests
+```
+
+<p align="center">
+  <a href="assets/workflows/workflow.mp4"><img src="assets/workflows/workflow.gif" width="680" alt="workflow film: the main chat splits a billing request into four tasks, a fresh agent reads the rules, builds and reviews each one, and only the reports come back to the main chat"></a>
+</p>
+
+### swarm (experimental, only when you ask)
+
+Shared types are agreed first, then every module is built at the same time.
+
+```text
+Use swarm to build accounts, reports and alerts
+```
+
+<p align="center">
+  <a href="assets/workflows/swarm.mp4"><img src="assets/workflows/swarm.gif" width="680" alt="swarm film: three agents build accounts, reports and alerts side by side in their own Git worktrees, each is merged as it passes, and the build and tests run on the result"></a>
+</p>
+
+### clone (only when you ask)
+
+The source is measured before any code is written, then laid over the copy to find what is off.
+
+```text
+Clone this screenshot
+```
+
+<p align="center">
+  <a href="assets/workflows/clone.mp4"><img src="assets/workflows/clone.gif" width="680" alt="clone film: a train ticket screenshot is measured, rebuilt in code and checked cell by cell, a button that sits too low is found and fixed, and the copy is saved with its proof"></a>
+</p>
+
+### use
+
+No sub-agent, but the same rules and the same review.
+
+```text
+In this chat, rename getData to fetchInvoices
+```
+
+<p align="center">
+  <a href="assets/workflows/use.mp4"><img src="assets/workflows/use.gif" width="680" alt="use film: in one chat window the agent reads three rule files, renames getData to fetchInvoices in three files, then checks that no old name is left and passes the review"></a>
+</p>
+
+### init
+
+It reads your real files, and asks before it writes anything down.
+
+```text
+Profile this repo
+```
+
+<p align="center">
+  <a href="assets/workflows/init.mp4"><img src="assets/workflows/init.gif" width="680" alt="init film: the agent reads the stack, file names, features, API calls and tests of a project, asks whether to keep the structure, and writes the answers into the project rules"></a>
+</p>
+
+### review
+
+Every rule gets its own result, and "done" waits until none has failed.
+
+```text
+Review my diff
+```
+
+<p align="center">
+  <a href="assets/workflows/review.mp4"><img src="assets/workflows/review.gif" width="680" alt="review film: a diff is checked one rule at a time, a type error hidden by a ts-ignore comment fails on its exact line, the cause is fixed, and the same rule then passes"></a>
+</p>
+
+### update
+
+The new rule is filed with its neighbours, then tested by two agents: one with it, one without.
+
+```text
+From now on, always use named exports
+```
+
+<p align="center">
+  <a href="assets/workflows/update.mp4"><img src="assets/workflows/update.gif" width="680" alt="update film: a spoken correction is reworded as a rule, compared with the existing ones and saved with the TypeScript rules, and in a dry run only the agent with the rule uses a named export"></a>
+</p>
 
 ## Example
 

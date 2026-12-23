@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>everyday-agent review film</title>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="object-icons.js"></script>
+  <script defer src="stage.js"></script>
+  <script defer src="prompt.js"></script>
+  <script defer src="scenes/title.js"></script>
+  <script defer src="scenes/review.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="everyday-agent review film">
+  <defs>
+    <symbol id="diff" viewBox="0 0 32 32">
+      <path d="M8.5 2.5H19l7 7V27a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 6 27V5a2.5 2.5 0 0 1 2.5-2.5Z" fill="url(#invoice-page)"/>
+      <path d="M19 2.5V7a2.5 2.5 0 0 0 2.5 2.5H26Z" class="blue-pale"/>
+      <rect x="9.5" y="7" width="6.5" height="2.4" rx="1.2" class="blue-pale"/>
+      <rect x="9.5" y="12.8" width="13" height="3" rx="1.5" class="diff-removed"/>
+      <rect x="9.5" y="17.6" width="13" height="3" rx="1.5" class="green-light"/>
+      <rect x="9.5" y="22.4" width="9" height="3" rx="1.5" class="green-light"/>
+    </symbol>
+    <symbol id="stamp" viewBox="0 0 32 32">
+      <path d="M16 2a6 6 0 0 1 6 6c0 3.2-2.6 4.6-2.6 8.5h-6.8C12.6 12.6 10 11.2 10 8a6 6 0 0 1 6-6Z" fill="url(#folder-front)"/>
+      <path d="M9 14.5h14a4 4 0 0 1 4 4V23H5v-4.5a4 4 0 0 1 4-4Z" fill="url(#folder-back)"/>
+      <rect x="5" y="19.5" width="22" height="3.5" class="amber-pale"/>
+      <rect x="4" y="22.5" width="24" height="4.5" rx="1.4" class="green-dark"/>
+    </symbol>
+  </defs>
+
+  <rect id="backdrop" width="1920" height="1080"/>
+
+  <g id="title">
+    <g class="title-icon" data-x="250" data-y="224" data-size="290" data-turn="-8"><use href="#diff" width="32" height="32"/><use href="#badge-approved" width="32" height="32"/></g>
+    <g class="title-icon" data-x="960" data-y="202" data-size="250" data-turn="5"><use href="#lens" width="32" height="32"/></g>
+    <g class="title-icon" data-x="1670" data-y="224" data-size="290" data-turn="8"><use href="#stamp" width="32" height="32"/></g>
+    <g class="title-icon" data-x="250" data-y="872" data-size="250" data-turn="7"><use href="#rule-book" width="32" height="32"/></g>
+    <g class="title-icon" data-x="1670" data-y="872" data-size="260" data-turn="-7"><use href="#agent" width="32" height="32"/></g>
+    <g id="title-words"><text x="960" y="620" class="film-name">review</text></g>
+    <g id="title-line"><text x="960" y="766" class="film-line">Checks your diff, rule by rule</text></g>
+    <g id="title-foot"><text x="960" y="908" class="film-foot">“Done” only after it passes</text></g>
+  </g>
+
+  <g id="review">
+    <rect id="diff-card" class="surface"/>
+    <g id="diff-heading">
+      <use href="#diff" x="100" y="24" width="96" height="96"/>
+      <text x="216" y="92" class="diff-title">checkout.ts</text>
+    </g>
+    <g>
+      <rect class="diff-band" fill="none"/>
+      <rect class="diff-band danger-tint"/>
+      <rect class="diff-band success-tint"/>
+      <rect class="diff-band success-tint"/>
+      <rect class="diff-band" fill="none"/>
+    </g>
+    <g class="evidence"><rect class="evidence-frame"/><path class="evidence-link"/></g>
+    <g class="evidence"><rect class="evidence-frame"/><path class="evidence-link"/></g>
+    <g class="evidence"><rect class="evidence-frame"/><path class="evidence-link"/></g>
+    <g class="evidence"><rect class="evidence-frame"/><path class="evidence-link"/></g>
+    <g class="diff-line"><text x="176"><tspan class="keyword">function</tspan> <tspan class="name">payOrder</tspan>(order) {</text></g>
+    <g class="diff-line"><text x="112">-</text><text x="176">  <tspan class="name">charge</tspan>(order.price);</text></g>
+    <g class="diff-line"><text x="112">+</text><text x="176" class="silencer">  // @ts-ignore</text></g>
+    <g class="diff-line"><text x="112">+</text><text x="176" id="charge-start">  <tspan class="name">charge</tspan>(order.total</text><text id="charge-amount">.amount</text><text id="charge-end">);</text></g>
+    <g class="diff-line"><text x="176">}</text></g>
+
+    <rect id="tray" class="surface"/>
+    <circle class="tray-slot check-idle" r="48"/>
+    <circle class="tray-slot check-idle" r="48"/>
+    <circle class="tray-slot check-idle" r="48"/>
+    <circle class="tray-slot check-idle" r="48"/>
+
+    <g class="rule-card">
+      <rect class="rule-card-box"/>
+      <g class="rule-card-words">
+        <use href="#rule-book" x="48" y="44" width="116" height="116"/>
+        <text x="52" y="248" class="rule-name">Never turn off</text>
+        <text x="52" y="320" class="rule-name">a check</text>
+        <circle cx="100" cy="428" r="48" class="check-idle"/>
+      </g>
+      <g id="failed-status">
+        <text x="172" y="461" class="status-word status-fail">FAIL</text>
+        <g id="failed-mark"><circle r="36" class="danger"/><path d="M-13 -13l26 26M13 -13l-26 26" class="status-mark"/></g>
+      </g>
+      <text class="rule-status status-word status-pass">PASS</text>
+      <g class="rule-mark"><circle r="36" class="success"/><path d="M-16 1l11 12 21-23" class="status-mark"/></g>
+    </g>
+    <g class="rule-card">
+      <rect class="rule-card-box"/>
+      <g class="rule-card-words">
+        <use href="#rule-book" x="48" y="44" width="116" height="116"/>
+        <text x="52" y="248" class="rule-name">Colours come</text>
+        <text x="52" y="320" class="rule-name">from tokens</text>
+        <circle cx="100" cy="428" r="48" class="check-idle"/>
+      </g>
+      <text class="rule-status status-word status-none">N/A</text>
+      <g class="rule-mark"><circle r="36" class="none-fill"/><path d="M-15 0H15" class="status-mark"/></g>
+    </g>
+    <g class="rule-card">
+      <rect class="rule-card-box"/>
+      <g class="rule-card-words">
+        <use href="#rule-book" x="48" y="44" width="116" height="116"/>
+        <text x="52" y="248" class="rule-name">Code is changed</text>
+        <text x="52" y="320" class="rule-name">in place</text>
+        <circle cx="100" cy="428" r="48" class="check-idle"/>
+      </g>
+      <text class="rule-status status-word status-pass">PASS</text>
+      <g class="rule-mark"><circle r="36" class="success"/><path d="M-16 1l11 12 21-23" class="status-mark"/></g>
+    </g>
+    <g class="rule-card">
+      <rect class="rule-card-box"/>
+      <g class="rule-card-words">
+        <use href="#rule-book" x="48" y="44" width="116" height="116"/>
+        <text x="52" y="248" class="rule-name">Functions are</text>
+        <text x="52" y="320" class="rule-name">named as verbs</text>
+        <circle cx="100" cy="428" r="48" class="check-idle"/>
+      </g>
+      <text class="rule-status status-word status-pass">PASS</text>
+      <g class="rule-mark"><circle r="36" class="success"/><path d="M-16 1l11 12 21-23" class="status-mark"/></g>
+    </g>
+
+    <rect id="verdict-paper" class="surface"/>
+    <g id="verdict-print">
+      <rect x="-226" y="-100" width="452" height="200" rx="44" class="verdict-frame"/>
+      <text y="38" class="verdict-word">[PASS]</text>
+    </g>
+    <g id="verdict-stamp"><use href="#stamp" width="32" height="32"/></g>
+
+    <g id="review-prompt"><text x="72" y="132" class="prompt-line">Review my diff</text></g>
+    <g id="diff-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Reads the real diff</text>
+      <text x="1856" y="1026" class="caption-detail">Never reviews from memory</text>
+    </g>
+    <g id="rules-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">One rule at a time</text>
+      <text x="1856" y="1026" class="caption-detail">Each one gets its own result</text>
+    </g>
+    <g id="failed-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Caught on its exact line</text>
+      <text x="1856" y="1026" class="caption-detail">@ts-ignore hides a type error</text>
+    </g>
+    <g id="fixed-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">The cause gets fixed</text>
+      <text x="1856" y="1026" class="caption-detail">Then the same rule runs again</text>
+    </g>
+    <g id="passed-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Now it is done</text>
+      <text x="1856" y="1026" class="caption-detail">Nothing failed, nothing skipped</text>
+    </g>
+  </g>
+</svg>
+</body>
+</html>

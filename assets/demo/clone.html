@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>everyday-agent clone film</title>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="object-icons.js"></script>
+  <script defer src="stage.js"></script>
+  <script defer src="prompt.js"></script>
+  <script defer src="scenes/title.js"></script>
+  <script defer src="scenes/clone.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="everyday-agent clone film">
+  <defs>
+    <linearGradient id="screenshot-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="stop-violet"/>
+      <stop offset="1" class="stop-violet-dark"/>
+    </linearGradient>
+    <linearGradient id="ruler-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="stop-amber-light"/>
+      <stop offset="1" class="stop-amber"/>
+    </linearGradient>
+
+    <symbol id="screenshot" viewBox="0 0 32 32">
+      <rect x="1.5" y="5" width="29" height="22" rx="3.6" fill="url(#screenshot-frame)"/>
+      <rect x="4" y="7.5" width="24" height="17" rx="1.8" class="blue-pale"/>
+      <circle cx="21.6" cy="12.6" r="2.7" class="amber-fill"/>
+      <path d="M4 21.4 11 13l8 11.5H5.8A1.8 1.8 0 0 1 4 22.7Z" class="teal-fill"/>
+      <path d="M13.6 24.5 20.4 17l7.6 6.4a1.8 1.8 0 0 1-1.8 1.1Z" class="teal-dark"/>
+    </symbol>
+    <symbol id="ruler" viewBox="0 0 32 32">
+      <g transform="rotate(-45 16 16)">
+        <rect x="0" y="10.5" width="32" height="11" rx="2" fill="url(#ruler-body)"/>
+        <rect y="19" width="32" height="2.5" rx="1.2" class="amber-dark"/>
+        <path d="M4.5 10.5v5M9.1 10.5v3.4M13.7 10.5v5M18.3 10.5v3.4M22.9 10.5v5M27.5 10.5v3.4" class="ruler-marks"/>
+      </g>
+    </symbol>
+    <symbol id="swatches" viewBox="0 0 32 32">
+      <rect x="7" y="3" width="9.5" height="25" rx="2.4" class="coral-fill" transform="rotate(56 11.8 23.5)"/>
+      <rect x="7" y="3" width="9.5" height="25" rx="2.4" class="amber-fill" transform="rotate(28 11.8 23.5)"/>
+      <rect x="7" y="3" width="9.5" height="25" rx="2.4" class="teal-fill"/>
+      <rect x="7" y="9" width="9.5" height="4" class="teal-dark"/>
+      <circle cx="11.8" cy="23.5" r="1.9" class="surface"/>
+    </symbol>
+
+    <path id="ticket-paper" d="M64 0H896a64 64 0 0 1 64 64V376a28 28 0 0 0 0 56V576a64 64 0 0 1-64 64H64a64 64 0 0 1-64-64V432a28 28 0 0 0 0-56V64a64 64 0 0 1 64-64Z"/>
+    <clipPath id="ticket-outline"><use href="#ticket-paper"/></clipPath>
+    <g id="ticket-screen">
+      <use href="#ticket-paper" class="ticket-paper"/>
+      <g clip-path="url(#ticket-outline)">
+        <rect width="960" height="404" class="ticket-sky" data-from="top"/>
+        <g data-from="centre">
+          <circle cx="742" cy="122" r="70" class="ticket-moon"/>
+          <circle cx="720" cy="104" r="15" class="ticket-crater"/>
+          <circle cx="766" cy="142" r="20" class="ticket-crater"/>
+          <circle cx="764" cy="92" r="9" class="ticket-crater"/>
+        </g>
+        <g class="ticket-star" data-from="centre">
+          <circle cx="94" cy="86" r="7"/><circle cx="236" cy="52" r="5"/><circle cx="430" cy="112" r="6"/><circle cx="560" cy="54" r="7"/><circle cx="882" cy="70" r="6"/><circle cx="610" cy="170" r="5"/>
+        </g>
+        <g data-from="bottom">
+          <path d="M-40 404 170 150 380 404ZM250 404 500 176 750 404ZM620 404 850 206 1080 404Z" class="ticket-peak"/>
+          <path d="M170 150 227 219 196 208 170 234 142 206 113 219ZM500 176 566 236 530 228 500 252 470 226 434 236ZM850 206 908 256 878 248 850 270 822 246 792 256Z" class="ticket-snow"/>
+        </g>
+        <path d="M0 330C140 262 260 268 400 316S660 372 960 288V404H0Z" class="ticket-hill" data-from="bottom"/>
+        <path d="M0 384C200 350 340 356 520 378S800 392 960 356V404H0Z" class="ticket-hill-near" data-from="bottom"/>
+        <g data-from="left">
+          <rect x="0" y="346" width="960" height="14" class="ticket-rail"/>
+          <rect x="88" y="346" width="26" height="58" class="ticket-rail"/>
+          <rect x="308" y="346" width="26" height="58" class="ticket-rail"/>
+          <rect x="528" y="346" width="26" height="58" class="ticket-rail"/>
+          <rect x="748" y="346" width="26" height="58" class="ticket-rail"/>
+        </g>
+        <g data-from="left">
+          <path d="M0 258H560c76 0 128 34 148 74 3 7-2 14-10 14H0Z" class="ticket-train"/>
+          <rect y="318" width="702" height="12" class="ticket-stripe"/>
+          <rect x="34" y="276" width="68" height="30" rx="9" class="ticket-window"/>
+          <rect x="126" y="276" width="68" height="30" rx="9" class="ticket-window"/>
+          <rect x="218" y="276" width="68" height="30" rx="9" class="ticket-window"/>
+          <rect x="310" y="276" width="68" height="30" rx="9" class="ticket-window"/>
+          <rect x="402" y="276" width="68" height="30" rx="9" class="ticket-window"/>
+          <path d="M508 276h50c44 0 74 12 94 30h-144Z" class="ticket-window"/>
+        </g>
+      </g>
+      <path d="M56 404H904" class="ticket-fold" data-from="left"/>
+      <text x="80" y="520" class="ticket-name" data-from="line">Night train</text>
+      <text x="80" y="582" class="ticket-detail" data-from="line">Porto, window seat</text>
+      <g class="ticket-button">
+        <g data-from="centre">
+          <rect x="640" y="448" width="240" height="112" rx="56" class="ticket-action"/>
+          <text x="760" y="522" class="ticket-action-name">Board</text>
+        </g>
+      </g>
+    </g>
+
+    <pattern id="board-pattern" width="56" height="56" patternUnits="userSpaceOnUse" x="64" y="64">
+      <path d="M56 0V56H0" class="board-line"/>
+    </pattern>
+    <clipPath id="scanned"><rect x="-60" y="-20" height="680"/></clipPath>
+  </defs>
+
+  <rect id="backdrop" width="1920" height="1080"/>
+
+  <g id="title">
+    <g class="title-icon" data-x="250" data-y="224" data-size="290" data-turn="-8"><use href="#screenshot" width="32" height="32"/></g>
+    <g class="title-icon" data-x="960" data-y="202" data-size="250" data-turn="5"><use href="#ruler" width="32" height="32"/></g>
+    <g class="title-icon" data-x="1670" data-y="224" data-size="290" data-turn="8"><use href="#screenshot" width="32" height="32"/><use href="#badge-approved" width="32" height="32"/></g>
+    <g class="title-icon" data-x="250" data-y="872" data-size="250" data-turn="7"><use href="#swatches" width="32" height="32"/></g>
+    <g class="title-icon" data-x="1670" data-y="872" data-size="250" data-turn="-7"><use href="#folder" width="32" height="32"/></g>
+    <g id="title-words"><text x="960" y="620" class="film-name">clone</text></g>
+    <g id="title-line"><text x="960" y="766" class="film-line">Rebuilds a screen and proves it</text></g>
+    <g id="title-foot"><text x="960" y="908" class="film-foot">Only when you ask to clone</text></g>
+  </g>
+
+  <g id="clone">
+    <rect id="board" class="blue-dark"/>
+    <rect id="board-grid" fill="url(#board-pattern)"/>
+    <g id="sheet-words">
+      <use href="#ruler" x="1200" y="104" width="112" height="112"/>
+      <text x="1336" y="184" class="sheet-title">Measured</text>
+      <g class="measurement"><text x="1208" y="318" class="sheet-label">Size</text><text x="1808" y="318" class="sheet-value">960 × 640</text></g>
+      <g class="measurement"><text x="1208" y="432" class="sheet-label">Corners</text><text x="1808" y="432" class="sheet-value">64</text></g>
+      <g class="measurement"><text x="1208" y="546" class="sheet-label">Spacing</text><text x="1808" y="546" class="sheet-value">80</text></g>
+      <g class="measurement"><text x="1208" y="660" class="sheet-label">Colours</text></g>
+    </g>
+    <text id="source-label" x="272" y="604" class="source-label">Source</text>
+
+    <g id="blueprint">
+      <use href="#ticket-paper" class="blueprint-line"/>
+      <path d="M28 404H932" class="blueprint-line"/>
+      <circle cx="742" cy="122" r="70" class="blueprint-line"/>
+      <path d="M0 258H560c76 0 128 34 148 74 3 7-2 14-10 14H0" class="blueprint-line"/>
+      <rect x="80" y="456" width="430" height="68" rx="14" class="blueprint-line"/>
+      <rect x="80" y="548" width="390" height="42" rx="12" class="blueprint-line"/>
+      <rect x="640" y="448" width="240" height="112" rx="56" class="blueprint-line"/>
+    </g>
+    <g class="proof-panel">
+      <rect x="112" y="248" width="570" height="568" rx="56" class="blue-pale"/>
+      <text x="397" y="336" class="proof-folder">source-ref/</text>
+      <text x="397" y="780" class="proof-name">Your screenshot</text>
+    </g>
+    <g class="proof-panel">
+      <rect x="706" y="248" width="1102" height="568" rx="56" class="blue-pale"/>
+      <text x="1257" y="336" class="proof-folder">result/</text>
+      <text x="990" y="780" class="proof-name">The copy</text>
+      <text x="1524" y="780" class="proof-name">The proof</text>
+    </g>
+    <g id="proof-path">
+      <use href="#folder" x="112" y="96" width="120" height="120"/>
+      <text x="264" y="180" class="proof-path">tests/night-train/</text>
+    </g>
+
+    <g id="proof-card">
+      <use href="#ticket-screen"/>
+      <g class="proof-cells" clip-path="url(#ticket-outline)"><rect width="960" height="640" class="cell-match"/><path class="cell-lines"/></g>
+    </g>
+    <g id="built-card"><g data-parts-of="ticket-screen"/></g>
+    <g id="source-card"><use href="#ticket-screen"/></g>
+    <g id="checks">
+      <g clip-path="url(#ticket-outline)">
+        <g clip-path="url(#scanned)">
+          <path id="matched-cells" d="M0 0H960V640H880V400H640V640H0Z" class="cell-match"/>
+          <rect id="mended-cells" x="640" y="400" width="240" height="240" class="cell-match"/>
+          <rect id="missed-cells" x="640" y="400" width="240" height="240" class="cell-miss"/>
+        </g>
+        <path class="cell-lines"/>
+      </g>
+      <path id="right-place" d="M642 520A56 56 0 0 1 696 448H824A56 56 0 0 1 878 520" class="right-place"/>
+      <rect id="missed-frame" x="640" y="400" width="240" height="240" rx="20" class="missed-frame"/>
+      <rect id="scan-bar" x="-7" y="-20" width="14" height="680" rx="7" class="surface"/>
+    </g>
+    <g id="copy-badge"><circle r="60" class="surface"/><circle r="47" class="success"/><path d="M-21 1l15 16 28-30" class="status-mark"/></g>
+
+    <g class="measure-line"><path d="M128 100H1088"/><path d="M128 78V122M1088 78V122"/></g>
+    <g class="measure-line"><path d="M88 144V784"/><path d="M66 144H110M66 784H110"/></g>
+    <g class="measure-line">
+      <path d="M128 208A64 64 0 0 1 192 144"/><path d="M1024 144A64 64 0 0 1 1088 208"/><path d="M1088 720A64 64 0 0 1 1024 784"/><path d="M192 784A64 64 0 0 1 128 720"/>
+    </g>
+    <g class="measure-line">
+      <path d="M133 574H203"/><path d="M1013 574H1083"/><path d="M133 556V592M203 556V592M1013 556V592M1083 556V592"/>
+    </g>
+    <g class="swatch" data-x="716" data-y="200" data-lane-x="716"><circle r="46" class="surface"/><circle r="38" class="ticket-sky"/></g>
+    <g class="swatch" data-x="870" data-y="266" data-lane-x="1048"><circle r="46" class="surface"/><circle r="38" class="ticket-moon"/></g>
+    <g class="swatch" data-x="1048" data-y="478" data-lane-x="1048"><circle r="46" class="surface"/><circle r="38" class="ticket-hill"/></g>
+    <g class="swatch" data-x="716" data-y="436" data-lane-x="716"><circle r="46" class="surface"/><circle r="38" class="ticket-train"/></g>
+    <g class="swatch" data-x="700" data-y="610" data-lane-x="716"><circle r="46" class="surface"/><circle r="38" class="ticket-paper"/></g>
+
+    <g id="clone-prompt">
+      <text x="296" y="132" class="prompt-line">Clone this screenshot</text>
+    </g>
+    <g id="attached-card"><use href="#ticket-screen"/></g>
+    <g id="ask-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Say “clone”</text>
+      <text x="1856" y="1026" class="caption-detail">It runs in this chat</text>
+    </g>
+    <g id="understand-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">1. Understand</text>
+      <text x="1856" y="1026" class="caption-detail">Measured before any code</text>
+    </g>
+    <g id="build-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">2. Build</text>
+      <text x="1856" y="1026" class="caption-detail">From those exact measurements</text>
+    </g>
+    <g id="prove-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">3. Prove</text>
+      <text x="1856" y="1026" class="caption-detail">Source laid over the copy, cell by cell</text>
+    </g>
+    <g id="missed-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">One mismatch</text>
+      <text x="1856" y="1026" class="caption-detail">The button sits too low</text>
+    </g>
+    <g id="fixed-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Fixed, then checked again</text>
+      <text x="1856" y="1026" class="caption-detail">Now every cell matches</text>
+    </g>
+    <g id="saved-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Saved with its proof</text>
+      <text x="1856" y="1026" class="caption-detail">Your app is not touched</text>
+    </g>
+  </g>
+</svg>
+</body>
+</html>

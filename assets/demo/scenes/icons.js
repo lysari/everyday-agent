@@ -117,9 +117,7 @@ function drawIcons(t) {
   drawPrompt(iconsPrompt, t, {
     typeAt: ICONS_TYPE_AT,
     sendAt: ICONS_SEND_AT,
-    box: t < ICONS_SEND_AT
-      ? mixBox({ x: 960, y: 540, width: 0, height: 0, radius: 0 }, TWO_LINE_BAR, spring(t, 0.08, 0.5, 0.75))
-      : dockPrompt(iconsPrompt, t, ICONS_SEND_AT),
+    box: placePrompt(iconsPrompt, t, { openAt: 0.08, sendAt: ICONS_SEND_AT }),
   });
   leaveDock(iconsPrompt, t, DIVE_AT);
   drawCaption(iconsCaption, t, FOLDER_AT + 0.28, DIVE_AT);

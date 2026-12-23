@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>everyday-agent update film</title>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="object-icons.js"></script>
+  <script defer src="stage.js"></script>
+  <script defer src="prompt.js"></script>
+  <script defer src="scenes/title.js"></script>
+  <script defer src="scenes/update.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="everyday-agent update film">
+  <defs>
+    <linearGradient id="bubble-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="stop-coral-light"/>
+      <stop offset="1" class="stop-coral"/>
+    </linearGradient>
+    <linearGradient id="drawer-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="stop-blue-light"/>
+      <stop offset="1" class="stop-blue"/>
+    </linearGradient>
+    <linearGradient id="shelf-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="stop-amber-light"/>
+      <stop offset="1" class="stop-amber"/>
+    </linearGradient>
+
+    <symbol id="bubble" viewBox="0 0 32 32">
+      <path d="M7 4h18a4.5 4.5 0 0 1 4.5 4.5v10A4.5 4.5 0 0 1 25 23H15l-7 6v-6H7a4.5 4.5 0 0 1-4.5-4.5v-10A4.5 4.5 0 0 1 7 4Z" fill="url(#bubble-body)"/>
+      <rect x="7.5" y="9.5" width="17" height="2.8" rx="1.4" class="surface"/>
+      <rect x="7.5" y="15" width="11" height="2.8" rx="1.4" class="coral-dark"/>
+    </symbol>
+    <symbol id="cabinet" viewBox="0 0 32 32">
+      <rect x="4" y="2" width="24" height="28" rx="3" class="blue-dark"/>
+      <rect x="6" y="4" width="20" height="7.4" rx="1.4" fill="url(#drawer-front)"/>
+      <rect x="6" y="12.6" width="20" height="7.4" rx="1.4" fill="url(#drawer-front)"/>
+      <rect x="6" y="21.2" width="20" height="6.8" rx="1.4" fill="url(#drawer-front)"/>
+      <rect x="12" y="6.8" width="8" height="2.2" rx="1.1" class="amber-light-fill"/>
+      <rect x="12" y="15.4" width="8" height="2.2" rx="1.1" class="amber-light-fill"/>
+      <rect x="12" y="23.7" width="8" height="2.2" rx="1.1" class="amber-light-fill"/>
+    </symbol>
+  </defs>
+
+  <rect id="backdrop" width="1920" height="1080"/>
+
+  <g id="title">
+    <g class="title-icon" data-x="250" data-y="224" data-size="290" data-turn="-8"><use href="#bubble" width="32" height="32"/></g>
+    <g class="title-icon" data-x="960" data-y="202" data-size="250" data-turn="5"><use href="#rule-book" width="32" height="32"/><use href="#badge-new" width="32" height="32"/></g>
+    <g class="title-icon" data-x="1670" data-y="224" data-size="290" data-turn="8"><use href="#cabinet" width="32" height="32"/></g>
+    <g class="title-icon" data-x="250" data-y="872" data-size="250" data-turn="7"><use href="#lens" width="32" height="32"/></g>
+    <g class="title-icon" data-x="1670" data-y="872" data-size="260" data-turn="-7"><use href="#agent" width="32" height="32"/></g>
+    <g id="title-words"><text x="960" y="620" class="film-name">update</text></g>
+    <g id="title-line"><text x="960" y="766" class="film-line">Turns a correction into a rule</text></g>
+    <g id="title-foot"><text x="960" y="908" class="film-foot">So you say it only once</text></g>
+  </g>
+
+  <g id="update">
+    <path id="bubble-tail" d="M0 0H110L0 96Z" class="spoken-tint"/>
+    <rect id="spoken-box"/>
+    <g id="spoken-words">
+      <text x="76" y="146" class="spoken">“Always use</text>
+      <text x="76" y="246" class="spoken">named exports”</text>
+    </g>
+    <path id="wording-arrow" d="M0 0H72M42 -30L72 0L42 30" class="link-line link-line-whole"/>
+
+    <g id="cabinet-frame">
+      <rect x="980" y="64" width="876" height="800" rx="56" class="blue-dark"/>
+      <g class="drawer" data-y="349">
+        <rect x="1012" width="812" height="230" rx="36" fill="url(#drawer-front)"/>
+        <rect x="1060" y="56" width="400" height="118" rx="28" class="surface"/>
+        <text x="1260" y="136" class="drawer-name">design</text>
+        <rect x="1500" y="98" width="150" height="34" rx="17" class="amber-light-fill"/>
+        <g class="searched"><circle r="36" class="success"/><path d="M-16 1l11 12 21-23" class="status-mark"/></g>
+      </g>
+      <g class="drawer" data-y="602">
+        <rect x="1012" width="812" height="230" rx="36" fill="url(#drawer-front)"/>
+        <rect x="1060" y="56" width="400" height="118" rx="28" class="surface"/>
+        <text x="1260" y="136" class="drawer-name">thinking</text>
+        <rect x="1500" y="98" width="150" height="34" rx="17" class="amber-light-fill"/>
+        <g class="searched"><circle r="36" class="success"/><path d="M-16 1l11 12 21-23" class="status-mark"/></g>
+      </g>
+    </g>
+
+    <g class="shelf" data-x="640" data-y="196"><path d="M0 60a36 36 0 0 1 36-36H440a36 36 0 0 1 36-24H664a36 36 0 0 1 36 36V260H0Z" class="shelf-far"/></g>
+    <g class="shelf" data-x="540" data-y="270"><path d="M0 60a36 36 0 0 1 36-36H280a36 36 0 0 1 36-24H504a36 36 0 0 1 36 36H804a36 36 0 0 1 36 36V260H0Z" class="shelf-near"/></g>
+    <rect id="slip" class="surface"/>
+    <g id="slip-words">
+      <rect x="44" y="170" width="646" height="108" rx="28" class="danger-tint"/>
+      <text x="64" y="130" class="slip-lead">Never use</text>
+      <text x="64" y="248" class="slip-code">export default</text>
+      <text x="64" y="364" class="slip-detail">Export each value by name</text>
+    </g>
+    <g id="slip-lines">
+      <rect x="44" y="40" width="190" height="26" rx="13" class="check-idle"/>
+      <rect x="44" y="84" width="330" height="34" rx="17" class="danger-tint"/>
+    </g>
+    <g class="shelf" data-x="470" data-y="380">
+      <path d="M0 40a36 36 0 0 1 36-36H944a36 36 0 0 1 36 36V260H0Z" fill="url(#shelf-front)"/>
+      <text x="490" y="122" class="shelf-name">TypeScript rules</text>
+    </g>
+
+    <rect id="coding-drawer" fill="url(#drawer-front)"/>
+    <rect id="coding-plate" class="surface"/>
+    <g id="coding-parts">
+      <text x="248" y="21" class="drawer-name">coding</text>
+      <rect x="488" y="-17" width="150" height="34" rx="17" class="amber-light-fill"/>
+    </g>
+    <g id="coding-searched"><circle r="36" class="success"/><path d="M-16 1l11 12 21-23" class="status-mark"/></g>
+    <g id="search-lens"><use href="#lens" width="32" height="32"/></g>
+
+    <rect id="ruled-box" class="surface"/>
+    <rect id="plain-box" class="surface"/>
+    <g class="run" data-x="64">
+      <use href="#agent" x="56" y="44" width="150" height="150"/>
+      <text x="238" y="146" class="run-title">With the rule</text>
+      <use href="#rule-book" x="716" y="60" width="116" height="116"/>
+      <rect x="40" y="244" width="800" height="284" rx="44" class="check-idle"/>
+      <g class="run-code">
+        <text x="80" y="366" class="run-line"><tspan class="keyword">export</tspan></text>
+        <text x="80" y="456" class="run-line"><tspan class="keyword">function</tspan> <tspan class="name">parseDate</tspan>()</text>
+      </g>
+      <g class="run-mark"><circle r="36" class="success"/><path d="M-16 1l11 12 21-23" class="status-mark"/></g>
+      <text x="228" y="688" class="run-result status-pass">Named export</text>
+    </g>
+    <g class="run" data-x="976">
+      <use href="#agent" x="56" y="44" width="150" height="150"/>
+      <text x="238" y="146" class="run-title">Without the rule</text>
+      <rect x="40" y="244" width="800" height="284" rx="44" class="check-idle"/>
+      <rect id="default-flag" x="316" y="302" width="282" height="88" rx="22" class="danger-tint"/>
+      <g class="run-code">
+        <text x="80" y="366" class="run-line"><tspan class="keyword">export default</tspan></text>
+        <text x="80" y="456" class="run-line"><tspan class="keyword">function</tspan> <tspan class="name">parseDate</tspan>()</text>
+      </g>
+      <g class="run-mark"><circle r="36" class="danger"/><path d="M-13 -13l26 26M13 -13l-26 26" class="status-mark"/></g>
+      <text x="228" y="688" class="run-result status-fail">Default export</text>
+    </g>
+
+    <g id="update-prompt">
+      <text x="72" y="134" class="prompt-line">From now on, always </text>
+      <text x="72" y="230" class="prompt-line">use named exports</text>
+    </g>
+    <g id="wording-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Worded as a check</text>
+      <text x="1856" y="1026" class="caption-detail">So every review can test it</text>
+    </g>
+    <g id="search-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Compared with existing rules</text>
+      <text x="1856" y="1026" class="caption-detail">No duplicate, no conflict</text>
+    </g>
+    <g id="file-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Filed where it belongs</text>
+      <text x="1856" y="1026" class="caption-detail">With the other TypeScript rules</text>
+    </g>
+    <g id="run-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Then two dry runs</text>
+      <text x="1856" y="1026" class="caption-detail">Both get the same small task</text>
+    </g>
+    <g id="proof-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">The rule works</text>
+      <text x="1856" y="1026" class="caption-detail">Only the agent with it follows it</text>
+    </g>
+  </g>
+</svg>
+</body>
+</html>

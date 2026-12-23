@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>everyday-agent use film</title>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="object-icons.js"></script>
+  <script defer src="stage.js"></script>
+  <script defer src="prompt.js"></script>
+  <script defer src="scenes/title.js"></script>
+  <script defer src="scenes/use.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="everyday-agent use film">
+  <defs>
+    <linearGradient id="code-page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="stop-teal-light"/>
+      <stop offset="1" class="stop-teal"/>
+    </linearGradient>
+    <linearGradient id="pencil-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="stop-coral-light"/>
+      <stop offset="1" class="stop-coral"/>
+    </linearGradient>
+
+    <symbol id="chat" viewBox="0 0 32 32">
+      <path d="M13 3h13a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4v4l-5-4h-8a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z" class="violet-fill"/>
+      <path d="M6 10h13a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-7l-6 5v-5a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4Z" fill="url(#folder-front)"/>
+      <rect x="6.5" y="14.5" width="12" height="2.5" rx="1.25" class="amber-pale"/>
+      <rect x="6.5" y="19.5" width="8" height="2.5" rx="1.25" class="amber-pale"/>
+    </symbol>
+    <symbol id="code-file" viewBox="0 0 32 32">
+      <path d="M8.5 2.5H19l7 7V27a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 6 27V5a2.5 2.5 0 0 1 2.5-2.5Z" fill="url(#code-page)"/>
+      <path d="M19 2.5V7a2.5 2.5 0 0 0 2.5 2.5H26Z" class="teal-pale"/>
+      <path d="M13.2 14.5 9.4 18.6l3.8 4.1M18.8 14.5l3.8 4.1-3.8 4.1" class="code-brackets"/>
+    </symbol>
+    <symbol id="pencil" viewBox="0 0 32 32">
+      <g transform="rotate(45 16 16)">
+        <path d="M12 24h8l-4 7.5Z" class="amber-pale"/>
+        <path d="M14.4 28.5h3.2L16 31.5Z" class="coral-dark"/>
+        <rect x="12" y="6" width="8" height="18.4" fill="url(#pencil-body)"/>
+        <rect x="14.6" y="6" width="2.8" height="18.4" class="amber-light-fill"/>
+        <rect x="12" y="3.4" width="8" height="3.4" class="teal-dark"/>
+        <path d="M12 3.6V2a2.5 2.5 0 0 1 2.5-2.5h3A2.5 2.5 0 0 1 20 2v1.6Z" class="red-fill"/>
+      </g>
+    </symbol>
+
+    <clipPath id="thread-view"><rect x="64" y="204" width="1792" height="660"/></clipPath>
+    <clipPath id="api-word"><rect/></clipPath>
+    <clipPath id="list-word"><rect/></clipPath>
+    <clipPath id="test-word"><rect/></clipPath>
+  </defs>
+
+  <rect id="backdrop" width="1920" height="1080"/>
+
+  <g id="title">
+    <g class="title-icon" data-x="250" data-y="224" data-size="290" data-turn="-8"><use href="#chat" width="32" height="32"/></g>
+    <g class="title-icon" data-x="960" data-y="202" data-size="250" data-turn="5"><use href="#rule-book" width="32" height="32"/></g>
+    <g class="title-icon" data-x="1670" data-y="224" data-size="290" data-turn="8"><use href="#code-file" width="32" height="32"/><use href="#badge-approved" width="32" height="32"/></g>
+    <g class="title-icon" data-x="250" data-y="872" data-size="250" data-turn="7"><use href="#pencil" width="32" height="32"/></g>
+    <g class="title-icon" data-x="1670" data-y="872" data-size="250" data-turn="-7"><use href="#lens" width="32" height="32"/></g>
+    <g id="title-words"><text x="960" y="620" class="film-name">use</text></g>
+    <g id="title-line"><text x="960" y="766" class="film-line">One task, right in this chat</text></g>
+    <g id="title-foot"><text x="960" y="908" class="film-foot">Same rules, same review</text></g>
+  </g>
+
+  <g id="use">
+    <rect id="chat-panel" class="surface"/>
+    <g id="chat-heading">
+      <use href="#chat" x="112" y="84" width="108" height="108"/>
+      <text x="244" y="159" class="main-chat">This chat</text>
+    </g>
+
+    <g clip-path="url(#thread-view)">
+      <g class="rule-page" data-x="112">
+        <rect width="548" height="588" rx="56" class="blue-pale"/>
+        <g class="rule-page-words">
+          <use href="#rule-book" x="40" y="36" width="128" height="128"/>
+          <text x="48" y="238" class="file-name">coding/rules.md</text>
+          <rect x="48" y="288" width="452" height="24" rx="12" class="rule-page-line"/>
+          <rect x="48" y="336" width="400" height="24" rx="12" class="rule-page-line"/>
+          <rect x="48" y="384" width="440" height="24" rx="12" class="rule-page-line"/>
+          <rect x="48" y="432" width="336" height="24" rx="12" class="rule-page-line"/>
+          <rect x="48" y="480" width="428" height="24" rx="12" class="rule-page-line"/>
+          <rect x="48" y="528" width="240" height="24" rx="12" class="rule-page-line"/>
+          <g class="rule-page-mark"><circle r="36" class="success"/><path d="M-16 1l11 12 21-23" class="status-mark"/></g>
+        </g>
+      </g>
+      <g class="rule-page" data-x="686">
+        <rect width="548" height="588" rx="56" class="blue-pale"/>
+        <g class="rule-page-words">
+          <use href="#rule-book" x="40" y="36" width="128" height="128"/>
+          <text x="48" y="238" class="file-name">naming.md</text>
+          <rect x="48" y="288" width="388" height="24" rx="12" class="rule-page-line"/>
+          <rect x="48" y="336" width="452" height="24" rx="12" class="rule-page-line"/>
+          <rect x="48" y="384" width="312" height="24" rx="12" class="rule-page-line"/>
+          <rect x="48" y="432" width="436" height="24" rx="12" class="rule-page-line"/>
+          <rect x="48" y="480" width="372" height="24" rx="12" class="rule-page-line"/>
+          <rect x="48" y="528" width="296" height="24" rx="12" class="rule-page-line"/>
+          <g class="rule-page-mark"><circle r="36" class="success"/><path d="M-16 1l11 12 21-23" class="status-mark"/></g>
+        </g>
+      </g>
+      <g class="rule-page" data-x="1260">
+        <rect width="548" height="588" rx="56" class="blue-pale"/>
+        <g class="rule-page-words">
+          <use href="#rule-book" x="40" y="36" width="128" height="128"/>
+          <text x="48" y="238" class="file-name">project-rules.md</text>
+          <rect x="48" y="288" width="436" height="24" rx="12" class="rule-page-line"/>
+          <rect x="48" y="336" width="324" height="24" rx="12" class="rule-page-line"/>
+          <rect x="48" y="384" width="452" height="24" rx="12" class="rule-page-line"/>
+          <rect x="48" y="432" width="396" height="24" rx="12" class="rule-page-line"/>
+          <rect x="48" y="480" width="284" height="24" rx="12" class="rule-page-line"/>
+          <rect x="48" y="528" width="412" height="24" rx="12" class="rule-page-line"/>
+          <g class="rule-page-mark"><circle r="36" class="success"/><path d="M-16 1l11 12 21-23" class="status-mark"/></g>
+        </g>
+      </g>
+
+      <rect class="place-box check-idle"/>
+      <g class="place">
+        <use href="#code-file" x="36" y="-52" width="104" height="104"/>
+        <text x="172" y="16" class="file-name">api.ts</text>
+        <g class="place-code">
+          <text x="640" y="19" class="place-start"><tspan class="keyword">function</tspan> </text>
+          <rect class="place-chip"/>
+          <g clip-path="url(#api-word)"><text class="place-old name">getData</text><text class="place-new name">fetchInvoices</text></g>
+          <text class="place-end">() {</text>
+        </g>
+      </g>
+      <rect class="place-box check-idle"/>
+      <g class="place">
+        <use href="#code-file" x="36" y="-52" width="104" height="104"/>
+        <text x="172" y="16" class="file-name">invoice-list.ts</text>
+        <g class="place-code">
+          <text x="640" y="19" class="place-start"><tspan class="keyword">return</tspan> </text>
+          <rect class="place-chip"/>
+          <g clip-path="url(#list-word)"><text class="place-old name">getData</text><text class="place-new name">fetchInvoices</text></g>
+          <text class="place-end">();</text>
+        </g>
+      </g>
+      <rect class="place-box check-idle"/>
+      <g class="place">
+        <use href="#code-file" x="36" y="-52" width="104" height="104"/>
+        <text x="172" y="16" class="file-name">api.test.ts</text>
+        <g class="place-code">
+          <text x="640" y="19" class="place-start"><tspan class="keyword">await</tspan> </text>
+          <rect class="place-chip"/>
+          <g clip-path="url(#test-word)"><text class="place-old name">getData</text><text class="place-new name">fetchInvoices</text></g>
+          <text class="place-end">();</text>
+        </g>
+      </g>
+      <g class="place-mark"><circle r="36" class="success"/><path d="M-16 1l11 12 21-23" class="status-mark"/></g>
+      <g class="place-mark"><circle r="36" class="success"/><path d="M-16 1l11 12 21-23" class="status-mark"/></g>
+      <g class="place-mark"><circle r="36" class="success"/><path d="M-16 1l11 12 21-23" class="status-mark"/></g>
+
+      <rect id="answer-box"/>
+      <text id="answer-words" x="284" y="753" class="answer">No <tspan class="answer-code">getData</tspan> left</text>
+      <g id="answer-verdict">
+        <rect x="-448" y="-68" width="448" height="136" rx="44" class="surface"/>
+        <text x="-224" y="30" class="answer-pass">[PASS]</text>
+      </g>
+    </g>
+    <g id="search-lens"><use href="#lens" width="32" height="32"/></g>
+
+    <g id="stage-dock">
+      <rect id="stage-pill" height="96" rx="48" class="surface"/>
+      <g class="stage"><circle r="28"/><g class="stage-mark"><circle r="36" class="success"/><path d="M-16 1l11 12 21-23" class="status-mark"/></g><text x="48" y="15" class="prompt-small">Prepare</text></g>
+      <g class="stage"><circle r="28"/><g class="stage-mark"><circle r="36" class="success"/><path d="M-16 1l11 12 21-23" class="status-mark"/></g><text x="48" y="15" class="prompt-small">Implement</text></g>
+      <g class="stage"><circle r="28"/><g class="stage-mark"><circle r="36" class="success"/><path d="M-16 1l11 12 21-23" class="status-mark"/></g><text x="48" y="15" class="prompt-small">Review</text></g>
+    </g>
+
+    <g id="use-prompt">
+      <text x="72" y="134" class="prompt-line">In this chat, rename </text>
+      <text x="72" y="230" class="prompt-line">getData to fetchInvoices</text>
+    </g>
+    <g id="ask-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Say “in this chat”</text>
+      <text x="1856" y="1026" class="caption-detail">Otherwise a fresh agent does the work</text>
+    </g>
+    <g id="prepare-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Reads the rules first</text>
+      <text x="1856" y="1026" class="caption-detail">Every file in full, never a summary</text>
+    </g>
+    <g id="implement-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Changes every place</text>
+      <text x="1856" y="1026" class="caption-detail">The name, its uses and its test</text>
+    </g>
+    <g id="review-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Then the same review</text>
+      <text x="1856" y="1026" class="caption-detail">Is the old name really gone?</text>
+    </g>
+    <g id="done-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Done, in this chat</text>
+      <text x="1856" y="1026" class="caption-detail">One task, start to finish</text>
+    </g>
+  </g>
+</svg>
+</body>
+</html>

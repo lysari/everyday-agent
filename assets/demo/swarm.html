@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>everyday-agent swarm film</title>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="object-icons.js"></script>
+  <script defer src="stage.js"></script>
+  <script defer src="prompt.js"></script>
+  <script defer src="scenes/title.js"></script>
+  <script defer src="scenes/swarm.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="everyday-agent swarm film">
+  <defs>
+    <linearGradient id="report-page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="stop-blue-light"/>
+      <stop offset="1" class="stop-blue"/>
+    </linearGradient>
+    <linearGradient id="bell-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="stop-coral-light"/>
+      <stop offset="1" class="stop-coral"/>
+    </linearGradient>
+
+    <symbol id="report" viewBox="0 0 32 32">
+      <path d="M8.5 2.5H19l7 7V27a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 6 27V5a2.5 2.5 0 0 1 2.5-2.5Z" fill="url(#report-page)" data-from="top"/>
+      <path d="M19 2.5V7a2.5 2.5 0 0 0 2.5 2.5H26Z" class="blue-pale" data-from="centre"/>
+      <rect x="9.5" y="7" width="6.5" height="2.6" rx="1.3" class="blue-pale" data-from="left"/>
+      <rect x="10" y="19" width="3.2" height="6.5" rx="1" class="blue-pale" data-from="bottom"/>
+      <rect x="14.6" y="13" width="3.2" height="12.5" rx="1" class="amber-light-fill" data-from="bottom"/>
+      <rect x="19.2" y="16" width="3.2" height="9.5" rx="1" class="blue-dark" data-from="bottom"/>
+    </symbol>
+    <symbol id="bell" viewBox="0 0 32 32">
+      <path d="M11.8 25a4.2 4.2 0 0 0 8.4 0Z" class="amber-fill" data-from="top"/>
+      <circle cx="16" cy="4.6" r="2.4" class="amber-fill" data-from="centre"/>
+      <path d="M16 4.5a9 9 0 0 0-9 9V21L4.5 25h23L25 21v-7.5a9 9 0 0 0-9-9Z" fill="url(#bell-body)" data-from="top"/>
+      <rect x="3.5" y="22.5" width="25" height="3.6" rx="1.8" class="coral-dark" data-from="centre"/>
+    </symbol>
+  </defs>
+
+  <rect id="backdrop" width="1920" height="1080"/>
+
+  <g id="title">
+    <g class="title-icon" data-x="250" data-y="224" data-size="290" data-turn="-8"><use href="#user" width="32" height="32"/><use href="#badge-approved" width="32" height="32"/></g>
+    <g class="title-icon" data-x="960" data-y="206" data-size="270" data-turn="4"><use href="#report" width="32" height="32"/><use href="#badge-approved" width="32" height="32"/></g>
+    <g class="title-icon" data-x="1670" data-y="224" data-size="290" data-turn="8"><use href="#bell" width="32" height="32"/><use href="#badge-approved" width="32" height="32"/></g>
+    <g class="title-icon" data-x="250" data-y="872" data-size="250" data-turn="7"><use href="#lock" width="32" height="32"/></g>
+    <g class="title-icon" data-x="1670" data-y="872" data-size="260" data-turn="-7"><use href="#agent" width="32" height="32"/></g>
+    <g id="title-words"><text x="960" y="620" class="film-name">swarm</text></g>
+    <g id="title-line"><text x="960" y="766" class="film-line">Builds modules side by side</text></g>
+    <g id="title-foot"><text x="960" y="908" class="film-foot">Experimental, only when you ask</text></g>
+  </g>
+
+  <g id="swarm">
+    <g class="lane" data-y="64">
+      <path class="branch accounts-line" pathLength="1"/>
+      <path class="merge accounts-line" pathLength="1"/>
+      <rect class="worktree accounts-tint"/>
+      <rect class="site surface" width="200" height="200" rx="40"/>
+      <g class="worktree-words">
+        <text y="-6" class="worktree-name">accounts</text>
+        <text y="58" class="worktree-path">.worktrees/accounts</text>
+      </g>
+      <g class="worktree-folder"><use href="#folder" width="32" height="32"/></g>
+      <g class="worker"><use href="#agent" width="32" height="32"/></g>
+    </g>
+    <g class="lane" data-y="344">
+      <path class="branch reports-line" pathLength="1"/>
+      <path class="merge reports-line" pathLength="1"/>
+      <rect class="worktree reports-tint"/>
+      <rect class="site surface" width="200" height="200" rx="40"/>
+      <g class="worktree-words">
+        <text y="-6" class="worktree-name">reports</text>
+        <text y="58" class="worktree-path">.worktrees/reports</text>
+      </g>
+      <g class="worktree-folder"><use href="#folder" width="32" height="32"/></g>
+      <g class="worker"><use href="#agent" width="32" height="32"/></g>
+    </g>
+    <g class="lane" data-y="624">
+      <path class="branch alerts-line" pathLength="1"/>
+      <path class="merge alerts-line" pathLength="1"/>
+      <rect class="worktree alerts-tint"/>
+      <rect class="site surface" width="200" height="200" rx="40"/>
+      <g class="worktree-words">
+        <text y="-6" class="worktree-name">alerts</text>
+        <text y="58" class="worktree-path">.worktrees/alerts</text>
+      </g>
+      <g class="worktree-folder"><use href="#folder" width="32" height="32"/></g>
+      <g class="worker"><use href="#agent" width="32" height="32"/></g>
+    </g>
+
+    <rect id="contract" class="surface"/>
+    <g id="contract-words">
+      <text x="300" y="312" class="rules-title">Shared contract</text>
+      <g class="code">
+        <text x="300" y="460" class="contract-line"><tspan class="keyword">type</tspan> <tspan class="name">Account</tspan> = { email: string };</text>
+        <text x="300" y="564" class="contract-line"><tspan class="keyword">type</tspan> <tspan class="name">Report</tspan> = { total: number };</text>
+        <text x="300" y="668" class="contract-line"><tspan class="keyword">type</tspan> <tspan class="name">Alert</tspan> = { message: string };</text>
+      </g>
+    </g>
+    <g id="contract-lock"><g data-parts-of="lock"/></g>
+    <text id="contract-label" x="214" y="590" class="contract-label">Contract</text>
+
+    <rect id="integration" class="surface"/>
+    <path class="wire accounts-line" d="M856 440V520Q856 640 976 640H1170" pathLength="1"/>
+    <path class="wire reports-line" d="M1238 440V572" pathLength="1"/>
+    <path class="wire alerts-line" d="M1620 440V520Q1620 640 1500 640H1306" pathLength="1"/>
+    <rect class="slot check-idle" y="84"/>
+    <rect class="slot check-idle" y="364"/>
+    <rect class="slot check-idle" y="644"/>
+    <g class="module"><g data-parts-of="user"/><use href="#badge-approved" width="32" height="32"/></g>
+    <g class="module"><g data-parts-of="report"/><use href="#badge-approved" width="32" height="32"/></g>
+    <g class="module"><g data-parts-of="bell"/><use href="#badge-approved" width="32" height="32"/></g>
+    <g id="joint-check">
+      <circle r="88" class="check-idle"/>
+      <g class="check-passed"><circle r="88" class="success"/><path d="M-39 2l28 28 50-54" class="status-mark status-mark-large"/></g>
+    </g>
+    <text id="joint-check-label" x="1238" y="806" class="check-title">Build and tests</text>
+
+    <g id="swarm-prompt">
+      <text x="72" y="134" class="prompt-line">Use swarm to build </text>
+      <text x="72" y="230" class="prompt-line">accounts, reports and alerts</text>
+    </g>
+    <g id="ask-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Only when you ask for it</text>
+      <text x="1856" y="1026" class="caption-detail">Swarm is experimental</text>
+    </g>
+    <g id="contract-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Shared types first</text>
+      <text x="1856" y="1026" class="caption-detail">Written, then locked</text>
+    </g>
+    <g id="lanes-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">All at the same time</text>
+      <text x="1856" y="1026" class="caption-detail">Each in its own Git worktree</text>
+    </g>
+    <g id="merge-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Merged as each one passes</text>
+      <text x="1856" y="1026" class="caption-detail">No waiting for the others</text>
+    </g>
+    <g id="wire-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Wired together</text>
+      <text x="1856" y="1026" class="caption-detail">Then checked as one</text>
+    </g>
+    <g id="fold-caption" class="caption-end">
+      <text x="1856" y="972" class="caption-title">Worktrees fold away</text>
+      <text x="1856" y="1026" class="caption-detail">Only after the check passes</text>
+    </g>
+  </g>
+</svg>
+</body>
+</html>
