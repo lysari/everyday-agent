@@ -3,6 +3,7 @@
 Apply when choosing, styling or drawing icons.
 
 - Give each object type one icon and use it wherever that type appears, at every size. Never draw a second icon for the same type, e.g. `the invoice icon in the sidebar, the tab and the detail header is one glyph at three sizes`.
+- Give items that sit side by side and mean different things different icons. Never repeat one icon across sibling cards, tabs or rows that name different things, e.g. `an inbox count card and an outbox count card show an inbox tray and a paper plane, never one envelope on both`.
 - Draw object icons and action icons in two separate styles, and never mix the styles inside one group, e.g. `filled folder and document icons in the tree, line edit and refresh icons in the action bar`.
 - Show an object's state with a small badge on the icon's bottom-right corner and keep the base icon unchanged. Never swap in a different icon per state, e.g. `a server icon with a small green check when online and a small red cross when offline`.
 - Draw a derived type as its base type's icon plus one modifier mark, never as an unrelated glyph, e.g. `a shared folder is the folder icon with a small person mark`.

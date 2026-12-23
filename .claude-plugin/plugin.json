@@ -1,6 +1,6 @@
 {
   "name": "everyday-agent",
-  "version": "2.1.17",
+  "version": "2.1.18",
   "description": "Maintainable coding rules for real, long-lived projects — project profiling, fresh-context workflows, parallel swarms, automated diff reviews, and learned rules.",
   "author": {
     "name": "lysari",
