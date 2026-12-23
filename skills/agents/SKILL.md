@@ -1,8 +1,8 @@
 ---
 name: agents
-description: 'Use for any coding or UI task (writing, editing, refactoring, or building components and styles), reviewing or auditing diffs, onboarding or profiling a repository ("init", "profile this repo"), running a swarm of parallel sub-agents in separate worktrees when the user asks for one, or saving coding/UI rules and session corrections ("make this a rule", "from now on", "remember this").'
+description: 'Use for any coding or UI task (writing, editing, refactoring, or building components and styles), reviewing or auditing diffs, onboarding or profiling a repository ("init", "profile this repo"), running a swarm of parallel sub-agents in separate worktrees when the user asks for one, cloning a UI, page or visual effect from an image, video or link when the user asks to clone it, or saving coding/UI rules and session corrections ("make this a rule", "from now on", "remember this").'
 metadata:
-  version: "2.1.18"
+  version: "2.1.19"
 ---
 
 # everyday-agent
@@ -21,7 +21,9 @@ Follow the first rule that matches:
    → Read and follow [`workflows/review.md`](workflows/review.md).
 3. **Save a coding or UI rule / correction** (e.g. "make this a rule", "from now on", "remember this")
    → Read and follow [`workflows/update.md`](workflows/update.md).
-4. **Code or UI change — default to [`workflows/workflow.md`](workflows/workflow.md):**
+4. **Clone a UI, page, visual effect or asset, only when the user explicitly asks to clone it** (e.g. "clone this page", "clone this screenshot")
+   → Read and follow [`workflows/clone.md`](workflows/clone.md), which says which of the rules below apply. Never pick it because a request comes with a reference image, and never for cloning a Git repository or an object in code.
+5. **Code or UI change — default to [`workflows/workflow.md`](workflows/workflow.md):**
    - If `.agents/project-rules.md` does not exist and the request changes code, follow [`workflows/init.md`](workflows/init.md) first, then continue below.
    - **Default (all features, bug fixes, UI work, refactors, and one-file fixes):** follow [`workflows/workflow.md`](workflows/workflow.md). The main chat never edits code itself, however small the change.
    - **Swarm (experimental), only when the user explicitly asks for it** (e.g. "use swarm", "build these modules in parallel"): follow [`workflows/swarm.md`](workflows/swarm.md). Never pick it because a request has many modules; use the default instead.

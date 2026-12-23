@@ -149,6 +149,7 @@ The plugin ships one skill, [`agents`](skills/agents/SKILL.md), which routes eac
 | --- | --- |
 | [`workflow.md`](skills/agents/workflows/workflow.md) | **Default** — splits a goal into tasks and executes each in a fresh sub-agent with built-in review |
 | [`swarm.md`](skills/agents/workflows/swarm.md) | **Experimental, only when you ask for it** (e.g. "use swarm") — runs parallel sub-agents in separate Git worktrees with an integration check |
+| [`clone.md`](skills/agents/workflows/clone.md) | **Only when you ask to clone** (e.g. "clone this page") — rebuilds a UI, page or visual effect from an image, video or link in `tests/<target>/`, and scores the match against the source |
 | [`use.md`](skills/agents/workflows/use.md) | Runs a single task in the current chat: prepare, implement, and review |
 | [`init.md`](skills/agents/workflows/init.md) | Profiles a repository and creates `.agents/project-rules.md` and `AGENTS.md` |
 | [`review.md`](skills/agents/workflows/review.md) | Checks the `git diff` against the full rule files, item by item |
