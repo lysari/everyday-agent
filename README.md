@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo.gif" width="820" alt="everyday-agent demo: auto-routed workflow, fresh sub-agent, in-place diff, and automated review gate">
+  <a href="assets/demo.mp4"><img src="assets/demo.gif" width="820" alt="everyday-agent demo film: prompts become a colourful icon set, a screenshot rebuilt in code and checked cell by cell, a settings page made only from the picked features, a login change edited in place and reviewed until every rule passes, and a saved rule that corrects a later export"></a>
 </p>
 
 ---
@@ -128,6 +128,92 @@ everyday-agent activates automatically in every session. To steer it explicitly,
 ```
 
 It picks the right workflow for the request. To force one, name it: `/everyday-agent:agents init`, `/everyday-agent:agents review my diff`, `/everyday-agent:agents from now on <rule>`, or `/everyday-agent:agents in this chat <task>`.
+
+## Recommended usage
+
+Ask in plain words. Copy a prompt and try it.
+
+### Draw colourful icons
+
+<p align="center">
+  <img src="assets/usage/icons.svg" width="600" alt="Example icon set in one filled, multi-colour style. Top row: folder, invoice, user and an invoice with an approved badge. Bottom row: shared folder, new user, rejected invoice and calendar.">
+</p>
+
+```text
+Draw colourful icons for folder, invoice and user, plus an "approved" badge
+```
+
+You get filled, multi-colour SVG icons in one style, with a state such as "approved" shown as a small corner badge. The artwork above is an example drawn to the plugin's icon rules: the top row answers this prompt, and the bottom row extends the same set.
+
+### Clone a UI
+
+<p align="center">
+  <img src="assets/usage/clone.svg" width="600" alt="Illustration of a clone in three steps: a source screenshot, the rebuilt screen, and the rebuild verified against the screenshot on a grid.">
+</p>
+
+Attach a screenshot and ask:
+
+```text
+Clone this screenshot
+```
+
+You get a copy in `tests/<target>/`, with a match score against your screenshot and proof files. For motion, attach a recording and ask:
+
+```text
+Clone the hover effect in this video
+```
+
+You get a working demo of the effect, checked against your video.
+
+### Everyday work
+
+<img src="assets/usage/screen.svg" width="24" height="24" align="absmiddle" alt="Browser window icon">&nbsp;&nbsp;**A new screen:** you get a numbered feature list first, and only the items you pick get built.
+
+```text
+Build a settings page
+```
+
+<img src="assets/usage/component.svg" width="24" height="24" align="absmiddle" alt="Puzzle piece icon">&nbsp;&nbsp;**A new component:** your existing components and colour tokens are reused.
+
+```text
+Add a profile card that supports dark mode
+```
+
+<img src="assets/usage/bug.svg" width="24" height="24" align="absmiddle" alt="Beetle icon">&nbsp;&nbsp;**A bug fix:** a small fix at the cause, with no `_v2` copy.
+
+```text
+The invoice total rounds wrong, fix it
+```
+
+<img src="assets/usage/chat.svg" width="24" height="24" align="absmiddle" alt="Chat bubbles icon">&nbsp;&nbsp;**A quick change here:** done in your current chat, without a sub-agent.
+
+```text
+In this chat, rename getData to fetchInvoices
+```
+
+<img src="assets/usage/modules.svg" width="24" height="24" align="absmiddle" alt="Stacked blocks icon">&nbsp;&nbsp;**Parallel modules:** sub-agents work in separate Git worktrees (experimental).
+
+```text
+Use swarm to build the reports and notifications modules
+```
+
+<img src="assets/usage/review.svg" width="24" height="24" align="absmiddle" alt="Clipboard checklist icon">&nbsp;&nbsp;**A check before commit:** a rule-by-rule report from the real `git diff`.
+
+```text
+Review my diff
+```
+
+<img src="assets/usage/rule.svg" width="24" height="24" align="absmiddle" alt="Rule book icon">&nbsp;&nbsp;**No repeat corrections:** a saved rule that later reviews check.
+
+```text
+From now on, always use named exports
+```
+
+**Tips**
+
+- **Icons:** if your project already has an icon set, new icons match its style instead. Toolbar actions such as edit and refresh get thin one-colour line icons by default.
+- **Cloning:** say "clone". A reference image on its own is treated as a normal UI task. A clone can start from an image, a video or a link (a live page needs a browser tool), and goes into your app only if you ask.
+- **Switches:** add "design off", "thinking off", "no comments" or "full comments" to any request.
 
 ## How it works
 

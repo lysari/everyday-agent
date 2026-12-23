@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="title">
+  <title id="title">Chat bubbles</title>
+
+  <style>
+    .violet { fill: #8b61e3; }
+    .amber-light { stop-color: #fbc044; }
+    .amber { stop-color: #ec940d; }
+    .amber-pale { fill: #f8e4a7; }
+  </style>
+
+  <defs>
+    <linearGradient id="chat-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="amber-light"/>
+      <stop offset="1" class="amber"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M13 3h13a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4v4l-5-4h-8a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z" class="violet"/>
+  <path d="M6 10h13a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-7l-6 5v-5a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4Z" fill="url(#chat-front)"/>
+  <rect x="6.5" y="14.5" width="12" height="2.5" rx="1.25" class="amber-pale"/>
+  <rect x="6.5" y="19.5" width="8" height="2.5" rx="1.25" class="amber-pale"/>
+</svg>

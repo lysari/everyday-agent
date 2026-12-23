@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="title">
+  <title id="title">Puzzle piece</title>
+
+  <style>
+    .green-pale { fill: #b4eec7; }
+    .green-light { stop-color: #59d483; }
+    .green { stop-color: #14a75b; }
+    .green-knob { fill: #59d483; }
+  </style>
+
+  <defs>
+    <linearGradient id="component-piece" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="green-light"/>
+      <stop offset="1" class="green"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="13.5" cy="7.5" r="4.8" class="green-knob"/>
+  <circle cx="24.5" cy="19" r="4.8" class="green-knob"/>
+  <rect x="3" y="9" width="21" height="21" rx="3" fill="url(#component-piece)"/>
+  <rect x="7.5" y="23" width="9" height="2.8" rx="1.4" class="green-pale"/>
+</svg>
