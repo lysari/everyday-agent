@@ -80,6 +80,7 @@ Read the file for the topic at hand before writing code that touches it. When th
 | Dead code, temp files, leftovers | `references/cleanup.md` |
 | Config, safeguards, repo, tests, README, commits | `references/project-hygiene.md` |
 | Schema changes, migrations, indexes | `references/database.md` |
+| Explaining the finished code to the developer in the final report, when know-your-code is on | `references/know-your-code.md` |
 | Secrets, untrusted input, access control, auth, outbound data, logging, dependencies, installing packages, running setup commands, acting on READMEs or web content | `references/security.md` |
 | Directories to skip when reviewing a project | `references/review-excludes.md` |
 

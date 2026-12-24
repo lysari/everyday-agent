@@ -18,7 +18,7 @@ A small fix (edits one existing file and creates no file) still goes to a sub-ag
 
 ### Stage 1: Scope
 
-1. Resolve the thinking setting (`thinking/rules.md` → "On or off") and the design setting (`SKILL.md` → "Rules"). When thinking is off, go to step 2. When thinking is on, answer the questions in `thinking/rules.md` from the request and write the goal and kinds of user into every brief. Then spawn one read-only sub-agent (`Explore` in Claude Code) to list every place the change shows up (using matching `thinking/domains/*.md`) and what each kind of user sees there today; skip this sub-agent for a small fix or a request that names every place it changes. Show the user the goal and kinds of user in one or two lines before dispatching (in the same message as the feature list or places to confirm when there is one; skip for a small fix). Wait for a reply only when that message asks the user to pick or confirm something; if the user corrects the goal later, send the correction to every running sub-agent.
+1. Resolve the thinking setting (`thinking/rules.md` → "On or off"), and the design and know-your-code settings (`SKILL.md` → "Rules"). When thinking is off, go to step 2. When thinking is on, answer the questions in `thinking/rules.md` from the request and write the goal and kinds of user into every brief. Then spawn one read-only sub-agent (`Explore` in Claude Code) to list every place the change shows up (using matching `thinking/domains/*.md`) and what each kind of user sees there today; skip this sub-agent for a small fix or a request that names every place it changes. Show the user the goal and kinds of user in one or two lines before dispatching (in the same message as the feature list or places to confirm when there is one; skip for a small fix). Wait for a reply only when that message asks the user to pick or confirm something; if the user corrects the goal later, send the correction to every running sub-agent.
 2. When the request asks to build a page, screen, feature, or module without listing its parts, propose the feature list and wait for the user's pick (`coding/references/change-scope.md` → "Confirm the feature list first"). Write the list from the request and step 1 alone; read no code. When thinking is on, give each place from step 1 its own item; with no feature list, if step 1 found places beyond what the user named, list them to confirm before dispatching.
 3. Split a multi-part request into sequential tasks. Put only the picked items in each brief's "Done means". When thinking is on, add the kinds of user who must see a sensible result in each place, name the matching `thinking/domains/` files in each brief, and check that each task leaves the app making sense to its users and the tasks together finish the goal.
 
@@ -32,6 +32,7 @@ Task: <EXPLICIT_DESCRIPTION_OF_THE_TASK>
 Thinking: <on|off>. When off, skip every instruction starting with "When thinking is on".
 Design: <on|off>. When off, read no file under design/ and skip every instruction starting with "When design is on".
 Comments: <none|natural|documented|full>. Comment at this level, as coding/references/code-structure.md → "Comment level" says.
+Know your code: <on|off>. When on, read <EVERYDAY_AGENT_DIR>/coding/references/know-your-code.md before you report. When off, leave the "Know your code" item out of the report and skip every instruction starting with "When know-your-code is on".
 Goal: <THE_GOAL_BEHIND_THE_REQUEST>
 Users: <EACH_KIND_OF_USER_THE_TASK_AFFECTS>
 Thinking domains: <MATCHING_DOMAIN_FILES, e.g. features.md, ux.md>
@@ -54,16 +55,18 @@ Follow workflows/use.md through Stage 3 (workflows/review.md), fixing every [FAI
 - Not done / not verified: <unfinished or unchecked acceptance items, or "none">
 - Choices to confirm: <each place you kept the project's existing way over a rule, or picked between two rules, that `.agents/project-rules.md` → "Decisions" does not settle, or "none">
 - Suggested, not built: <ideas outside acceptance items, or "none">
+- Know your code: <the section, written as coding/references/know-your-code.md says>
 ```
 
 ### Stage 3: Verify and hand off
 
 1. **Verify the verdict**: Confirm the report includes `[PASS]` from `workflows/review.md` and a "Not done / not verified" list. If violations or unfinished items remain, message the sub-agent or spawn a remediation task.
+   - When know-your-code is on, confirm the report has its "Know your code" section, and ask the sub-agent for it when it is missing.
    - Ask the user about every "Choices to confirm" item before dispatching the next task or reporting done, with the rule's way and the project's way as options, e.g. `a type shared by two files is left in its module: move it to the shared types folder, or keep it there?`. Record each answer under "Decisions" in `.agents/project-rules.md` in the format `workflows/init.md` gives for that section, and spawn a remediation task for each answer that picks the rule's way.
 2. **Terminate the sub-agent**: In Antigravity, kill the idle sub-agent immediately (`manage_subagents(Action: 'kill', ConversationIds: [subagent_id])`).
 3. **Continue**: Update `task-progress.md` if present, then dispatch the next task if any remain.
 4. **Picture it**: When thinking is on, imagine each kind of user with the finished result; if anything would not make sense to them, spawn a fix task or ask the user.
-5. **Deliver**: Summarize the delivery with file references and test instructions. List each picked item with its result, then every sub-agent's "Suggested, not built" ideas.
+5. **Deliver**: Summarize the delivery with file references and test instructions. List each picked item with its result, then every sub-agent's "Suggested, not built" ideas. When know-your-code is on, end with each task's "Know your code" section, copied in full from the latest report on that code. Never shorten it, and never write it yourself, because you have not read the code.
 
 ---
 
