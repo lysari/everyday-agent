@@ -6,6 +6,8 @@ Thank you for your interest in contributing to **everyday-agent**! This reposito
 
 ## 🚀 How to Contribute
 
+Read [GOAL.md](GOAL.md) first. A change that goes against a goal there is not accepted, even when it makes the plugin faster.
+
 Because the `main` branch is locked and protected, all contributions must go through the Pull Request workflow:
 
 1. **Fork** or create a feature branch from `main`:
