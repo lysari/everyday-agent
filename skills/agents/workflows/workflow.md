@@ -6,7 +6,7 @@ A small fix (edits one existing file and creates no file) still goes to a sub-ag
 
 ## Main agent rules
 
-- Never read project source code, search the codebase, or investigate a bug. All exploration and root cause analysis happen in the sub-agent.
+- Never read project source code or an example the user supplies, search the codebase, or investigate a bug, even to write a better brief. Put the example's path in the brief. All exploration and root cause analysis happen in the sub-agent.
 - Never edit files directly. All implementation happens in sub-agents.
 - Dispatch as soon as the task is understood.
 - Keep a live progress artifact (`task-progress.md`) in the IDE's artifact panel with task milestones, touched files, and audit gates, except for a small fix.
