@@ -2,14 +2,18 @@
 
 Build UI that looks and behaves as if one careful designer and developer made every screen: reuse the project's components and design values, keep spacing, colour and type consistent, and make every screen clear, forgiving, and usable by keyboard and screen reader.
 
+Two sources decide a screen:
+- **UX comes from the project's context**: what the user came to do, the fewest steps to do it, and the data they need to decide. When thinking is on, `thinking/domains/ux.md` holds these rules.
+- **UI comes from Apple's Human Interface Guidelines**: how each part looks and behaves. The files below carry them.
+
 These rules apply only when design is on, as the router `SKILL.md` → "Rules" resolves it.
 
 ## Focus and restraint
 - Give every element one job: state a fact, offer an action, show a state, group things or identify them. Remove every gradient, glow, texture, line, badge and border that does none of these, e.g. `a forecast tile in sky blue because the sky is clear, beside a plain white tile for the step count`. A picture of the item and an icon that names a row both identify, so they stay.
 - Bring richness from the content itself: show the real cover, photo, product shot, map, portrait or chart of the thing on screen, large enough to recognise. Never leave an item that has a picture as text only, and never use decoration in its place, e.g. `an album's artwork beside its title and artist`. When the real picture is missing, use a placeholder of the same size in one of the product's own colours with the item's name on it, never a grey box or an invented picture passed off as real, and name it in the report.
-- When the content has a picture, a pass or a state with its own colour, show it at full strength, at most two such areas on a screen, and place it lower or make it smaller when it competes with the focal point. Never colour a plain fact's card to brighten the screen, e.g. `a boarding pass in full brand blue below the departure time, and a customer number in plain text`.
-- Give each main screen one memorable detail made from its own content: draw or arrange the real items, places or progress in a way only this product would, in or beside the focal card. Never use a glow, pattern or shape that could sit in any app, and never add a second one, e.g. `a train ticket whose route is a small line with its real stops, the current one filled`. Leave it out of forms, settings, long lists and empty cards.
-- Give each screen one focal point, and each card one, and make it lead by size, contrast or position. Never let a background, picture frame or decoration draw the eye before it, e.g. `a large arrival time over a plain surface with the platform and seat in small type`.
+- Keep strong colour for the main action, a status, and content that has its own colour, such as a picture, a pass or a sky. Never spread the brand colour over controls or plain facts to brighten the screen, e.g. `a boarding pass in full brand blue below the departure time, and a customer number in plain text`. When coloured content competes with the focal point, place it lower or make it smaller.
+- Give each main screen one memorable detail that helps with the screen's task and is made from its own content: draw or arrange the real items, places or progress in a way only this product would, in or beside the focal card. Never mistake decoration for it: no glow, pattern or shape that could sit in any app, e.g. `a train ticket whose route is a small line with its real stops, the current one filled`. Leave it out of forms, settings, long lists and empty cards.
+- Order content by importance from the top and the leading side, give each screen and each card one focal point there, and make it lead by size, contrast or position. Never let a background, picture frame or decoration draw the eye before it, e.g. `a large arrival time at the top left over a plain surface, with the platform and seat in small type below`.
 - Show rank through position, grouping, size and weight first, and add colour only for an action, a state or a category. Never add an effect to make a plain layout look finished, e.g. `a bold name over a grey date, never a tinted glow behind both`.
 - Say each fact once in a view. Never repeat it as a number, a sentence and a badge, e.g. `"3 unread" beside the title, with no badge and no line saying there are three messages`.
 - Leave free space empty once the content is complete. Never fill it with a pattern, a shape or a larger copy of the content, e.g. `a ticket whose middle stays blank between the seat details and the barcode`.
@@ -34,10 +38,10 @@ These rules apply only when design is on, as the router `SKILL.md` → "Rules" r
 
 ## Navigation and controls
 - Never fit a horizontal tab strip or segmented control into a column too narrow for its labels. Use a vertical list, a dropdown or scrolling pills there, e.g. a vertical list of category links in a 240-wide sidebar, never five horizontal tabs.
-- Never enclose a toolbar, header or breadcrumb row of pill buttons or badges in an outer pill or bordered box. Keep the row's container transparent, e.g. pill buttons on a transparent header strip. A segmented filter, where only the selected item is a pill, follows `references/navigation.md`.
+- Never enclose a toolbar, header or breadcrumb row of pill buttons or badges in an outer pill or bordered box. Keep the row's container transparent, e.g. pill buttons on a transparent header strip. Icon buttons with no background of their own share one container per group instead, e.g. `back and forward arrows in one glass capsule`. A segmented filter, where only the selected item is a pill, follows `references/navigation.md`.
 - Give every control a hit target of at least 32 for a pointer on the web, 44 on touch, and the size in `references/platforms.md` in a native app, with distinct rest, hover, active, disabled and keyboard focus states, e.g. `a 16 icon in a 32 hit area with a hover tint and a focus ring, never a bare 16 glyph with no feedback`.
 - Keep the accent colour for the one main action or active selection in a view, and keep other chrome and actions neutral, e.g. `one filled submit button beside neutral secondary actions, never three brightly coloured buttons in one toolbar`.
-- Never wrap an outline glyph in a tinted rounded square or circle as an object icon, e.g. `a filled two-tint document icon with a bottom-right badge, never an outline page inside a rounded square`.
+- Use simple one-colour icons in one consistent style, as `references/icons.md` says. Never use a shaded, multi-colour picture as an interface icon, e.g. `an outline folder in the accent colour beside its name`.
 
 ## Corner radius
 - Give an inner element that fills a padded rounded container, such as a picture, field or highlight, the outer radius minus the padding, and `0` when the padding is at least the outer radius, e.g. padding `8` inside radius `24` gives `16`, and padding `16` inside radius `12` gives `0`.
@@ -68,7 +72,7 @@ Before building or changing UI, read every file below whose topic it touches and
 | Type sizes, weights, line heights, headings, text hierarchy, captions | `references/typography.md` |
 | UI from a reference image | `references/reference-images.md` |
 | Choosing, styling or drawing icons | `references/icons.md` |
-| Worked icon examples: object, state badge, derived type, action | `references/icon-examples.md` |
+| Worked icon examples: outline, filled, state badge, derived type | `references/icon-examples.md` |
 | Animations, transitions, motion | `references/motion.md` |
 
 ## Changing these rules

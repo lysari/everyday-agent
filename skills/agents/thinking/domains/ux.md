@@ -9,6 +9,9 @@ Look at every control, label, menu, message, and empty state the user sees on ea
 - Make the action each user can take the main control. Never keep a control the user cannot use and move their real action behind it, e.g. a user who may only do one of two create actions sees a button for that action, never a disabled button for the other one with theirs hidden in its menu.
 - Hide an action the user's role never allows. Disable an action only when the user can unlock it with a step they can take, and say that step next to it, e.g. "Submit" stays disabled until the required fields are filled, and the missing field is named.
 - Label each control with what happens when the user clicks it. A control that opens a menu holds variants of its own action, never a different action.
+- Make the most frequent task the most convenient one: open on it, fill in what the system already knows, and offer choices before typing. Count the steps before and after the change, and never add one to a frequent task, e.g. `a returning customer orders again from the first screen with their address filled in`.
+- Choose the data from the question each user opens the screen to answer in this project. Lead with the answer, follow with the data that explains it, and use the project's own words and units. Never show a field only because the record has it, e.g. `a warehouse screen opens with "3 items run out this week" and the items, not with every stock column`.
+- Choose the form from what the user does with the data: a list or table to find and act on items, a chart to compare or see a change, one number with its meaning for a status. Never use a chart where people only look up a value, e.g. `a table of invoices with a chart of monthly income above it`.
 - Picture a first-time user of each kind on the finished screen. When they could not find and finish their main task without someone explaining the screen, change the screen.
 
 ## Examples of what a literal build misses

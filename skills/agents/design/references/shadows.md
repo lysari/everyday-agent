@@ -26,7 +26,7 @@ Apply when adding or changing a shadow, a raised or pressed surface, an edge hig
 
 - Colour a neutral element's shadow with a very dark shade of the surface it falls on: OKLCH lightness 20 to 30, chroma 0.03 to 0.06, on the surface's hue. Never use pure black on a light surface, e.g. `a deep navy shadow at 13% on a pale blue-grey canvas`.
 - Give a strongly coloured element a soft layer in its own hue, 5 to 15 lightness points darker, at 40% to 55% opacity with a negative spread of about a third of the blur, and keep the table's tight layer in the neutral shadow colour. Never put a grey or black soft layer under it, e.g. `a blue button over a neutral 2 down, 4 blur layer at 5% and a blue 12 down, 24 blur, -8 spread layer at 45%`.
-- Use at most one coloured shadow on a screen, under the main action or the hero element, e.g. `the main button glows softly while the cards keep neutral shadows`.
+- Use at most one coloured shadow on a screen, under the main action or the hero element, e.g. `a soft blue shadow under the main button while the cards keep neutral ones`.
 
 ## Raised and pressed surfaces
 

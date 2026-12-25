@@ -3,6 +3,7 @@
 Apply when adding or changing animations, transitions or motion.
 
 - When the project has its own motion skill or guide, read and follow it first. Its easing curves, durations, motion variables and reference code replace every conflicting rule here and in the framework rules, e.g. `a project guide that sets a 420ms panel slide and reads its duration from a variable keeps both`.
+- Add motion only to show what changed or to answer a gesture, close a view back along the path it opened, and let people act before it finishes. Give an action people repeat all day its press state and nothing more, e.g. `a sheet that slides up closes downwards, and moving between table cells animates nothing`.
 - When the project has no motion guide, animate state changes, opening and closing views, and layout changes with a spring or an ease-out curve lasting 150ms to 350ms. Never use linear timing or an instant jump, e.g. `a dropdown opening with a spring over 300ms`.
 - Slow every moving element to a near stop before its end position, when closing as well as opening. Never end a move at high speed, e.g. `a closing panel moves fastest in the first half and slows into place`.
 - When a panel, menu or highlight opens or moves, go slightly past the end position and settle back, with a smaller overshoot for a smaller element. Never overshoot a fade or a colour change, e.g. `a large sheet passes its end by several pixels, a small icon by a few percent of its size`.

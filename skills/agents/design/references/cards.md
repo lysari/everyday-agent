@@ -13,7 +13,7 @@ Give each card one surface, by what it holds.
 | A cut-out picture and name in a short row of promoted items | Two flat bands of one hue (see "Horizon card") | Near-black on the light band |
 | A cut-out picture and name in an ordinary catalogue or results grid | Pure white | Primary and secondary neutrals |
 | Text or numbers only, such as a metric or summary tile | Pure white (the raised surface in dark mode) | Primary and secondary neutrals |
-| One glowing object or live reading | Black or the category's deep shade | White and translucent white |
+| One vivid object or live reading | Black or the category's deep shade | White and translucent white |
 | A person or place | Edge-to-edge photo | Caption outside the card |
 
 - Make plain surfaces the majority of a feature card row, with at most two gradient cards. Never colour every card, e.g. `six cards: five white tiles and one violet statement card`.
@@ -22,7 +22,7 @@ Give each card one surface, by what it holds.
 - On hover or keyboard focus, lift a link card with a slightly deeper shadow and at most a 1% scale over 300ms ease-out. Never move it, recolour it or scale it more, e.g. `the shadow going from 8% to 16% opacity while the card grows to 1.01`.
 - On press, squash a card or full-width row by 1% to 2% only, not the stronger button squash in `references/motion.md`, e.g. `a card pressing to 1.01 wide by 0.985 tall`.
 - Colour a whole card only when the colour identifies the thing or shows its state, as one flat colour or one gentle gradient of a single hue. Every other card keeps the plain surface from the table, the screen's hero metric included. Never build a card surface from blurred pools of colour, e.g. `a forecast tile in the blue of a clear sky beside plain white tiles for steps and sleep`.
-- Give a pass, ticket, ID or membership card one flat brand colour at full strength, OKLCH lightness 25 to 60, under light text, or one real picture or illustration of what it is for. Never make it a pale tint, and never add grain, contour lines, waves, glows or an abstract pattern to any card, e.g. `a transit pass in flat deep blue, or an exhibition ticket filled by one of its paintings`.
+- Make a pass, ticket, ID or membership card recognisable at a glance with the brand's own colour, its logo or icon, or one full picture of what it is for, and keep only the details people need quickly on its front. Check its text against the colour or picture behind it. Never add grain, contour lines, waves, glows or an abstract pattern to any card, e.g. `a transit pass in the operator's blue, or an exhibition ticket filled by one of its paintings`.
 - Emphasise a featured card with type scale and whitespace. Never nest a bordered card inside a coloured card or combine coloured borders, glows and oversized accent pills on one card, e.g. `a hero metric tile with a plain surface, a large tabular count and a small chevron`.
 - Inset a status pill, tag or badge inside the card's padding, never flush against a rounded corner, and frame an avatar or picture on a dark or rich surface with a translucent tonal rim, never a stark white border, e.g. `an inset frosted status pill and a translucent-rimmed portrait on a dark pass`.
 - Leave text-only link lists and short multi-column summaries on the page canvas, separated by whitespace or one hairline. Never give each plain text column its own card, e.g. `three editorial columns split by 1-wide hairlines, never six bordered cards of links`.

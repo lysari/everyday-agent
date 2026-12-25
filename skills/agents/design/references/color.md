@@ -16,7 +16,7 @@ Apply when picking a colour, building a palette, or drawing a gradient, glow or 
 | Band | Lower band of a horizon card | 50 to 75 | 0.08 to 0.15 |
 | Pale | Upper band of a horizon card, under near-black text | 80 to 90 | 0.05 to 0.08 |
 | Tint | Section canvas or quiet fill | 95 to 99 | 0.01 to 0.035 |
-| Deep | Dark art surface behind a glowing vivid shape | 18 to 25 | 0.06 to 0.09 |
+| Deep | Dark surface behind a vivid shape | 18 to 25 | 0.06 to 0.09 |
 
 - Treat each chroma range as a target. When a hue cannot reach the low end at that lightness, use the highest chroma the screen can show. Never change the hue or lightness to reach the number, e.g. `a deep teal at L 22 stops at C 0.037, while a deep violet reaches 0.09`.
 - Make the text shade by lowering the vivid shade's lightness and keeping its hue within 20 degrees. Never darken it with black or grey, e.g. `a vivid green at L 75 becomes a text green at L 55 on the same hue`.
@@ -75,5 +75,5 @@ Apply when picking a colour, building a palette, or drawing a gradient, glow or 
 - Paint soft pools of colour only in artwork, such as a cover picture or a welcome screen's backdrop, never on a card or behind data. Use one mid-tone base under two or three large round pools: a lighter pool near the top and a neighbouring hue near the opposite corner, all within 60 degrees. Fade each pool in three stops of one colour at about 95%, 45% and 0% opacity, e.g. `a blue base with a pale sky pool at the top left and a violet pool at the bottom right`.
 - Ease a fade over a picture with eight or more stops that thin out slowly at the end. Never use a straight two-stop fade, which leaves a visible edge, e.g. `opacity shares of 100, 74, 54, 38, 28, 19, 13, 8, 4, 2 and 0% at 0, 19, 34, 47, 57, 65, 73, 80, 86, 91 and 100% of the length`.
 - Fade a colour to the same colour at 0% opacity, never to plain transparent, which some tools treat as clear black, e.g. `white at 100% to white at 0%`.
-- Build a glow on a deep surface as an enlarged, blurred, darker copy of the shape in front of it, in the same hue. Never use a white or differently coloured halo, e.g. `a vivid red badge over a larger blurred dark red copy of its outline on a deep red surface`.
+- Build a glow only in artwork, on a deep surface, as an enlarged, blurred, darker copy of the shape in front of it, in the same hue. Never use a white or differently coloured halo, e.g. `a vivid red badge over a larger blurred dark red copy of its outline on a deep red surface`.
 - On a deep surface, write primary text in white and secondary text and gridlines in translucent white. Never use the light theme's grey there, e.g. `a white value with its unit and axis labels in white at 60%`.

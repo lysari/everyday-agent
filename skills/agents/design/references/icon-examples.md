@@ -1,78 +1,56 @@
 # Icon examples
 
-Worked examples for `references/icons.md`. Each object icon is drawn on one 32 × 32 grid and lit from the top, with a state badge in one fixed bottom-right slot. The `var(--…)` names stand for the project's own colour tokens, never literal values. Copy the construction, not the colours or the object.
+Worked examples for `references/icons.md`. Every icon is drawn on one 24 × 24 grid with one stroke width, round caps and joins, and `currentColor`, so it follows the text beside it. The `var(--…)` names stand for the project's own colour tokens. Copy the construction, not the object.
 
-## 1. Base object icon
-
-A document, drawn as the object's outline, with its parts as separate shapes in three tints of one colour.
-
-```svg
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <defs>
-    <linearGradient id="document-page" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="var(--object-blue-light)"/>
-      <stop offset="1" stop-color="var(--object-blue)"/>
-    </linearGradient>
-  </defs>
-  <path d="M8 3h11l7 7v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="url(#document-page)"/>
-  <path d="M19 3v5a2 2 0 0 0 2 2h5Z" fill="var(--object-blue-pale)"/>
-  <rect x="10" y="15" width="12" height="2" rx="1" fill="var(--object-blue-dark)"/>
-  <rect x="10" y="20" width="8" height="2" rx="1" fill="var(--object-blue-dark)"/>
-</svg>
-```
-
-- The page shape is the object's silhouette, not a rounded square with a symbol on it.
-- The fill is a top-to-bottom gradient from a light tint to the base tint, which gives the subtle shade.
-- The folded corner and the text lines are their own shapes in a paler and a darker tint, never white marks cut into one fill.
-- Each gradient id starts with the icon's name (`document-page`), so two icons inlined on one page never share an id.
-
-## 2. The same object with a state badge
-
-Example 1 unchanged, with its gradient id renamed `document-approved-page`, plus a badge in the fixed bottom-right slot as the last shapes:
-
-```svg
-  <circle cx="24.5" cy="24.5" r="7" fill="var(--surface)"/>
-  <circle cx="24.5" cy="24.5" r="5.5" fill="var(--state-success)"/>
-  <path d="M21.9 24.6l1.8 1.8 3.4-3.6" fill="none" stroke="var(--surface)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-```
-
-- The badge is a filled circle on a ring in the surface colour, which separates it from the object at small sizes.
-- Every badge in the set uses the same centre (24.5, 24.5), radius and ring width. Only its colour and mark change: a check for done, a cross for removed, a plus for new.
-
-## 3. A derived type
-
-A shared document is the base document plus one modifier mark, never a different glyph: example 1 with its gradient id renamed `document-shared-page` and its second text line (the `y="20"` rect) removed, plus these last shapes:
-
-```svg
-  <path d="M17.5 30a6 6 0 0 1 12 0Z" fill="var(--object-green)" stroke="var(--surface)" stroke-width="1.5"/>
-  <circle cx="23.5" cy="20.5" r="3.5" fill="var(--object-green-light)" stroke="var(--surface)" stroke-width="1.5"/>
-```
-
-- The modifier, a head over shoulders, is a small object in a second colour. Its surface-coloured edge cuts it cleanly out of the base.
-- The base keeps its silhouette and tints, so the eye still reads "document".
-
-## 4. An action icon
-
-An action is a thin line glyph in one colour that follows the text colour, never a filled, multi-colour shape.
+## 1. Outline, for toolbars, lists and text
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M4 20h4L19 9l-4-4L4 16Z"/>
-  <path d="M13.5 6.5l4 4"/>
+  <path d="M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z"/>
+  <path d="M13.5 3v4a1.5 1.5 0 0 0 1.5 1.5h4"/>
+  <path d="M8.5 13h7M8.5 16.5h4.5"/>
 </svg>
 ```
 
-- Every action icon in the set shares the same grid, stroke width, caps and joins.
-- If the project already uses a line-glyph library for actions, pick from it instead of drawing one.
+- The shape is the object's own outline with the two details people need to recognise it.
+- Use a stroke of 1.5 beside regular text, 1.75 beside medium and 2 beside semibold.
+
+## 2. Filled, for a tab bar or a selection
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+  <path fill-rule="evenodd" d="M7 2.5h5.5V7A2.5 2.5 0 0 0 15 9.5h4.5V19a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 19V5A2.5 2.5 0 0 1 7 2.5ZM8.5 12.25a.75 .75 0 0 0 0 1.5h7a.75 .75 0 0 0 0-1.5ZM8.5 15.75a.75 .75 0 0 0 0 1.5H13a.75 .75 0 0 0 0-1.5Z"/>
+  <path d="M14 2.9V7a1 1 0 0 0 1 1h4.1Z"/>
+</svg>
+```
+
+- The same silhouette as example 1, with the details cut out of one fill, never a second colour.
+
+## 3. A state badge
+
+Example 1 without its second text line, plus these last shapes in the fixed bottom-right slot:
+
+```svg
+  <circle cx="18" cy="18" r="6" fill="var(--surface)" stroke="none"/>
+  <circle cx="18" cy="18" r="4.5" fill="var(--state-success)" stroke="none"/>
+  <path d="M16.1 18.1l1.3 1.3 2.5-2.7" stroke="var(--surface)" stroke-width="1.4"/>
+```
+
+- The ring in the surface colour separates the badge from the object at small sizes.
+- Every badge uses the same centre, radius and ring. Only its colour and mark change: a check for done, a cross for failed, a plus for new. The mark carries the state without the colour.
+
+## 4. A derived type
+
+A shared document is the base document plus one modifier in the same colour: example 1 without its second text line, plus these last shapes:
+
+```svg
+  <path d="M12 23a5.5 5.5 0 0 1 11 0Z" fill="currentColor" stroke="var(--surface)" stroke-width="1.5"/>
+  <circle cx="17.5" cy="14.75" r="2.75" fill="currentColor" stroke="var(--surface)" stroke-width="1.5"/>
+```
+
+- The base keeps its outline, so the eye still reads "document".
 
 ## 5. What not to draw
 
-```svg
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect x="3" y="3" width="26" height="26" rx="7" fill="var(--object-blue)"/>
-  <rect x="9" y="11" width="14" height="3" rx="1.5" fill="var(--surface)"/>
-  <rect x="9" y="18" width="10" height="3" rx="1.5" fill="var(--surface)"/>
-</svg>
-```
-
-- A rounded square with white bars laid on one fill names no object's shape and has no tints, so it breaks the object icon rules. Draw the object's own outline (example 1) instead.
+- An icon with gradients, several tints and folded-paper shading. That belongs to an app icon or an illustration.
+- One icon in a circle or square beside others without one.

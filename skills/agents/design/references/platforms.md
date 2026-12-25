@@ -41,7 +41,7 @@ Use these roles for app screens instead of inventing sizes. Values are size on l
 
 ## Phone
 
-- Put the most used actions in the middle or bottom of the screen, within thumb reach, and support a swipe back and swipes on list rows, e.g. `"New message" at the bottom edge instead of the top corner`. Keep an action that changes one item inside that item's card or row, e.g. `"Reschedule" in the appointment's card`. Float only an action that belongs to the whole screen, above the tab bar at the trailing side, and never over content the user must read, e.g. `"New message" over an inbox`.
+- Put the most used actions in the middle or bottom of the screen, within thumb reach, and support a swipe back and swipes on list rows, e.g. `"New message" at the bottom edge instead of the top corner`. Keep an action that changes one item inside that item's card or row, e.g. `"Reschedule" in the appointment's card`. Put the one main action for the whole screen at the trailing end of the toolbar: the top toolbar when the screen has a tab bar, and the bottom one when it has none. Never float it as a separate button above a tab bar, e.g. `"Add data" at the top right of a readings screen with tabs`.
 - Show few controls at once and keep secondary details one tap away, e.g. `one main action with the rest in a "More" menu`.
 - Start a top-level screen with a large title that shrinks into the bar as the content scrolls, e.g. `a 34 title becoming a 17 bar title`.
 
