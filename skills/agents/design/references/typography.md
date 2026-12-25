@@ -3,7 +3,11 @@
 Apply when setting type sizes, weights, line heights or headings.
 
 - On an app screen, take every size and line height from the text styles in `references/platforms.md`, e.g. `17 on 22 for a phone's body text`.
+- Give a script that stacks marks above and below its letters, such as Khmer or Thai, a line height of 1.6 to 1.8 times its text size, in place of the text style's own, and check that no mark is cut off or touches the next line, e.g. `17 on 29 for Khmer body text`.
+- Set body text, labels, controls and table text in such a script at 15 or larger in a desktop app or website, and captions and chart labels at 13 or larger, even where the desktop text styles are smaller. Keep a phone's own sizes, e.g. `15 on 26 Thai row labels beside 13 on 22 captions`.
 - Set an app screen's one hero number above those text styles: 36 to 48 in a desktop app, and larger than the large title on any other device. Never hold it to the large title's size or enlarge a second number to match, e.g. `a 40 semibold step count over 13 detail lines`.
+- Set a hero number in Regular to Semibold and let its size carry the emphasis. Never set it in Bold or heavier, e.g. `a 44 regular temperature`.
+- Put a value's name as one small label directly above it, and its unit small and muted beside it. Never float the label or unit away from the number, e.g. `"Average" over "1,577 steps", with "steps" in small grey`.
 - On a website or marketing page, choose every size from one short scale with clear jumps, at most six sizes at one screen width. Never add a size less than 2 away from another, e.g. `12, 14, 17, 28, 48 and 80`.
 - On a website or marketing page, tighten line height as type grows, e.g. `80 on 84, 48 on 52, 28 on 32, 17 on 25 for reading and 17 on 21 for a short caption`.
 - Tighten letter spacing only on display sizes of about 48 and up, by 0.3% to 1.5% of the size, e.g. `an 80 title at -1.2 and a 28 card title at its natural spacing`.

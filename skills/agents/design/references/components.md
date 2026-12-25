@@ -1,6 +1,6 @@
 # App Components
 
-Apply when choosing or building an overlay, menu, list, app navigation, toolbar, loading state, chart or glanceable tile. Sizes per device are in `references/platforms.md`.
+Apply when choosing or building an overlay, menu, list, app navigation, toolbar, empty or loading state, chart or glanceable tile. Sizes per device are in `references/platforms.md`.
 
 ## Choosing an overlay
 
@@ -67,6 +67,14 @@ Apply when choosing or building an overlay, menu, list, app navigation, toolbar,
 - Use an information button only to show details about the row, and a chevron only to open the next level, e.g. `a chevron on "Notifications" in settings`.
 - Sort a table by a click on its column heading and reverse the order on a second click, e.g. `"Amount" sorted high to low, then low to high`.
 
+## Empty states
+
+- When a list, card or tile has no items, replace its content with one short plain sentence. Never show a hero-size zero, an empty chart or a sentence beside a zero that says the same, e.g. `"No saved routes" in secondary text where the routes would be`. A measured zero, such as steps walked today, stays a value.
+- Name the next step when the user can take one, and give it one button. When empty means the work is done, say that instead, e.g. `"No saved routes" with "Plan a route", and "You're all caught up" in an inbox`.
+- Keep an empty card's title, icon, surface and link the same as when it is full, put the sentence directly under the title, and let the card shrink to fit. Never keep the full height around a blank middle, e.g. `a white bookings card of two lines above a taller card with content`. In a row of equal-height cards, keep the row's height.
+- Never give an empty card artwork, colour or a badge the full card does not have, e.g. `the same plain surface with one grey line`.
+- When a whole screen is empty, centre one simple icon, one sentence and one action, e.g. `a folder icon, "No documents yet" and "Upload a document"`.
+
 ## Loading and progress
 
 - Show the page's structure or older content at once and fill it in as data arrives. Never hold a blank screen, e.g. `placeholder rows shaped like the real rows`.
@@ -76,7 +84,11 @@ Apply when choosing or building an overlay, menu, list, app navigation, toolbar,
 ## Charts
 
 - Write the chart's main message as text above it, and make the data stronger than its axes and gridlines, e.g. `"You slept 40 minutes more this week" over pale gridlines`.
+- Draw every bar or line of one series in its one category colour, and use grey only for a mark that means something else, such as the period it is compared with or a value outside the state shown. Never pick out one mark in a different colour without a label that says why, e.g. `seven orange bars for a week of steps, or this week in orange beside last week in grey`.
+- Let the number of values set the thickness of the bars, keep a gap between them, and write their labels outside the marks, e.g. `seven wide bars for a week and thirty thin ones for a month in the same plot width`.
+- When parts add up to a total, show them as one whole split into its parts, with the total leading. Never lay the total and its parts out as equal cards, e.g. `total orders above one bar split into delivered, returned and cancelled`.
 - Start a bar chart's axis at zero, label ticks with a familiar sequence, and separate touching colours with a gap, e.g. `ticks at 0, 5, 10 and stacked bars with a 1-wide gap`.
+- Draw a period that has not finished differently from the finished ones, and write the date its data ends beside it, e.g. `a dashed last segment labelled "as of 12 March"`. Never compare it with a full period as if both were complete, e.g. `"already 80% of last year", never "down 20%"`.
 
 ## Glanceable tiles
 

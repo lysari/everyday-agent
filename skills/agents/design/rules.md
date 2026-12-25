@@ -4,6 +4,18 @@ Build UI that looks and behaves as if one careful designer and developer made ev
 
 These rules apply only when design is on, as the router `SKILL.md` → "Rules" resolves it.
 
+## Focus and restraint
+- Give every element one job: state a fact, offer an action, show a state, group things or identify them. Remove every gradient, glow, texture, line, badge and border that does none of these, e.g. `a forecast tile in sky blue because the sky is clear, beside a plain white tile for the step count`. A picture of the item and an icon that names a row both identify, so they stay.
+- Bring richness from the content itself: show the real cover, photo, product shot, map, portrait or chart of the thing on screen, large enough to recognise. Never leave an item that has a picture as text only, and never use decoration in its place, e.g. `an album's artwork beside its title and artist`. When the real picture is missing, use a placeholder of the same size in one of the product's own colours with the item's name on it, never a grey box or an invented picture passed off as real, and name it in the report.
+- When the content has a picture, a pass or a state with its own colour, show it at full strength, at most two such areas on a screen, and place it lower or make it smaller when it competes with the focal point. Never colour a plain fact's card to brighten the screen, e.g. `a boarding pass in full brand blue below the departure time, and a customer number in plain text`.
+- Give each main screen one memorable detail made from its own content: draw or arrange the real items, places or progress in a way only this product would, in or beside the focal card. Never use a glow, pattern or shape that could sit in any app, and never add a second one, e.g. `a train ticket whose route is a small line with its real stops, the current one filled`. Leave it out of forms, settings, long lists and empty cards.
+- Give each screen one focal point, and each card one, and make it lead by size, contrast or position. Never let a background, picture frame or decoration draw the eye before it, e.g. `a large arrival time over a plain surface with the platform and seat in small type`.
+- Show rank through position, grouping, size and weight first, and add colour only for an action, a state or a category. Never add an effect to make a plain layout look finished, e.g. `a bold name over a grey date, never a tinted glow behind both`.
+- Say each fact once in a view. Never repeat it as a number, a sentence and a badge, e.g. `"3 unread" beside the title, with no badge and no line saying there are three messages`.
+- Leave free space empty once the content is complete. Never fill it with a pattern, a shape or a larger copy of the content, e.g. `a ticket whose middle stays blank between the seat details and the barcode`.
+- Before reporting a UI change done, look at the rendered result in light and dark, with empty, typical and long content. Shrink or blur it until text is unreadable and fix it when the first thing you notice is not the focal point. Then hide each decorative element in turn and delete it when no meaning is lost, e.g. `a divider that groups nothing is deleted`.
+- When you cannot render the result, say in the report that nobody has looked at it. Never call an unseen screen finished, e.g. `"Not checked by eye: no browser was available"`.
+
 ## Design tokens
 - Make design tokens only for colours, font families and easing curves, each in the file the project's styling framework rules name. Never make a token for a size, spacing, radius, type value, border width, shadow or duration, e.g. `gap: 28` on the list, never a `space-lg = 28` token.
 - Write each of those values on the element that shows it, and change it at a breakpoint inside that element's rule, e.g. a page heading writes `font-size: 18`, never reads an app-wide `heading-size` token.
@@ -48,7 +60,7 @@ Before building or changing UI, read every file below whose topic it touches and
 |-------|------|
 | App screen for a phone, tablet, desktop, watch, TV or headset: text and control sizes, text styles, platform habits | `references/platforms.md` |
 | Glass, blur, floating bars, nested surfaces and dividers, dark mode, high contrast | `references/materials.md` |
-| Overlays, menus, lists and row actions, app navigation, toolbars, loading states, charts, glanceable tiles | `references/components.md` |
+| Overlays, menus, lists and row actions, app navigation, toolbars, empty and loading states, charts, glanceable tiles | `references/components.md` |
 | Colours, shade scales, palettes, gradients, fades, glows, tints | `references/color.md` |
 | Shadows, raised or pressed surfaces, edge highlights, depth in dark mode | `references/shadows.md` |
 | Cards, tiles, card rows and grids, hero or featured cards, pills and avatars on cards | `references/cards.md` |
