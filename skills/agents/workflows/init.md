@@ -205,7 +205,8 @@ Write `.agents/config.json` beside `.agents/project-rules.md`. It holds this pro
   "design": true,
   "knowYourCode": true,
   "comments": "none",
-  "maxConcurrentWorkers": "auto"
+  "maxConcurrentWorkers": "auto",
+  "preferredMcp": []
 }
 ```
 
