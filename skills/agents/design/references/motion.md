@@ -2,6 +2,8 @@
 
 Apply when adding or changing animations, transitions or motion.
 
+Source: Apple for motion with a purpose, closing along the path a view opened, letting people act before motion ends, keeping frequent actions still, and reduced motion. Own for every duration, curve, overshoot and squash number and for the frame checks.
+
 - When the project has its own motion skill or guide, read and follow it first. Its easing curves, durations, motion variables and reference code replace every conflicting rule here and in the framework rules, e.g. `a project guide that sets a 420ms panel slide and reads its duration from a variable keeps both`.
 - Add motion only to show what changed or to answer a gesture, close a view back along the path it opened, and let people act before it finishes. Give an action people repeat all day its press state and nothing more, e.g. `a sheet that slides up closes downwards, and moving between table cells animates nothing`.
 - When the project has no motion guide, animate state changes, opening and closing views, and layout changes with a spring or an ease-out curve lasting 150ms to 350ms. Never use linear timing or an instant jump, e.g. `a dropdown opening with a spring over 300ms`.

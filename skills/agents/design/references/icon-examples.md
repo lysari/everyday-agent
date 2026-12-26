@@ -2,6 +2,8 @@
 
 Worked examples for `references/icons.md`. Every icon is drawn on one 24 × 24 grid with one stroke width, round caps and joins, and `currentColor`, so it follows the text beside it. The `var(--…)` names stand for the project's own colour tokens. Copy the construction, not the object.
 
+Source: own drawings that follow `references/icons.md`.
+
 ## 1. Outline, for toolbars, lists and text
 
 ```svg

@@ -2,6 +2,8 @@
 
 Apply when building or changing an app screen, and pick the row for the device it runs on. An app on several devices follows each row on that device. Sizes are in the platform's own logical units.
 
+Source: Apple.
+
 ## Sizes by device
 
 | Device | Default text | Smallest text | Control target | Smallest control | Seen from |
@@ -14,7 +16,7 @@ Apply when building or changing an app screen, and pick the row for the device i
 | Headset | 17 | 12 | 60 | 28 | varies |
 
 - Build to the default columns. Use the smallest columns only for a rare, non-essential item, e.g. `a legal footnote at 11 on a phone, never a button label`.
-- Leave about 12 of clear space around a control with a visible shape and about 24 around one without, e.g. `two outlined buttons 12 apart, two bare glyphs 24 apart`.
+- Leave about 12 of clear space around a control with a visible shape and about 24 around one without, e.g. `two filled buttons 12 apart, two bare glyphs 24 apart`.
 - Let the user's system text size change every text size, and reflow the layout when it grows: stack side-by-side items, let rows grow taller, and wrap instead of cutting off. Never fix the height of a container that holds text, e.g. `a label and value side by side that stack at the largest sizes`.
 
 ## Text styles

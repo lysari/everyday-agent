@@ -2,6 +2,8 @@
 
 Apply when adding or changing a shadow, a raised or pressed surface, an edge highlight, or depth in dark mode. `references/cards.md` decides which cards get a shadow.
 
+Source: own. Apple for showing height in dark mode with a lighter surface and for the light around the edge of glass.
+
 ## Light
 
 - Light the whole screen from straight above: give every shadow a downward offset and no sideways offset. Never spread a shadow evenly around an element, e.g. `a menu whose shadow is clear below and almost gone above`.
@@ -31,7 +33,8 @@ Apply when adding or changing a shadow, a raised or pressed surface, an edge hig
 ## Raised and pressed surfaces
 
 - Make a surface look physical with three parts together: a vertical gradient 4 to 12 lightness points lighter at the top, a 1-tall highlight inside the top edge, and the shadow below, e.g. `a blue key from L 64 to L 52 with white at 32% along its top edge`. Keep ordinary buttons and cards flat; a coloured statement card follows `references/color.md` → "Gradients" instead, with its darker stop at the top.
-- Set the top highlight to white at 25% to 35% on a strong colour and 6% to 12% on a dark surface. Never draw it around all four sides, e.g. `white at 9% along the top of a dark panel`. This faint white light is not the coloured edge bar that `rules.md` bans under "Borders".
+- Set the top highlight of a solid surface to white at 25% to 35% on a strong colour and 6% to 12% on a dark surface. Never draw it around all four sides, e.g. `white at 9% along the top of a dark panel`. This faint white light is not the coloured edge bar that `rules.md` bans under "Borders".
+- Light the edge of glass around its whole shape, as `references/materials.md` → "Making glass" says, e.g. `a glass dialog bright at two opposite corners`.
 - Show a pressed or sunken surface with the light reversed: an inner shadow at the top edge, a faint highlight at the bottom edge, and no outer shadow, e.g. `a 2 down, 5 blur inner shadow at 16% in a toggle's track`.
 
 ## Dark mode

@@ -2,6 +2,8 @@
 
 Apply when setting type sizes, weights, line heights or headings.
 
+Source: Apple for app screens and for avoiding thin weights. Apple's products for the hero number. Own for Khmer and Thai sizes and for every website and marketing page rule.
+
 - On an app screen, take every size and line height from the text styles in `references/platforms.md`, e.g. `17 on 22 for a phone's body text`.
 - Give a script that stacks marks above and below its letters, such as Khmer or Thai, a line height of 1.6 to 1.8 times its text size, in place of the text style's own, and check that no mark is cut off or touches the next line, e.g. `17 on 29 for Khmer body text`.
 - Set body text, labels, controls and table text in such a script at 15 or larger in a desktop app or website, and captions and chart labels at 13 or larger, even where the desktop text styles are smaller. Keep a phone's own sizes, e.g. `15 on 26 Thai row labels beside 13 on 22 captions`.

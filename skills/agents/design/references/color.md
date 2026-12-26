@@ -2,6 +2,8 @@
 
 Apply when picking a colour, building a palette, or drawing a gradient, glow or tinted surface.
 
+Source: own for every shade table, OKLCH number, mixing recipe, section tint and gradient. Apple for one meaning per colour, the 4.5:1 minimum, the accent taken from the brand, and neutral bar labels on a colourful screen.
+
 `L`, `C` and `H` are OKLCH lightness (0 to 100), chroma and hue angle. Pick and compare colours in OKLCH, then store the result in the format the project's styling rules name, e.g. `a shade picked at L 55 and saved as hex in the palette file`.
 
 ## Picking a palette
@@ -12,7 +14,7 @@ Apply when picking a colour, building a palette, or drawing a gradient, glow or 
 | Shade | Job | L | C |
 |-------|-----|---|---|
 | Vivid | Icons, chart marks, rings, large art | 55 to 75 | 0.13 to 0.26 |
-| Text | Coloured words, and a selected pill's fill under white text | 50 to 59 | 0.09 to 0.24 |
+| Text | Coloured words, and a small badge's fill under white text | 50 to 59 | 0.09 to 0.24 |
 | Band | Lower band of a horizon card | 50 to 75 | 0.08 to 0.15 |
 | Pale | Upper band of a horizon card, under near-black text | 80 to 90 | 0.05 to 0.08 |
 | Tint | Section canvas or quiet fill | 95 to 99 | 0.01 to 0.035 |
@@ -23,9 +25,11 @@ Apply when picking a colour, building a palette, or drawing a gradient, glow or 
 - Match the shades of different categories by how strong they look, not by equal numbers. Give a light hue such as yellow or green a much darker text shade than its vivid shade, e.g. `green drops 20 points of lightness for text, while violet needs almost none`.
 - Check the text shade and the secondary grey against the tint they sit on, at 4.5:1 or higher for body text. Never check against white alone, e.g. `a red that reads 4.7:1 on white drops to 4.4:1 on its own tint, so darken it one more step`.
 - Never write text in the vivid shade or put small white text on it, e.g. `a vivid teal icon beside a teal label in the text shade`.
-- Space category hues at least 18 degrees apart and give each category one hue on every screen, e.g. `the billing hue is the same in the navigation pill, the chart and the section tint`.
+- Space category hues at least 18 degrees apart and give each category one hue on every screen, e.g. `the billing hue is the same in the navigation icon, the chart and the section tint`.
 - Show a total in neutral text or a neutral mark. Never give it the colour of one of its parts, e.g. `a near-black total above blue, orange and green parts`.
 - Give the accent three shades of one hue: a fill that carries white text, a slightly darker one for links on light surfaces, and a lighter one for links on dark surfaces, each at 4.5:1 or higher. Never reuse the light-surface link shade on black, e.g. `a link blue that reads 5.6:1 on white and only 3.8:1 on black gets a brighter blue there`.
+- Take the accent from the project's own brand colour when the screens are mostly neutral, and adjust its lightness until its fill carries white text at 4.5:1, e.g. `a clinic's green on its main button and switches`. When the project has no brand colour, keep its existing accent and name that choice in the report. Never pick a default blue without saying so.
+- On a screen with a colourful background, keep the labels and icons in bars neutral, e.g. `near-black toolbar icons over a photo feed`.
 - Keep links and main actions in the one accent colour inside every tinted section. Never recolour them to the section's hue, e.g. `a blue link stays blue inside a pink section`.
 - In a tinted section, use the category hue only on a key phrase, icons, chart marks and the selected navigation item, and keep headings and body text neutral, e.g. `one coloured phrase inside a near-black intro paragraph under a near-black heading`.
 

@@ -4,7 +4,16 @@ Build UI that looks and behaves as if one careful designer and developer made ev
 
 Two sources decide a screen:
 - **UX comes from the project's context**: what the user came to do, the fewest steps to do it, and the data they need to decide. When thinking is on, `thinking/domains/ux.md` holds these rules.
-- **UI comes from Apple's Human Interface Guidelines**: how each part looks and behaves. The files below carry them.
+- **UI comes from Apple's Human Interface Guidelines first**: how each part looks and behaves. This skill's own rules fill the gaps where Apple says nothing.
+
+Settle UX first, then UI. When the two disagree, UX decides what is on the screen, its order and its steps, and the look changes to fit within Apple's guidelines, e.g. `a large photo shrinks when it pushes the main task below the first view`.
+
+The `Source:` line of each file says where its rules come from. Follow all three kinds the same way. When an "own" or "Apple's products" rule contradicts Apple's written guidance, follow the guidance and name the rule in the report.
+- **Apple**: written in the Human Interface Guidelines, Apple's developer guides or Apple's design videos.
+- **Apple's products**: seen in Apple's own apps and pictures, with no written guideline.
+- **Own**: this skill's own rule or number.
+
+Source: Apple for "Navigation and controls", "Corner radius" and "Accessibility and feedback". Own, built on Apple's advice to be clear and restrained, for "Focus and restraint". Own for "Design tokens", "Layout and scrolling", "Small details", "Borders", the 32 hit target on the web, the tab strip rule and the 8 radius limit.
 
 These rules apply only when design is on, as the router `SKILL.md` → "Rules" resolves it.
 
@@ -43,9 +52,17 @@ These rules apply only when design is on, as the router `SKILL.md` → "Rules" r
 - Keep the accent colour for the one main action or active selection in a view, and keep other chrome and actions neutral, e.g. `one filled submit button beside neutral secondary actions, never three brightly coloured buttons in one toolbar`.
 - Use simple one-colour icons in one consistent style, as `references/icons.md` says. Never use a shaded, multi-colour picture as an interface icon, e.g. `an outline folder in the accent colour beside its name`.
 
+## Small details
+- Look at the rendered screen again at 3 times its size, one group at a time, before reporting it done, and fix every edge, gap, weight or centre that is off by 1 or more, e.g. `a label 2 above the middle of its button`. Load the project's real font first, because a substitute font hides these faults, and say so in the report when the real font is not available.
+- Centre a label in its button, segment, day or badge by the height of its capital letters, to within 0.5, e.g. `10.2 above a capital letter and 10.5 below its baseline`. Correct it by trimming the text box to the letters. Never push it with uneven padding. Measure the drawn letters in an enlarged picture, never the sizes the font states, and measure again after every correction.
+- Put a name and its value in one row on one shared baseline even when their sizes differ, e.g. `a 17 "Storage" and a 22 "48 GB" standing on the same line`.
+- End a trailing arrow or icon where the content above and below ends, by its visible shape and not by its empty box, e.g. `a chevron's tip on the same edge as the bar above it`.
+- Never let supporting text or a smaller number look heavier than the focal one in the same card, e.g. `three semibold parts under a semibold total, never bold parts`.
+
 ## Corner radius
 - Give an inner element that fills a padded rounded container, such as a picture, field or highlight, the outer radius minus the padding, and `0` when the padding is at least the outer radius, e.g. padding `8` inside radius `24` gives `16`, and padding `16` inside radius `12` gives `0`.
-- Give a separate card or tile inside a panel the radius of the page's other cards, never one worked out from the panel, e.g. `six tiles with a 28 radius inside a panel with a 28 radius and 48 padding`.
+- Give a separate card, tile or row group inside a rounded panel, sheet or dialog the container's radius minus the padding too, so both corners share one centre, e.g. `row groups with a 20 radius inside a dialog with a 40 radius and 20 padding`.
+- When that radius comes out below 8, give the card, tile or row group the radius of the page's other cards instead, e.g. `six tiles with a 28 radius inside a panel with a 28 radius and 48 padding`.
 
 ## Borders
 - Give a card, panel, callout, alert or list item no border or one border of the same width and colour on all four sides. Never mark it with a coloured bar along one edge, drawn as a one-side border, an extra layer or an inset shadow, e.g. `a warning callout with a tinted background and a warning icon, never a 4-wide coloured left border`.
@@ -69,12 +86,13 @@ Before building or changing UI, read every file below whose topic it touches and
 | Shadows, raised or pressed surfaces, edge highlights, depth in dark mode | `references/shadows.md` |
 | Cards, tiles, card rows and grids, hero or featured cards, pills and avatars on cards | `references/cards.md` |
 | Site header, menu, mobile menu, segmented filter, button | `references/navigation.md` |
+| Forms, filters, fields, date and time inputs, dropdowns, checkboxes, radio buttons, switches | `references/forms.md` |
 | Type sizes, weights, line heights, headings, text hierarchy, captions | `references/typography.md` |
-| UI from a reference image | `references/reference-images.md` |
+| An image of a UI to redesign, build or match | `references/reference-images.md` |
 | Choosing, styling or drawing icons | `references/icons.md` |
 | Worked icon examples: outline, filled, state badge, derived type | `references/icon-examples.md` |
 | Animations, transitions, motion | `references/motion.md` |
 
 ## Changing these rules
 
-Before adding or changing a rule here, read and follow `workflows/update.md`.
+Before adding or changing a rule here, read and follow `workflows/update.md`. Read Apple's page on the topic first, and update the file's `Source:` line in the same edit when the new rule's source differs from what the line says.

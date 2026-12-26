@@ -2,6 +2,8 @@
 
 Apply when building or changing a website's header, a dropdown or full-width menu, a mobile menu, a segmented filter, or a button.
 
+Source: own for "Top bar", "Opened menu" and "Small screens", which are for websites. Apple for "Segmented filter" and "Buttons", with the button sizes, label weights, grey second button and white button on a photo from Apple's products or own.
+
 ## Top bar
 
 - Keep a site's top bar thin, one row and fixed: 44 to 48 tall, with small regular-weight labels in near-black at about 80% opacity. Never use bold labels, filled items or an accent colour in it, e.g. `12 regular labels in a 44 bar, darkening to full strength on hover`.
@@ -26,11 +28,11 @@ Apply when building or changing a website's header, a dropdown or full-width men
 ## Segmented filter
 
 - Use a segmented filter for two to five short, equal choices that change the view in place, with text or icons but never both, e.g. `"Day", "Week" and "Month"`.
-- Draw a segmented filter as one quiet rounded track of plain text labels and fill only the selected one, with near-black, or with the category's text shade when the items are categories. Keep the accent for the main action, and never give unselected labels their own fill or border, e.g. `a pale grey track with one near-black pill and three plain labels`.
+- Draw a segmented filter as one neutral grey rounded track of plain text labels with segments of equal width, and mark only the selected one with a raised pill: white with a soft shadow on light, and a lighter grey than the track on dark. Never fill it with near-black or give unselected labels their own fill or border, e.g. `a pale grey track with one white pill under "Week"`.
 
 ## Buttons
 
-- Use one fully rounded button shape in up to three heights, scaling the label and side padding with the height, e.g. `44 tall with a 17 label and 21 padding, 36 with 14 and 15, 24 with 12 and 10`. On a touch screen, extend a shorter button's pressable area to 44.
-- Pair one filled main button with a text link or an outlined button in the same accent colour. Never put two filled buttons side by side, e.g. `a filled "Learn more" beside a plain "Buy" link`.
+- Use one fully rounded button shape in up to three heights, scaling the label and side padding with the height, e.g. `44 tall with a 17 label and 21 padding, 36 with 14 and 15, 24 with 12 and 10`. Set the label of a button that acts in Semibold, and a value shown inside a control in Regular, e.g. `a semibold "Save" beside a regular "3 May 2026"`. On a touch screen, extend a shorter button's pressable area to 44.
+- Pair one accent-filled main button with a second button of the same height and shape in a neutral grey fill, with normal text and no border, or with a plain text link on a marketing page. Never outline the second button or fill both with the accent, e.g. `a blue "Save" beside a grey "Cancel"`.
 - On a photo or a coloured surface, make the main button white with near-black text, never accent-filled, e.g. `a white "Watch now" pill over a film still`.
 - Draw previous and next buttons as neutral translucent circles under the end of a scrolling row, and fade the one that cannot move, e.g. `two 36 grey circles with the left one dimmed at the start of the row`.

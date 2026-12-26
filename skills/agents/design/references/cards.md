@@ -2,6 +2,8 @@
 
 Apply when building or changing a card, tile, card row or card grid. Pick every card colour and gradient with `references/color.md`.
 
+Source: own. Apple's products for the pass and ticket cards.
+
 ## Choosing the surface
 
 Give each card one surface, by what it holds.

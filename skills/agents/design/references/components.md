@@ -2,6 +2,8 @@
 
 Apply when choosing or building an overlay, menu, list, app navigation, toolbar, empty or loading state, chart or glanceable tile. Sizes per device are in `references/platforms.md`.
 
+Source: Apple. Own for the undo banner, hiding row actions until hover, the size and look of an empty card, and periods that have not finished.
+
 ## Choosing an overlay
 
 | Need | Use |
