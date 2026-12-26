@@ -28,6 +28,11 @@ Apply these on top of the generic rules when the project has `.css`, `.scss`, `.
 - Fill the space under a header or toolbar with a flex or grid parent and `flex: 1; min-height: 0; overflow-y: auto` on the main panel, never `margin-top: 86px` or `position: fixed; top: 69px`.
 - Wrap a wide table or grid in a container with `width: 100%; overflow-x: auto`.
 
+## Glass and blur
+- Write `-webkit-backdrop-filter` before `backdrop-filter` with the same blur and saturation, e.g. `backdrop-filter: blur(24px) saturate(150%)`.
+- Bend the content behind glass with an SVG displacement filter in `backdrop-filter: url(#lens)`, added only in a browser that was seen drawing it, over a plain `blur()` that every other browser keeps. Never decide with `@supports` or `CSS.supports()`, which check the syntax and not the drawing.
+- Handle `@media (prefers-reduced-transparency: reduce)`, `(prefers-contrast: more)` and `(prefers-reduced-motion: reduce)` for every glass surface, e.g. `a 96% fill and no url() filter under reduced transparency`.
+
 ## Nesting in `.scss`, `.sass` and `.less`
 - Nest every selector inside the rule of the element it sits in, as deep as the markup goes. Never write the parent again at the top level, e.g. `.card { ul { … } li { span { … } } }`, not `.card ul { … }` and `.card li span { … }`.
 - Write a state or modifier of the same element with `&` inside its rule, e.g. `.card { &:hover { … } &.is-open { … } }`, never `.card:hover { … }` beside `.card`.
@@ -35,5 +40,5 @@ Apply these on top of the generic rules when the project has `.css`, `.scss`, `.
 - Keep a selector at the top level when it styles elements under two or more different parents, e.g. a `.tag` used inside both `.header` and `.footer`. Never copy its declarations into each parent's block.
 
 ## Matching a reference
-- When the user gives a reference image, measure every dimension in it at the image's scale (height, padding, radius, gap, font size, colour), list each one beside your component's value, and change each one that differs.
+- When the user gives a reference image to build or match, measure every dimension in it at the image's scale (height, padding, radius, gap, font size, colour), list each one beside your component's value, and change each one that differs.
 - Compare against a browser screenshot of your component at the reference's width, never by checking the default size alone.

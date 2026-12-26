@@ -2,6 +2,8 @@
 
 Apply when building or changing an app screen, and pick the row for the device it runs on. An app on several devices follows each row on that device. Sizes are in the platform's own logical units.
 
+Source: Apple.
+
 ## Sizes by device
 
 | Device | Default text | Smallest text | Control target | Smallest control | Seen from |
@@ -14,7 +16,7 @@ Apply when building or changing an app screen, and pick the row for the device i
 | Headset | 17 | 12 | 60 | 28 | varies |
 
 - Build to the default columns. Use the smallest columns only for a rare, non-essential item, e.g. `a legal footnote at 11 on a phone, never a button label`.
-- Leave about 12 of clear space around a control with a visible shape and about 24 around one without, e.g. `two outlined buttons 12 apart, two bare glyphs 24 apart`.
+- Leave about 12 of clear space around a control with a visible shape and about 24 around one without, e.g. `two filled buttons 12 apart, two bare glyphs 24 apart`.
 - Let the user's system text size change every text size, and reflow the layout when it grows: stack side-by-side items, let rows grow taller, and wrap instead of cutting off. Never fix the height of a container that holds text, e.g. `a label and value side by side that stack at the largest sizes`.
 
 ## Text styles
@@ -41,7 +43,7 @@ Use these roles for app screens instead of inventing sizes. Values are size on l
 
 ## Phone
 
-- Put the most used actions in the middle or bottom of the screen, within thumb reach, and support a swipe back and swipes on list rows, e.g. `"New message" at the bottom edge instead of the top corner`. When the screen has a tab bar, float the one main action just above it at the trailing side.
+- Put the most used actions in the middle or bottom of the screen, within thumb reach, and support a swipe back and swipes on list rows, e.g. `"New message" at the bottom edge instead of the top corner`. Keep an action that changes one item inside that item's card or row, e.g. `"Reschedule" in the appointment's card`. Put the one main action for the whole screen at the trailing end of the toolbar: the top toolbar when the screen has a tab bar, and the bottom one when it has none. Never float it as a separate button above a tab bar, e.g. `"Add data" at the top right of a readings screen with tabs`.
 - Show few controls at once and keep secondary details one tap away, e.g. `one main action with the rest in a "More" menu`.
 - Start a top-level screen with a large title that shrinks into the bar as the content scrolls, e.g. `a 34 title becoming a 17 bar title`.
 

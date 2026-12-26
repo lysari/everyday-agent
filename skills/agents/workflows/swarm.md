@@ -188,7 +188,7 @@ Use when two tasks **must** modify distinct functions or sections of the exact s
 
 ### Stage 1: Fast Scoping & Dependency Partitioning
 
-1. Resolve the thinking, design and know-your-code settings and the comment level, as the router `SKILL.md` → "Rules" says. When thinking is on, follow `workflows/workflow.md` Stage 1 step 1 for the goal, the kinds of user, and the places the change shows up. Then analyze the user's request and map out target modules and file boundaries. When the request does not list the parts to build, confirm the feature list first, as `coding/references/change-scope.md` → "Confirm the feature list first" says, and map only the picked items to modules.
+1. Resolve the thinking, design, know-your-code and preferred MCP settings and the comment level, as the router `SKILL.md` → "Rules" says. When thinking is on, follow `workflows/workflow.md` Stage 1 step 1 for the goal, the kinds of user, and the places the change shows up. Then analyze the user's request and map out target modules and file boundaries. When the request does not list the parts to build, confirm the feature list first, as `coding/references/change-scope.md` → "Confirm the feature list first" says, and map only the picked items to modules.
 2. List each module's dependencies (the other modules whose code it imports or calls) and state them in the plan. A module with no dependencies is ready to start; the rest wait in the queue until every module they depend on is merged. If two modules depend on each other, combine them into one module or move the shared part into Wave 0.
 3. Check if shared contracts (types, schemas, database models) or shared dependencies (npm packages) are required:
    - If **yes**: Schedule **Wave 0 (Contract Freeze)**.
@@ -338,6 +338,7 @@ Integration branch: feat/<EPIC_NAME>
 Thinking: <on|off>. When off, skip every instruction starting with "When thinking is on".
 Design: <on|off>. When off, read no file under design/ and skip every instruction starting with "When design is on".
 Comments: <none|natural|documented|full>. Comment at this level, as coding/references/code-structure.md → "Comment level" says.
+Preferred MCP: <server names in order, or none>. When a step needs an MCP tool, use the first one listed that is connected and can do the step. When none can, choose a tool yourself and name it in the report. Never install or connect a server.
 Know your code: <on|off>. When on, read <EVERYDAY_AGENT_DIR>/coding/references/know-your-code.md before you report. When off, leave the "Know your code" item out of the report and skip every instruction starting with "When know-your-code is on".
 Goal: <THE_GOAL_BEHIND_THE_REQUEST>
 Users: <EACH_KIND_OF_USER_THE_MODULE_AFFECTS>

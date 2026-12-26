@@ -15,7 +15,7 @@ When the user asks to build a page, screen, feature, or module and does not list
 - Add nothing outside it. When an idea comes up while building, write it under "Suggested, not built" in the final report instead of building it.
 - End the final report with each picked item and its result, so the user sees everything that was built.
 
-Skip the list when the request already names every part, fixes a bug, or changes one named behaviour. When the user says to skip it (e.g. "just build it"), build the Core items only and list the Optional ones under "Suggested, not built".
+Skip the list when the request already names every part, asks to redesign a screen shown in a picture, fixes a bug, or changes one named behaviour. When the user says to skip it (e.g. "just build it"), build the Core items only and list the Optional ones under "Suggested, not built".
 
 ## Before editing
 - Read the file and its neighbours first, then match their style, formatting, and idiom.

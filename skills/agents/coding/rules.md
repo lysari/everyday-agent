@@ -65,7 +65,7 @@ Before writing code, inspect git history, commit depth, and the file tree to det
 
 ## Precedence
 
-When the project's own `AGENTS.md` or `CLAUDE.md` sets a different rule, follow the project's rule. For the settings in `.agents/config.json` (`thinking`, `design`, `comments`, `maxConcurrentWorkers`), that file wins over `AGENTS.md` and `CLAUDE.md`, and a value named in the current request wins over all of them. Each setting's resolution order gives the full ranking.
+When the project's own `AGENTS.md` or `CLAUDE.md` sets a different rule, follow the project's rule. For the settings in `.agents/config.json` (`thinking`, `design`, `comments`, `maxConcurrentWorkers`, `preferredMcp`), that file wins over `AGENTS.md` and `CLAUDE.md`, and a value named in the current request wins over all of them. Each setting's resolution order gives the full ranking.
 
 ## References
 

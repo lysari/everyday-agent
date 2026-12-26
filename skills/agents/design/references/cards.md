@@ -2,6 +2,8 @@
 
 Apply when building or changing a card, tile, card row or card grid. Pick every card colour and gradient with `references/color.md`.
 
+Source: own. Apple's products for the pass and ticket cards.
+
 ## Choosing the surface
 
 Give each card one surface, by what it holds.
@@ -13,7 +15,7 @@ Give each card one surface, by what it holds.
 | A cut-out picture and name in a short row of promoted items | Two flat bands of one hue (see "Horizon card") | Near-black on the light band |
 | A cut-out picture and name in an ordinary catalogue or results grid | Pure white | Primary and secondary neutrals |
 | Text or numbers only, such as a metric or summary tile | Pure white (the raised surface in dark mode) | Primary and secondary neutrals |
-| One glowing object or live reading | Black or the category's deep shade | White and translucent white |
+| One vivid object or live reading | Black or the category's deep shade | White and translucent white |
 | A person or place | Edge-to-edge photo | Caption outside the card |
 
 - Make plain surfaces the majority of a feature card row, with at most two gradient cards. Never colour every card, e.g. `six cards: five white tiles and one violet statement card`.
@@ -21,9 +23,9 @@ Give each card one surface, by what it holds.
 - Give a card that only shows content no shadow, and a card that is one large link a single soft shadow at rest, so it reads as pressable, e.g. `a store card with a 12 blur at 8% opacity beside flat feature tiles`.
 - On hover or keyboard focus, lift a link card with a slightly deeper shadow and at most a 1% scale over 300ms ease-out. Never move it, recolour it or scale it more, e.g. `the shadow going from 8% to 16% opacity while the card grows to 1.01`.
 - On press, squash a card or full-width row by 1% to 2% only, not the stronger button squash in `references/motion.md`, e.g. `a card pressing to 1.01 wide by 0.985 tall`.
-- Build a screen's one hero metric or pass card from two or three oversized off-centre radial blooms in neighbouring hues, with a faint highlight along its top edge and text at accessible contrast. Never use a flat two-stop diagonal wash of several hues, e.g. `a cobalt and sky radial hero metric card with crisp white type`. Every other coloured card takes its surface from the table above.
-- Keep monochrome micro-grain at 2% to 5% opacity and contour lines for physical-pass and editorial art cards. Never add decorative waves or grain to a dashboard metric card, e.g. `micro-grain on a digital ID pass and none on a stats card`.
-- Emphasise a featured card with type scale, whitespace or one crafted surface. Never nest a bordered card inside a coloured card or combine coloured borders, glows and oversized accent pills on one card, e.g. `a hero metric tile with one clean surface, a large tabular count and a small chevron`.
+- Colour a whole card only when the colour identifies the thing or shows its state, as one flat colour or one gentle gradient of a single hue. Every other card keeps the plain surface from the table, the screen's hero metric included. Never build a card surface from blurred pools of colour, e.g. `a forecast tile in the blue of a clear sky beside plain white tiles for steps and sleep`.
+- Make a pass, ticket, ID or membership card recognisable at a glance with the brand's own colour, its logo or icon, or one full picture of what it is for, and keep only the details people need quickly on its front. Check its text against the colour or picture behind it. Never add grain, contour lines, waves, glows or an abstract pattern to any card, e.g. `a transit pass in the operator's blue, or an exhibition ticket filled by one of its paintings`.
+- Emphasise a featured card with type scale and whitespace. Never nest a bordered card inside a coloured card or combine coloured borders, glows and oversized accent pills on one card, e.g. `a hero metric tile with a plain surface, a large tabular count and a small chevron`.
 - Inset a status pill, tag or badge inside the card's padding, never flush against a rounded corner, and frame an avatar or picture on a dark or rich surface with a translucent tonal rim, never a stark white border, e.g. `an inset frosted status pill and a translucent-rimmed portrait on a dark pass`.
 - Leave text-only link lists and short multi-column summaries on the page canvas, separated by whitespace or one hairline. Never give each plain text column its own card, e.g. `three editorial columns split by 1-wide hairlines, never six bordered cards of links`.
 - Give each card one subject. Never put a second picture, badge row or button group beside it, e.g. `one device shot centred with empty space on all sides`.

@@ -12,7 +12,7 @@ Before modifying or writing any file:
 2. **Load rule files**:
    - Read `coding/rules.md` and follow its Framework rules, Project rules (`.agents/project-rules.md` — if missing, stop and run `workflows/init.md` first), Existing code vs. newly scaffolded project check, and Precedence (`AGENTS.md` / `CLAUDE.md` > `.agents/project-rules.md` > skill rules).
    - Read every matching `coding/frameworks/<fw>/rules.md` row and every `coding/references/*.md` file whose topic the change touches.
-   - When design is on and UI or styles are touched, read `design/rules.md` (and `design/references/reference-images.md`, `color.md`, `shadows.md`, `cards.md`, `navigation.md`, `typography.md`, `platforms.md`, `materials.md`, `components.md`, `icons.md`, or `motion.md` when those topics apply).
+   - When design is on and UI or styles are touched, read `design/rules.md` (and `design/references/reference-images.md`, `color.md`, `shadows.md`, `cards.md`, `navigation.md`, `forms.md`, `typography.md`, `platforms.md`, `materials.md`, `components.md`, `icons.md`, or `motion.md` when those topics apply).
 3. **Record ignored files**: Before editing, save the output of `git status --short --ignored` to the session scratchpad for the review's ignored-files check.
 
 ## Stage 2: Implementation

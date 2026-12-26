@@ -6,7 +6,7 @@ A small fix (edits one existing file and creates no file) still goes to a sub-ag
 
 ## Main agent rules
 
-- Never read project source code or an example the user supplies, search the codebase, or investigate a bug, even to write a better brief. Put the example's path in the brief. All exploration and root cause analysis happen in the sub-agent.
+- Never read project source code or an example the user supplies, search the codebase, or investigate a bug, even to write a better brief. Put the example's path in the brief, and tell the sub-agent to open the file itself. When an image was only pasted and has no file path, ask the user to save it and send the path. Never describe the image in the brief instead. All exploration and root cause analysis happen in the sub-agent.
 - Never edit files directly. All implementation happens in sub-agents.
 - Dispatch as soon as the task is understood.
 - Keep a live progress artifact (`task-progress.md`) in the IDE's artifact panel with task milestones, touched files, and audit gates, except for a small fix.
@@ -18,8 +18,8 @@ A small fix (edits one existing file and creates no file) still goes to a sub-ag
 
 ### Stage 1: Scope
 
-1. Resolve the thinking setting (`thinking/rules.md` → "On or off"), and the design and know-your-code settings (`SKILL.md` → "Rules"). When thinking is off, go to step 2. When thinking is on, answer the questions in `thinking/rules.md` from the request and write the goal and kinds of user into every brief. Then spawn one read-only sub-agent (`Explore` in Claude Code) to list every place the change shows up (using matching `thinking/domains/*.md`) and what each kind of user sees there today; skip this sub-agent for a small fix or a request that names every place it changes. Show the user the goal and kinds of user in one or two lines before dispatching (in the same message as the feature list or places to confirm when there is one; skip for a small fix). Wait for a reply only when that message asks the user to pick or confirm something; if the user corrects the goal later, send the correction to every running sub-agent.
-2. When the request asks to build a page, screen, feature, or module without listing its parts, propose the feature list and wait for the user's pick (`coding/references/change-scope.md` → "Confirm the feature list first"). Write the list from the request and step 1 alone; read no code. When thinking is on, give each place from step 1 its own item; with no feature list, if step 1 found places beyond what the user named, list them to confirm before dispatching.
+1. Resolve the thinking setting (`thinking/rules.md` → "On or off"), and the design, know-your-code and preferred MCP settings (`SKILL.md` → "Rules"). When thinking is off, go to step 2. When thinking is on, answer the questions in `thinking/rules.md` from the request and write the goal and kinds of user into every brief. Then spawn one read-only sub-agent (`Explore` in Claude Code) to list every place the change shows up (using matching `thinking/domains/*.md`) and what each kind of user sees there today; skip this sub-agent for a small fix or a request that names every place it changes. Show the user the goal and kinds of user in one or two lines before dispatching (in the same message as the feature list or places to confirm when there is one; skip for a small fix). Wait for a reply only when that message asks the user to pick or confirm something; if the user corrects the goal later, send the correction to every running sub-agent.
+2. When the request asks to build a page, screen, feature, or module without listing its parts, propose the feature list and wait for the user's pick (`coding/references/change-scope.md` → "Confirm the feature list first"). Write the list from the request and step 1 alone; read no code. A redesign of a screen shown in a picture needs no list, because the picture already names its parts. When thinking is on, give each place from step 1 its own item; with no feature list, if step 1 found places beyond what the user named, list them to confirm before dispatching.
 3. Split a multi-part request into sequential tasks. Put only the picked items in each brief's "Done means". When thinking is on, add the kinds of user who must see a sensible result in each place, name the matching `thinking/domains/` files in each brief, and check that each task leaves the app making sense to its users and the tasks together finish the goal.
 
 ### Stage 2: Dispatch
@@ -32,6 +32,7 @@ Task: <EXPLICIT_DESCRIPTION_OF_THE_TASK>
 Thinking: <on|off>. When off, skip every instruction starting with "When thinking is on".
 Design: <on|off>. When off, read no file under design/ and skip every instruction starting with "When design is on".
 Comments: <none|natural|documented|full>. Comment at this level, as coding/references/code-structure.md → "Comment level" says.
+Preferred MCP: <server names in order, or none>. When a step needs an MCP tool, use the first one listed that is connected and can do the step. When none can, choose a tool yourself and name it in the report. Never install or connect a server.
 Know your code: <on|off>. When on, read <EVERYDAY_AGENT_DIR>/coding/references/know-your-code.md before you report. When off, leave the "Know your code" item out of the report and skip every instruction starting with "When know-your-code is on".
 Goal: <THE_GOAL_BEHIND_THE_REQUEST>
 Users: <EACH_KIND_OF_USER_THE_TASK_AFFECTS>
